@@ -26,7 +26,7 @@ export interface RunStepInput {
   bg1Dir?: string
   componentId: string
   componentNumber: number
-  languageIndex: number
+  languageIndex: number | null
   stepId: string
   logDir: string
   stepFolder: string
@@ -202,7 +202,7 @@ export interface ForceUninstallInput {
   tp2Path: string
   gameDir: string
   componentNumber: number
-  languageIndex: number
+  languageIndex: number | null
   logDir: string
   stepFolder: string
 }

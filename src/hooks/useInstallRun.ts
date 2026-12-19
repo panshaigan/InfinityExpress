@@ -671,7 +671,7 @@ export function useInstallRun(options: {
             tp2Path: step.tp2Path,
             gameDir,
             componentNumber: weiduNumber,
-            languageIndex: step.languageIndex ?? 0,
+            languageIndex: step.languageIndex,
             logDir: current.logDir,
             stepFolder: folder,
           })
@@ -733,7 +733,7 @@ export function useInstallRun(options: {
             tp2Path: step.tp2Path,
             gameDir,
             componentNumber: weiduNumber,
-            languageIndex: step.languageIndex ?? 0,
+            languageIndex: step.languageIndex,
             logDir: current.logDir,
             stepFolder: folder,
           })
@@ -1134,7 +1134,6 @@ export function useInstallRun(options: {
             }
 
             const errors: string[] = []
-            if (resolved.languageError) errors.push(resolved.languageError)
             const r = resolved.componentResults.get(step.componentId)
             if (!r) {
               errors.push(`Could not resolve component ${step.componentId}`)
@@ -1255,7 +1254,7 @@ export function useInstallRun(options: {
               bg1Dir: current.game === 'eet' ? gameFolders.bg1 : undefined,
               componentId: step.componentId,
               componentNumber: weiduNumber,
-              languageIndex: step.languageIndex ?? 0,
+              languageIndex: step.languageIndex,
               stepId: step.stepId,
               logDir: current.logDir,
               stepFolder,

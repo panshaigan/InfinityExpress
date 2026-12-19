@@ -16,7 +16,6 @@ export interface ModResolutionResult {
   tp2Path: string
   stagedFolderName: string
   languageIndex: number | null
-  languageError: string | null
   componentResults: Map<string, ResolutionResult>
   listing: WeiduComponentInfo[]
   didStage: boolean
@@ -73,13 +72,13 @@ export async function resolveModForInstall(
     stagedFolderName = parts.length >= 2 ? parts[parts.length - 2]! : modId
 
     const languages = await listWeiduLanguages(weiduPath, tp2Path, gameDir)
-    const { language, error: languageError } = pickEnglishLanguage(languages)
-    const langIndex = language?.index ?? 0
+    const language = pickEnglishLanguage(languages)
+    // The listing command requires an index even for a TP2 with no LANGUAGE.
     const componentsListing = await listWeiduComponents(
       weiduPath,
       tp2Path,
       gameDir,
-      langIndex,
+      language?.index ?? 0,
     )
     entry = {
       tp2Path,
@@ -88,24 +87,6 @@ export async function resolveModForInstall(
       language,
     } satisfies ModListingCacheEntry
     cache.set(key, entry)
-
-    if (languageError && !language) {
-      return {
-        tp2Path,
-        stagedFolderName,
-        languageIndex: null,
-        languageError,
-        componentResults: new Map(
-          components.map((c) => [
-            c.componentId,
-            { weiduNumber: null, error: languageError },
-          ]),
-        ),
-        listing: componentsListing,
-        didStage: true,
-        gameDir,
-      }
-    }
   } else {
     tp2Path = entry.tp2Path
     const normalized = tp2Path.replace(/\\/g, '/')
@@ -126,7 +107,6 @@ export async function resolveModForInstall(
     tp2Path,
     stagedFolderName,
     languageIndex: entry.language?.index ?? null,
-    languageError: entry.language ? null : 'No language resolved',
     componentResults,
     listing: entry.components,
     didStage: !cacheHadEntry,

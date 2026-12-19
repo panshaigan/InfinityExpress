@@ -25,7 +25,7 @@ function log(installed: InstallStep[] = []): WeiduLogImportResult {
     hits: installed.map((s) => ({
       componentId: s.componentId, phase: s.phase, absoluteTp2Path: s.tp2Path,
       tp2Path: 'mod/mod.tp2', stagedFolderName: s.stagedFolderName,
-      weiduNumber: s.weiduNumber!, languageIndex: s.languageIndex!,
+      weiduNumber: s.weiduNumber!, languageIndex: s.languageIndex ?? 0,
     })),
     componentIds: new Set(installed.map((s) => s.componentId)),
     unmatched: [], listingErrors: [],
@@ -34,7 +34,10 @@ function log(installed: InstallStep[] = []): WeiduLogImportResult {
 
 describe('snapshot outcome reconciliation', () => {
   it('keeps earlier successful outcomes, warning details, timing, and log links', () => {
-    const steps = [step(), step({ status: 'succeededWithWarnings', componentId: 'mod:1', weiduNumber: 1 })]
+    const literal = step({
+      status: 'succeededWithWarnings', componentId: 'mod:1', weiduNumber: 1, languageIndex: null,
+    })
+    const steps = [step(), literal]
     const restored = reconcileRestoredSteps(steps, log(steps), { createdAt })
     expect(restored[0]).toBe(steps[0])
     expect(restored[1]).toBe(steps[1])

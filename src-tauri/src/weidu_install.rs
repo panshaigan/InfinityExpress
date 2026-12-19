@@ -96,7 +96,7 @@ pub struct RunStepInput {
     pub bg1_dir: Option<String>,
     pub component_id: String,
     pub component_number: i32,
-    pub language_index: i32,
+    pub language_index: Option<i32>,
     pub step_id: String,
     pub log_dir: String,
     pub step_folder: String,
@@ -477,11 +477,9 @@ fn list_weidu_components_blocking(
     })
 }
 
-fn parse_languages_output(text: &str) -> Result<Vec<WeiduLanguageInfo>, String> {
+fn parse_languages_output(text: &str) -> Vec<WeiduLanguageInfo> {
     if let Ok(list) = parse_json_array::<WeiduLanguageInfo>(text) {
-        if !list.is_empty() {
-            return Ok(list);
-        }
+        return list;
     }
     if let Ok(raw) = parse_json_array::<serde_json::Value>(text) {
         let mut out = Vec::new();
@@ -502,7 +500,7 @@ fn parse_languages_output(text: &str) -> Result<Vec<WeiduLanguageInfo>, String> 
             }
         }
         if !out.is_empty() {
-            return Ok(out);
+            return out;
         }
     }
     let mut out = Vec::new();
@@ -530,18 +528,7 @@ fn parse_languages_output(text: &str) -> Result<Vec<WeiduLanguageInfo>, String> 
             name: line.to_string(),
         });
     }
-    if out.is_empty() {
-        return Err("No languages found in WeiDU output".into());
-    }
-    Ok(out)
-}
-
-fn parse_optional_languages_output(text: &str) -> Result<Vec<WeiduLanguageInfo>, String> {
-    match parse_languages_output(text) {
-        Ok(languages) => Ok(languages),
-        Err(error) if error == "No languages found in WeiDU output" => Ok(Vec::new()),
-        Err(error) => Err(error),
-    }
+    out
 }
 
 #[tauri::command]
@@ -581,10 +568,7 @@ fn list_weidu_languages_blocking(
         }
     };
     // Probe stdout is used only for parsing — do not mirror into the WeiDU/Results console.
-    parse_languages_output(&out).map_err(|e| {
-        emit_classified_error(&app, &e);
-        e
-    })
+    Ok(parse_languages_output(&out))
 }
 
 fn classify_line(line: &str) -> Option<&'static str> {
@@ -727,6 +711,16 @@ fn verify_weidu_log(game_dir: &Path, tp2: &Path, lang: i32, number: i32) -> bool
         }
     }
     false
+}
+
+fn weidu_language_args(language_index: Option<i32>) -> Vec<String> {
+    let mut args = Vec::new();
+    if let Some(index) = language_index {
+        args.extend(["--language".into(), index.to_string()]);
+    }
+    // Set the EE game language independently of the mod's TRA language.
+    args.extend(["--use-lang".into(), "en_US".into()]);
+    args
 }
 
 // Bound both the queue and each IPC payload. Idle pipes flush within 50 ms,
@@ -891,19 +885,14 @@ fn run_weidu_step_blocking(
         .map_err(|e| format!("Failed to copy WeiDU to setup-{weidu_id}.exe: {e}"))?;
 
     // setup-{weiduId}.exe auto-binds the tp2; do not pass the tp2 path as argv.
-    // --language = mod TRA; --use-lang = EE game lang/ folder (avoids weidu.conf prompt).
     // --no-exit-pause / --skip-at-view avoid interactive pauses during automated installs.
     let mut args: Vec<String> = vec![
         "--noautoupdate".into(),
         "--no-exit-pause".into(),
         "--skip-at-view".into(),
-        "--language".into(),
-        input.language_index.to_string(),
-        "--use-lang".into(),
-        "en_US".into(),
-        "--force-install".into(),
-        input.component_number.to_string(),
     ];
+    args.extend(weidu_language_args(input.language_index));
+    args.extend(["--force-install".into(), input.component_number.to_string()]);
     if let Some(extra_args) = weidu_install_exception_args(&input, &game_dir) {
         emit_event(
             &app,
@@ -1026,7 +1015,8 @@ fn run_weidu_step_blocking(
     let log_verified = verify_weidu_log(
         &game_dir,
         &tp2,
-        input.language_index,
+        // WeiDU records language 0 when the TP2 declares none.
+        input.language_index.unwrap_or(0),
         input.component_number,
     );
     // 0 = success, 3 = installed with warnings (non-breaking). Exact status is refined in TS.
@@ -1081,7 +1071,7 @@ pub struct ForceUninstallInput {
     pub tp2_path: String,
     pub game_dir: String,
     pub component_number: i32,
-    pub language_index: i32,
+    pub language_index: Option<i32>,
     pub log_dir: String,
     pub step_folder: String,
 }
@@ -1124,15 +1114,12 @@ fn run_weidu_force_uninstall_blocking(
     fs::copy(&weidu, &setup_exe)
         .map_err(|e| format!("Failed to copy WeiDU to setup-{weidu_id}.exe: {e}"))?;
 
-    let args: Vec<String> = vec![
-        "--noautoupdate".into(),
-        "--language".into(),
-        input.language_index.to_string(),
-        "--use-lang".into(),
-        "en_US".into(),
+    let mut args = vec!["--noautoupdate".into()];
+    args.extend(weidu_language_args(input.language_index));
+    args.extend([
         "--force-uninstall".into(),
         input.component_number.to_string(),
-    ];
+    ]);
 
     emit_command_logged(&app, &setup_exe, &cwd, &args);
 
@@ -1408,7 +1395,8 @@ fn list_mod_weidu_languages_blocking(
         "--list-languages".into(),
         tp2_arg,
     ];
-    parse_optional_languages_output(&run_weidu_capture_quiet(&weidu, &cwd, &args)?)
+    let out = run_weidu_capture_quiet(&weidu, &cwd, &args)?;
+    Ok(parse_languages_output(&out))
 }
 
 #[tauri::command]
@@ -2063,17 +2051,17 @@ mod tests {
     #[test]
     fn language_parser_ignores_weidu_banner() {
         let output = "[C:\\tools\\weidu.exe] WeiDU version 24900\n0:English\n1:Polski\n";
-        let languages = parse_languages_output(output).expect("languages");
+        let languages = parse_languages_output(output);
         assert_eq!(languages.len(), 2);
         assert_eq!(languages[0].name, "English");
         assert_eq!(languages[1].index, 1);
     }
 
     #[test]
-    fn optional_language_parser_accepts_a_literal_only_tp2() {
+    fn language_parser_accepts_a_literal_only_tp2() {
         let output = "[C:\\tools\\weidu.exe] WeiDU version 24900\n";
-        let languages = parse_optional_languages_output(output).expect("optional languages");
-        assert!(languages.is_empty());
+        assert!(parse_languages_output(output).is_empty());
+        assert!(parse_languages_output(&format!("{output}[]\n")).is_empty());
     }
 
     #[test]

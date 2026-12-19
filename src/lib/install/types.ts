@@ -49,6 +49,7 @@ export interface InstallStep {
   componentLabel: string
   /** Resolved WeiDU component number; null until mod resolution runs. */
   weiduNumber: number | null
+  /** Mod language index; null for an unresolved step or a TP2 without LANGUAGE entries. */
   languageIndex: number | null
   status: ComponentRunStatus
   progress?: StepProgress | null

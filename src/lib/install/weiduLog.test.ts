@@ -51,7 +51,7 @@ describe('pickEnglishLanguage', () => {
         { index: 0, name: 'French' },
         { index: 1, name: 'English' },
       ]),
-    ).toEqual({ language: { index: 1, source: 'auto' }, error: null })
+    ).toEqual({ index: 1, source: 'auto' })
   })
 
   it('falls back to the first language when English is absent', () => {
@@ -60,14 +60,11 @@ describe('pickEnglishLanguage', () => {
         { index: 0, name: 'None' },
         { index: 1, name: 'French' },
       ]),
-    ).toEqual({ language: { index: 0, source: 'auto' }, error: null })
+    ).toEqual({ index: 0, source: 'auto' })
   })
 
-  it('errors only when no languages are listed', () => {
-    expect(pickEnglishLanguage([])).toEqual({
-      language: null,
-      error: 'No languages listed for mod tp2',
-    })
+  it('leaves the mod language unset when none are listed', () => {
+    expect(pickEnglishLanguage([])).toBeNull()
   })
 })
 

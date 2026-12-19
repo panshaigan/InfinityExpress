@@ -151,15 +151,17 @@ these patches. Auto skip on errors cannot bypass this preflight. Direct staging
 and installation enforce the same boundary. See [Linux support](linux.md).
 
 1. Stage by XML `modId` (download folder) → discover tp2 → WeiDU id = tp2 parent folder.
-2. List: `weidu.exe --nogame --noautoupdate --list-components-json <tp2> <lang>` (stdout is parsed only — not mirrored to the WeiDU/Results console).
-3. Resolve: prefer `:N` → number; else match WeiDU `label[]` to **component id** (not XML UI `label`/`name`).
-4. Language: prefer English TRA name; else first listed (`pickEnglishLanguage`). `--list-languages` probe output is likewise not mirrored to the console.
+2. Run `--list-languages` and choose English if available. Otherwise, use the first entry. An empty list means the mod can install without a TRA selection.
+3. List components with `weidu.exe --nogame --noautoupdate --list-components-json <tp2> <lang>`. This command uses index `0` for mods with no language entries. Both probes keep stdout out of the WeiDU/Results console.
+4. Resolve a component by its `:N` suffix when present. For other **component ids**, match the id to WeiDU's `label[]`.
 5. Copy `weidu.exe` → `{gameDir}/setup-{weiduId}.exe`; run **that** exe (no tp2 argv) with:
 
    - `--noautoupdate`
    - `--no-exit-pause`, `--skip-at-view` (no interactive pauses)
-   - `--language`, `--use-lang`
+   - `--language` when the mod declares languages, and `--use-lang` for the EE game language
    - `--force-install` + component number
+
+WeiDU records language index `0` in `WeiDU.log` for mods installed without a TRA selection.
 
 On Windows, WeiDU and 7-Zip are spawned with `CREATE_NO_WINDOW` so no console window appears; stdout/stderr/stdin stay in the app console. Game exe FileVersion is read in-process via Win32 (no PowerShell).
 

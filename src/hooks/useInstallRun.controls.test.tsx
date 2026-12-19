@@ -94,6 +94,22 @@ describe('install controller lifecycle', () => {
     await act(async () => { await vi.waitFor(check, { interval: 10 }) })
   }
 
+  it('installs all components of a mod that declares no languages', async () => {
+    vi.mocked(listWeiduLanguages).mockResolvedValue([])
+    mount()
+    await act(async () => current.start())
+
+    expect(listWeiduLanguages).toHaveBeenCalledTimes(1)
+    expect(listWeiduComponents).toHaveBeenCalledExactlyOnceWith(
+      expect.any(String), '/game/fixture/setup-fixture.tp2', '/game', 0,
+    )
+    expect(vi.mocked(runWeiduStep).mock.calls.map(([step]) => [
+      step.componentNumber, step.languageIndex,
+    ])).toEqual([[0, null], [1, null]])
+    expect(current.run?.steps.map((step) => step.status)).toEqual(['succeeded', 'succeeded'])
+    expect(current.run?.runState).toBe('completed')
+  })
+
   it('finishes the current component before pausing, then resumes without repeating it', async () => {
     mount()
     const first = holdNextStep()

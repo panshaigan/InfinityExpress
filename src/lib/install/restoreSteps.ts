@@ -54,8 +54,9 @@ export function reconcileRestoredSteps(
     const predatesBackup = finished <= cutoff && started <= cutoff
     const installed = step.status === 'succeeded' || step.status === 'succeededWithWarnings' ||
       step.status === 'alreadyInstalled'
+    // WeiDU logs language 0 for TP2s without LANGUAGE entries.
     const sameInstall = hit && step.weiduNumber === hit.weiduNumber &&
-      step.languageIndex === hit.languageIndex && tp2PathsMatch(step.tp2Path, hit.absoluteTp2Path)
+      (step.languageIndex ?? 0) === hit.languageIndex && tp2PathsMatch(step.tp2Path, hit.absoluteTp2Path)
     if (predatesBackup && (
       (installed && sameInstall) ||
       (!hit && (step.status === 'failed' || step.status === 'skipped'))

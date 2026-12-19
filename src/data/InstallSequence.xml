@@ -715,7 +715,7 @@
 							<component id="L#-DynaheirBG2EE" name="Dynaheir for Baldur's Gate 2: EE" label="Core" core="1" complexity="minor" cost="10" recommended="npc" package="returningNpcs" />
 							<component id="L#-DynaheirBG2EE-PID" name="Dynaheir for Baldur's Gate 2: EE - Player-Initiated Dialogues" label="Player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-DynaheirBG2EE" noDisplay="1" />
 						</mod>
-						<component id="BG1NPCSoA:65" name="Dynaheir (SoA)" label="Smiling Imp's Dynaheir" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
+						<!--component id="BG1NPCSoA:65" name="Dynaheir (SoA)" label="Smiling Imp's Dynaheir" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" /-->
 					</alternatives>
 					<alternatives label="Faldorn">
 						<mod id="faldorn-bg2ee" label="Lava's Faldorn instead of Cernd">
@@ -740,7 +740,7 @@
 							<component id="KivanAbilityScores" name="[Kivan] Slightly Boost Kivan's Ability Scores" label="Slightly boost Kivan's Ability Scores" modId="continuous-npcs" complexity="minor" />
 						</group>
 						<component id="p#_kivan" name="Kivan of Shilmista" label="Domi's Kivan and Deheriana" modId="Kivan_and_Deheriana" default="1" complexity="minor" cost="9" recommended="npc" package="returningNpcs" />
-						<component id="BG1NPCSoA:70" name="Kivan (SoA &amp; ToB)" label="Smiling Imp's Kivan" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
+						<!--component id="BG1NPCSoA:70" name="Kivan (SoA &amp; ToB)" label="Smiling Imp's Kivan" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" /-->
 					</alternatives>
 					<mod id="mkhiinbg2" label="M'Khiin" tags="Beamdog" engine="bg2">
 						<component id="mkhiinbg2:0" name="M'Khiin NPC for BG2EE" label="M'Khiin" core="1" complexity="minor" recommended="npc" package="returningNpcs" />
@@ -772,7 +772,7 @@
 					<alternatives label="Xan">
 						<component id="AddXan" name="[Xan] Add Xan to SoD and BG2" label="Morpheus562's Continuous Xan" desc="Continuous, but mute" modId="continuous-npcs" complexity="minor" />
 						<component id="xan:0" name="[Xan] Xan NPC MOD for Baldur's Gate II" label="Kulyok's Xan" modId="Xan_for_BGII" default="1" complexity="minor" cost="15" recommended="npc" package="returningNpcs" />
-						<component id="BG1NPCSoA:75" name="Xan (SoA &amp; ToB)" label="Smiling Imp's Xan" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
+						<!--component id="BG1NPCSoA:75" name="Xan (SoA &amp; ToB)" label="Smiling Imp's Xan" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" /-->
 					</alternatives>
 					<alternatives label="Xzar and Montaron">
 						<mod id="the-return-of-xzar-and-montaron" label="Lava's The Return of Xzar and Montaron">
@@ -838,18 +838,6 @@
 					</mod>
                     <component id="L#-VERRSZABG2" name="Verr'Sza – the rakshasa NPC for BG2EE" label="Verr'Sza - rakshasa CE Naztharune Ranger" modId="verrsza-bg2ee" complexity="minor" />
 				</custom>
-				<mod id="Continuous_End">
-					<component id="Continuous_NPC_for_EET" name="Continuous NPC for EET (Install after NPC mods)" label="Continuous NPC for EET (Install after NPC mods)" modId="Continuous_End" complexity="moderate" noDisplay="1" alwaysIf="Continuous_Ajantis_for_EET,Continuous_Alora_for_EET,Continuous_Branwen_for_EET,Continuous_Coran_for_EET,Continuous_Isra_for_EET,Continuous_Kivan_for_EET,Continuous_Tiax_for_EET,Continuous_Xan_for_EET,Continuous_Yeslick_for_EET" />
-					<component id="Continuous_Ajantis_for_EET" name="Continuous Ajantis for EET (Install after Ajantis BG2 mod)" label="Continuous Ajantis for EET (Install after Ajantis BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="ajantisbg2:0" noDisplay="1" />
-					<component id="Continuous_Alora_for_EET" name="Continuous Alora for EET (Install after Alora BG2 mod)" label="Continuous Alora for EET (Install after Alora BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="Raven-alora_npc_for_bg2" noDisplay="1" />
-					<component id="Continuous_Branwen_for_EET" name="Continuos Branwen for EET (Install after Branwen BG2 mod)" label="Continuous Branwen for EET (Install after Branwen BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="Branwen:0" noDisplay="1" />
-					<component id="Continuous_Coran_for_EET" name="Continuous Coran for EET (Install after Coran BG2 mod)" label="Continuous Coran for EET (Install after Coran BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="O#CoranBGII-main" noDisplay="1" />
-					<component id="Continuous_Kivan_for_EET" name="Continuous Kivan for EET (Install after Kivan BG2 mod)" label="Continuous Kivan for EET (Install after Kivan BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="p#_kivan" noDisplay="1" />
-					<component id="Continuous_Tiax_for_EET" name="Continuous Tiax for EET (Install after Tiax BG2 mod)" label="Continuous Tiax for EET (Install after Tiax BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="Tiax:0" noDisplay="1" />
-					<component id="Continuous_Xan_for_EET" name="Continuous Xan for EET (Install after Xan BG2 mod)" label="Continuous Xan for EET (Install after Xan BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="xan:0" noDisplay="1" />
-					<component id="Continuous_Yeslick_for_EET" name="Continuous Yeslick for EET (Install after Yeslick BG2 mod)" label="Continuous Yeslick for EET (Install after Yeslick BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="yeslicknpc:0" noDisplay="1" />
-					<component id="Continuous_Isra_for_EET" name="Continuous Isra for EET (Install after Isra BG2 mod)" label="Continuous Isra for EET (Install after Isra BG2 mod)" modId="Continuous_End" complexity="minor" alwaysIf="isra_npc_for_bg2" noDisplay="1" />
-				</mod>
 				<banters label="Banters and Crossmods" recommended="npc" package="npcExpansions">
                     <component id="BG1NPCSoA:87" name="Inter Component Banter Pack" label="Inter Component Banter Pack" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
                     <component id="mkhiinbg2:20" name="Crossmod with Baeloth for BG2" label="M'Khiin crossmod with baeloth" modId="mkhiinbg2" displayIf="mkhiinbg2:0" tags="Beamdog" complexity="minor" />
@@ -1520,8 +1508,8 @@
 			<component id="BardicWonders:2008" name="Bardic Wonders: New Bard Spells" label="Add new bard spells" modId="Bardic-Wonders" recommended="spells" complexity="minor" cost="16" />
 			<component id="stratagems:1500" name="Include arcane spells from Icewind Dale: Enhanced Edition" label="IWD Arcane Spell Pack" modId="SwordCoastStratagems" complexity="moderate" />
 			<component id="stratagems:1510" name="Include divine spells from Icewind Dale: Enhanced Edition" label="IWD Divine Spell Pack" modId="SwordCoastStratagems" complexity="moderate" />
-			<component id="stratagems:2500" name="Add 9 new arcane spells" label="Add 9 new arcane spells" recommended="spells" package="scs" modId="SwordCoastStratagems" complexity="moderate" cost="93" />
-			<component id="stratagems:2510" name="Add 6 new divine spells" label="Add 6 new divine spells" recommended="spells" package="scs" modId="SwordCoastStratagems" complexity="moderate" cost="15" />
+			<component id="stratagems:2500" name="Add 9 new arcane spells" label="Add 9 new arcane spells" recommended="spells" modId="SwordCoastStratagems" complexity="moderate" cost="93" />
+			<component id="stratagems:2510" name="Add 6 new divine spells" label="Add 6 new divine spells" recommended="spells" modId="SwordCoastStratagems" complexity="moderate" cost="15" />
 		</add>
 		<update label="Spell Corrections" noBranches="1">
 			<component id="ac-miscellaneous-breathfix" name="Dragon Breath Fix" label="Dragon Breath Fix" modId="AC-Miscellaneous-Tweaks" recommended="spells" complexity="minor" cost="4" />
@@ -1531,7 +1519,7 @@
 			<component id="cd_tweaks_0_weight_created_weapons" name="Change Magically Created Weapons to Zero Weight" label="Change magically created weapons to zero weight" recommended="spells" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2220" complexity="minor" cost="10" />
 			<component id="EET_Tweaks:3000" name="Disable hostile reaction after charm" label="Disable hostile reaction after Charm" recommended="spells" modId="EET_Tweaks" complexity="minor" cost="9" />
 			<component id="DaxTweaks:610" name="Only for Spell Trap (recommended)" label="Use pre-EE Spell Deflection Globe for Spell Trap" modId="Dax-Tweaks" recommended="spells" complexity="minor" />
-			<mod id="SwordCoastStratagems" recommended="spells" package="scs">
+			<mod id="SwordCoastStratagems" recommended="spells">
 				<component id="stratagems:2010" name="Core Stratagems spell-system changes (installed by default by any AI component)" label="Core stratagems spell-system changes" complexity="minor" cost="24" />
 				<component id="stratagems:2030" name="Changes to Restoration" label="Changes to Restoration" complexity="minor" cost="48" />
 				<component id="stratagems:2040" name="The combat protection spells dispelled by Breach are" label="Changes to Shapeshift Spells" complexity="minor" cost="78" />
@@ -1802,6 +1790,7 @@
 			<component id="cd_tweaks_remove_equipped_blur_spell_trap_effects" name="Remove all of the above" label="Remove all of the above" modId="Tweaks-Anthology" default="1" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3151" complexity="minor" />
 		</alternatives>
 		<component id="METweaks:3600" name="Implement a different kind of chunked death animation" label="Implement a different kind of chunked death animation" modId="Olvyn-Tweaks" complexity="minor" />
+		<component id="MorpheusTweaks-OverhauledCreatureSprites" name="HD Sprites" label="HD Sprites" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="major" />
 	</gfx>
 
 	<scripts engine="bg,eet,iwd">
@@ -1844,6 +1833,7 @@
 	</campaigns>
 
 	<base engine="eet">
+		<component id="Continuous_NPC_for_EET" name="Continuous NPC for EET (Install after NPC mods)" label="Continuous NPC for EET" modId="Continuous_End" complexity="moderate" recommended="npc" />
 		<component id="EET_end:0" name="EET core (resource importation)" label="Baldur's Gate: Enhanced Edition Trilogy (EET) - end" modId="EET" required="1" noDisplay="1" complexity="minor" />
 	</base>
 
@@ -2125,6 +2115,8 @@
 			</group>
 			<component id="MorpheusTweaks-Subraces" name="Add Subraces to Character Creation (requires EEex)" label="Add subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" recommended="extended" complexity="moderate" displayIf="EEex:1" />
 			<component id="MorpheusTweaks-SubracesNPCs" name="Recruitable NPCs get subraces" label="Recruitable NPCs get subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="minor" noDisplay="1" alwaysIf="MorpheusTweaks-Subraces" />
+			<component id="MorpheusTweaks-EnergyDamage" name="Radiant and Negative Energy" label="Radiant and Negative Energy" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="moderate" />
+			<component id="SADOEE-QOL-ALLIES-CLEAR-FOG" name="Allies clear the fog of war: summons, familiars, charmed creatures and quest allies reveal the map around them" label="Allies clear the fog of war" modId="SadoEE" engine="bg,eet,iwd" recommended="extended" complexity="minor" />
 		</universal>
 		<stats label="Stats">
 			<hp>

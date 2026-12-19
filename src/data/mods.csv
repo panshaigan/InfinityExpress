@@ -61,7 +61,7 @@ Coran_for_BGII,Coran for BG2,,minor,NPC,https://github.com/Pocket-Plane-Group/Co
 Corthala_Romantique,Corthala Romantique,,minor,NPC-Expansion,https://github.com/Gibberlings3/Corthala_Romantique,BG2,,,2022-04-02,v5,,3435184,"Domi, Beyshaliban, Caetlyn, Meira, jastey",https://gibberlings3.github.io/Documentation/readmes/readme_cr.english.txt
 EE_Cosmetic_Item_Enhancement,"Cosmetic Enhancement Mod for BGEE, BG2EE, IWDEE, EET",,minor,Graphics,https://github.com/DaerosTrollkiller/EE_Cosmetic_Item_Enhancement,BG,,,2023-06-09,v1.0.2,,109911344,DaerosTrollkiller,https://github.com/DaerosTrollkiller/EE_Cosmetic_Item_Enhancement/blob/master/ee_cosmetic_enhancements/readme.md
 Crossmod_Banter_Pack_for_Baldurs_Gate_II,Crossmod Banter Pack for Baldur's Gate II,,medium,NPC-Expansion,https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II,BG2,,,2025-08-19,v30,,6836504,Grim Squeaker,https://gibberlings3.github.io/Documentation/readmes/readme-crossmodbg2.html
-crucible,Crucible,,major,Restructure,https://www.morpheus-mart.com/crucible,BG2,,,2026-11-15,6.1,,257983201,Morpheus562,-
+crucible,Crucible,,major,Restructure,https://gitlab.com/morpheus562/crucible,BG2,,,2026-11-23,v6.1,,256881636,Morpheus562,
 XGTCumulativeCasterLevels,Cumulative Caster Levels,,minor,Mechanics,https://github.com/Xgatt/XGTCumulativeCasterLevels,BG-IWD,,,2026-05-08,0.6b,Prerelease,1284811,Xgatt,-
 Dark-Tidings,Dark Tidings,,major,Quest/Content,https://github.com/AciferBG/Dark-Tidings,BG2,,,2026-09-18,v3.2,,119222705,Acifer,-
 Dax-Tweaks,Dax Tweaks,DT,compilation,Tweaks,https://github.com/Maltodaxtrin/Dax-Tweaks,BG-IWD,,,2026-07-27,1.0.2,,9660534,Daxtreme,-
@@ -82,7 +82,7 @@ bg-eeex-buffbot,EEex Buffbot,,medium,UI,https://github.com/Chrizhermann/bg-eeex-
 EET_Tweaks,EET Tweaks,EETT,compilation,Tweaks,https://github.com/K4thos/EET_Tweaks,BG,,,2019-08-01,v1.12,,17068287,K4thos,https://htmlpreview.github.io/?https://github.com/K4thos/EET_Tweaks/blob/master/EET_Tweaks/readme-EET_Tweaks.html
 eldoth-for-sod,Eldoth for SoD,,minor,NPC,https://downloads.weaselmods.net/download/eldoth-for-sod,BG1,,,2026-05-13,1.1,,136144,Lava,-
 EndlessBG1,Endless BG1,,major,Restructure,https://github.com/Gibberlings3/EndlessBG1,BG1,,,2026-01-27,v20.2,,3481367,jastey,https://gibberlings3.github.io/Documentation/readmes/readme.c%23endlessbg1.english.txt
-EET,Enhanced Edition Trilogy,,major,Base,https://github.com/Gibberlings3/EET,BG,,,2025-04-07,v15.0,,208376304,K4thos,https://gibberlings3.github.io/Documentation/readmes/readme-EET.html
+EET,Enhanced Edition Trilogy,,major,Base,https://github.com/Gibberlings3/EET,BG,,,2026-11-08,v15.0,,208376304,K4thos,https://gibberlings3.github.io/Documentation/readmes/readme-EET.html
 enhanced-powergaming-scripts,Enhanced Powergaming Scripts,,minor,Script,https://www.morpheus-mart.com/enhanced-powergaming-scripts,BG-IWD,,,2026-11-15,19.0,,1787494,Morpheus562,-
 Epic-Thieving,Epic Thieving,,minor,Mechanics,https://github.com/OlvynChuru/Epic-Thieving,BG-IWD,,,2023-06-04,149ac53,,3210824,OlvynChuru,https://forums.beamdog.com/discussion/74158/mod-epic-thieving-more-benefits-from-high-thieving-skills/p1
 Expanded-Thief-Stronghold,Expanded Thief Stronghold,,major,Quest/Content,https://github.com/Spellhold-Studios/Expanded-Thief-Stronghold,BG2,,,2024-12-15,v3.0.0,,10006423,Gebhard Blucher,https://spellhold-studios.github.io/readmes/expanded-thief-stronghold/expanded_thief_stronghold-readme-english.html
@@ -95,7 +95,7 @@ Finch_NPC,Finch NPC,,minor,NPC,https://github.com/Pocket-Plane-Group/Finch_NPC,B
 findit-iwd,Find It! (IWD),,minor,Items,https://downloads.weaselmods.net/download/findit-iwd,IWD,,,2023-03-03,2.6,,248820,Lava,-
 ForcedSlayerTransform,Forced Slayer Transform,,minor,Tweaks,https://github.com/LCA-EET/ForcedSlayerTransform,BG2,,,2026-11-08,v1.1,,15509,LCAMod,-
 forgeit-iwd,Forge It! (IWD),,minor,Items,https://downloads.weaselmods.net/download/forgeit-iwd,IWD,,,2024-09-06,1.9,,477675,Lava,-
-forgotten-armament,Forgotten Armament,FA,compilation,Items,https://www.morpheus-mart.com/forgotten-armament,BG-IWD,,,2026-11-15,7.5,,2640337,Morpheus562,-
+forgotten-armament,Forgotten Armament,FA,compilation,Items,https://gitlab.com/morpheus562/Forgotten-Armament,BG-IWD,,,2026-11-23,v7.6,,1561983,Morpheus562,
 IWDEE-Frostforged,Frostforged,,minor,Items,https://github.com/TheArtisanBG/IWDEE-Frostforged,IWD,main,,2025-09-25,1652f9d,WIP,1988522,TheArtisan,https://theartisanbg.github.io/The-Artisans-Corner/frostforged
 gahesh,Gahesh,,minor,NPC,https://downloads.weaselmods.net/download/gahesh/,BG2,,,2025-12-30,2.3,,9054989,Lava,
 Garrick_Tales-of-a-Troubadour,Garrick: Tales of a Troubadour,,minor,NPC-Expansion,https://github.com/The-Gate-Project/Garrick_Tales-of-a-Troubadour,BG1,,,2025-12-24,v1.28,,7017447,mirandir,-
@@ -211,7 +211,7 @@ shar-teel-bg2ee,Shar-Teel for BG2EE,,minor,NPC,https://downloads.weaselmods.net/
 Sharteel-NPC-SoD,Shar-Teel for SoD,,minor,NPC,https://github.com/11jo/Sharteel-NPC-SoD,BG1,,,2026-09-28,v1.5,,1347924,11jo,https://www.shsforums.net/topic/59065-mod-sharteel-npc-mod-for-sod/
 sir-arkanis-for-sod,Sir Arkanis for SoD,,minor,NPC,https://downloads.weaselmods.net/download/sir-arkanis-for-sod,BG1,,,2026-02-04,1.1,,461542,Lava,-
 skie-the-cost-of-one-girls-soul,Skie: The Cost of One Girl's Soul,,medium,Quest/Content,https://downloads.weaselmods.net/download/skie-the-cost-of-one-girls-soul,BG2,,,2026-08-28,7.1.2,,32673365,Lava,-
-skills-and-abilities,Skills and Abilities,SaA,compilation,Mechanics,https://gitlab.com/morpheus562/Skills-and-Abilities,BG-IWD,,,2026-11-15,6.2,,12883268,Morpheus562,https://gitlab.com/morpheus562/Skills-and-Abilities/-/blob/main/README.md?ref_type=heads
+skills-and-abilities,Skills and Abilities,SaA,compilation,Mechanics,https://gitlab.com/morpheus562/Skills-and-Abilities,BG-IWD,,,2026-11-25,v6.3,,11924993,Morpheus562,https://gitlab.com/morpheus562/Skills-and-Abilities/-/blob/main/README.md?ref_type=heads
 A7-SkipChateauIrenicus,Skip Chateau Irenicus,,minor,Restructure,https://github.com/Argent77/A7-SkipChateauIrenicus,BG2,,,2024-12-07,v3.5,,2764856,Argent77,-
 SkitiaBG2RomanceTweaks,Skitia BG2 Romance Tweaks,,minor,NPC-Expansion,https://github.com/Skitia/SkitiaBG2RomanceTweaks,BG2,,,2023-03-24,2c103a6,,831706,Skitia,-
 SkitiaNPCs,SkitiaNPCs,,,NPC,https://github.com/Skitia/SkitiaNPCs,BG2,,,2026-09-06,v1.16,,21450286,Skitia,https://github.com/Skitia/SkitiaNPCs#readme
@@ -311,13 +311,14 @@ Kim_NPC,Kim NPC,,minor,NPC,https://github.com/11jo/Kim_NPC,BG2,,,2024-02-25,v1.7
 Kitanya-NPC,Kitanya NPC for BGII (WIP),,minor,NPC,https://github.com/Spellhold-Studios/Kitanya-NPC/,BG2,,,2025-01-11,v6.4.1,,3600,Rastor,
 Sarah,Sarah NPC,,minor,NPC,https://github.com/Gibberlings3/Sarah,BG2,,,2025-02-16,v8,,58546321,theacefes,https://gibberlings3.github.io/Documentation/readmes/readme-sarahtob.html
 AutoDescription,AutoDescription,,major,Items,https://github.com/Selphira/AutoDescription,BG,,,2026-11-11,0.9.38,,8619382,Alywenna,
-bg-pathfinding-redux,BG Pathfinding Redux,,minor,Base,https://github.com/zach-hopkins/bg-pathfinding-redux,BG,,,2026-11-07,a06bf48,,502709,AvengerMods,
+bg-pathfinding-redux,BG Pathfinding Redux,,minor,Base,https://github.com/zach-hopkins/bg-pathfinding-redux,BG,,,2026-11-07,v0.1.12-preview,,504429,AvengerMods,
 bg2-wildmage,Wild Mage additions,,medium,Mechanics,https://github.com/BGforgeNet/bg2-wildmage?tab=readme-ov-file#ironman,BG-IWD,,,2026-03-07,v2.5,,1057286,"JOG, burner1024",
 Grey_The_Dog,Grey the Dog,,minor,NPC,https://github.com/Gibberlings3/Grey_The_Dog,BG,,,2024-11-03,v10,,3844852,"jastey, Rabain",https://gibberlings3.github.io/Documentation/readmes/readme.greythedog.english.txt
 LEUI-EET,LEUI-EET,,major,UI,https://github.com/The-Draiken/LEUI-EET,BG-IWD,,,2026-11-04,V1.5,,61634463,TheDraiken,
 NPC-Bodies,NPC Bodies,,medium,Mechanics,https://github.com/The-Draiken/NPC-Bodies,BG-IWD,,,2026-11-04,V2.2,,2650151,"Gunman, Enigmajazz, TheDraiken",
-SadoEE,SadoEE,,medium,UI,https://github.com/sad0/SadoEE,BG-IWD,,,2026-11-22,v1.0.9,,26294106,johnsad0,
+SadoEE,SadoEE,,medium,UI,https://github.com/sad0/SadoEE,BG-IWD,,,2026-11-23,v1.0.10,,26296509,johnsad0,
 BG1-Style-Portraits,BG1 Style Portraits,,medium,Graphics,https://github.com/panshaigan/BG1-Style-Portraits,BG,,,2026-11-13,v0.9.0,,310848797,shaigan,
 Chronicles-of-the-Sword-Coast,Chronicles of  the Sword Coast,CotSC,major,Quest/Content,https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast,BG,,asset,2026-11-21,CotSCV1.5,,67156500,"Hotaru, Mapek",
-morpheus562s-tweaks,Morpheus562's Tweaks,,major,Tweaks,https://www.morpheus-mart.com/morpheus562s-tweaks,BG-IWD,,,2026-11-08,3.1,,2284744,Morpheus562,
+morpheus562s-tweaks,Morpheus562's Tweaks,,major,Tweaks,https://gitlab.com/morpheus562/morpheus-tweaks,BG-IWD,,,2026-11-26,4.3,,4631740746,Morpheus562,
 S9BGEENPCTweaks,S9 BGEE NPC Tweaks,,minor,Tweaks,https://github.com/smeagolheart/S9BGEENPCTweaks,BG1,,,2026-11-21,v1.2a,,11020565,smeagolheart,
+Continuous_End,Continuous End,,medium,NPC,https://github.com/11jo/Continuous_End,BG2,,,2026-09-13,v1.2,,1293545,11jo,

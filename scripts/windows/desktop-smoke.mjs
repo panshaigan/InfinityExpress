@@ -357,9 +357,13 @@ try {
     modsDownloadDir: path.join(fixture, 'mods'), codename: 'download',
     gameDir: game, tp2Hint: 'fixture', gameVersion: null,
   })
+  const listingInput = { weiduPath: weidu, tp2Path: tp2, gameDir: game }
+  assert.deepEqual(await invoke('list_weidu_languages', listingInput), [])
+  const components = await invoke('list_weidu_components', { ...listingInput, lang: 0 })
+  assert.deepEqual(components.map(({ number, label }) => [number, label]), [[0, ['ie_windows_ipc']]])
   const step = {
-    weiduPath: weidu, tp2Path: tp2, gameDir: game, componentNumber: 0,
-    languageIndex: 0, logDir: path.join(fixture, 'logs'), stepFolder: 'fixture-0',
+    ...listingInput, componentNumber: 0,
+    languageIndex: null, logDir: path.join(fixture, 'logs'), stepFolder: 'fixture-0',
   }
   for (let attempt = 0; attempt < 2; attempt++) {
     const result = await invoke('run_weidu_step', { input: {
@@ -369,7 +373,7 @@ try {
     assert.deepEqual(await readFile(path.join(game, 'override', 'ie-windows-ipc.txt')),
       await readFile(path.join(source, 'payload.txt')))
   }
-  passed('Real Windows WeiDU staging, installation, and reinstallation through Tauri IPC')
+  passed('Real Windows WeiDU staging, listing, installation, and reinstallation without a mod language through Tauri IPC')
 
   const snapshot = await invoke('create_named_backup', { input: {
     sourceDir: game, backupRoot: data, gameKey: 'bg1', kind: 'snapshot', name: 'installed', excludeSafeDirs: false,

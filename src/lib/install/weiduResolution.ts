@@ -10,29 +10,16 @@ export interface ResolutionResult {
   error: string | null
 }
 
-export interface ModResolutionBundle {
-  tp2Path: string
-  components: WeiduComponentInfo[]
-  language: ResolvedLanguage | null
-  languageError: string | null
-  componentResults: Map<string, ResolutionResult>
-}
-
-
 /**
- * Prefer an English TRA entry when present; otherwise use the first listed
- * language. Textless mods often declare a single non-English (or placeholder)
- * LANGUAGE block — WeiDU still needs a valid --language index to install.
+ * Prefer an English TRA entry, then the first listed language.
+ * A TP2 with no LANGUAGE entries can install without --language.
  */
 export function pickEnglishLanguage(
   languages: WeiduLanguageInfo[],
-): { language: ResolvedLanguage | null; error: string | null } {
-  if (languages.length === 0) {
-    return { language: null, error: 'No languages listed for mod tp2' }
-  }
+): ResolvedLanguage | null {
   const english = languages.find((l) => l.name.toLowerCase().includes('english'))
-  const chosen = english ?? languages[0]!
-  return { language: { index: chosen.index, source: 'auto' }, error: null }
+  const chosen = english ?? languages[0]
+  return chosen ? { index: chosen.index, source: 'auto' } : null
 }
 
 /** Designated WeiDU number from `weiduFolder:N` ids; null for LABEL ids. */
