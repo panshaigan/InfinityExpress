@@ -458,6 +458,7 @@
 			<npc label="Joinable NPCs">
 				<bioware>
 					<component id="k9SHarteel-SoD" name="Install Shar-Teel NPC Mod" label="Shar-Teel" modId="Sharteel-NPC-SoD" complexity="minor" cost="5" package="customNpcs" />
+					<component id="L#-Faldorn-SOD" name="Faldorn for Siege of Dragonspear" label="Faldorn" modId="faldorn-for-sod" complexity="minor" cost="2" />
 				</bioware>
 				<banters>
 					<component id="C#Ajantis_SoD_NPC-crossmod_content" name="Ajantis SoD NPC: Crossmod Content" label="Ajantis crossmod" modId="Ajantis_BG1_Expansion" recommended="npc" package="npcExpansions" complexity="minor" cost="1" />
@@ -638,7 +639,7 @@
                     <component id="Dorn:0" name="Dorn expanded romance by trinit" label="Dorn expanded romance" modId="Bg2Dorn" engine="bg2" complexity="minor" package="romances" />
 				</romances>
 				<bioware label="Returning Original Cast NPCs">
-					<mod id="Ajantis_BG2" label="jastey's Sir Ajantis">
+					<mod id="Ajantis_BG2" label="Ajantis">
 						<component id="ajantisbg2:0" name="Sir Ajantis NPC for BGII" label="Ajantis" complexity="minor" cost="20" recommended="npc" package="returningNpcs" />
 						<component id="ajantisbg2:1" name="Install the unique BG(II):EE BAM for Ajantis' Family Shield" label="Install the unique BG(II):EE BAM for Ajantis' Family Shield" alwaysIf="ajantisbg2:0" noDisplay="1" complexity="minor" cost="1" />
 						<component id="ajantisbg2:40" name="Speed: 1 hour real time (standard) minimum between Dialogues" label="Speed: 1 hour real time (standard) minimum between dialogues" alwaysIf="ajantisbg2:0" noDisplay="1" complexity="minor" cost="1" />
@@ -657,22 +658,26 @@
 						<component id="L#-DynaheirBG2EE" name="Dynaheir for Baldur's Gate 2: EE" label="Core" core="1" complexity="minor" cost="10" recommended="npc" package="returningNpcs" />
 						<component id="L#-DynaheirBG2EE-PID" name="Dynaheir for Baldur's Gate 2: EE - Player-Initiated Dialogues" label="Player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-DynaheirBG2EE" noDisplay="1" />
 					</mod>
+					<mod id="faldorn-bg2ee" label="Faldorn instead of Cernd">
+						<component id="FaldornBG2:0" name="Faldorn NPC for BG2EE" label="Core" core="1" complexity="minor" cost="6" recommended="npc" package="returningNpcs" />
+						<component id="FaldornBG2:1" name="Faldorn NPC for BG2EE: Player-Initiated Dialogues (PIDs)" label="Player-initiated dialogues (PIDs)" complexity="minor" cost="2" alwaysIf="FaldornBG2:0" noDisplay="1" />
+					</mod>
 					<alternatives label="Kivan">
 						<component id="p#_kivan" name="Kivan of Shilmista" label="Domi's Kivan and Deheriana" modId="Kivan_and_Deheriana" default="1" complexity="minor" cost="9" recommended="npc" package="returningNpcs" />
 					</alternatives>
 					<mod id="mkhiinbg2" label="M'Khiin" tags="Beamdog" engine="bg2">
 						<component id="mkhiinbg2:0" name="M'Khiin NPC for BG2EE" label="M'Khiin" core="1" complexity="minor" recommended="npc" package="returningNpcs" />
 					</mod>
-					<mod id="shar-teel-bg2ee" label="Lava's Shar-Teel">
+					<mod id="shar-teel-bg2ee" label="Shar-Teel">
 						<component id="L#-SHARTEELBG2EE" name="Shar-Teel for Baldur's Gate 2: Enhanced Edition" label="Shar-Teel" complexity="minor" cost="6" recommended="npc" package="returningNpcs" />
 						<component id="L#-SHARTEELBG2EE-PIDS" name="Shar-Teel for Baldur's Gate 2: Enhanced Edition - Player Initiated Dialogues (PIDs)" label="Player-initiated dialogues (PIDs)" complexity="minor" cost="2" alwaysIf="L#-SHARTEELBG2EE" noDisplay="1" />
 					</mod>
 					<component id="xan:0" name="[Xan] Xan NPC MOD for Baldur's Gate II" label="Xan" modId="Xan_for_BGII" default="1" complexity="minor" cost="15" recommended="npc" package="returningNpcs" />
-					<mod id="the-return-of-xzar-and-montaron" label="Lava's The Return of Xzar and Montaron">
+					<mod id="the-return-of-xzar-and-montaron" label="Xzar and Montaron">
 						<component id="L#-XzarAndMontaron" name="The Return of Xzar and Montaron" label="Xzar and Montaron" core="1" complexity="minor" cost="10" recommended="npc" package="returningNpcs" />
 						<component id="L#-XzarAndMontaron-PIDs" name="The Return of Xzar and Montaron - Player-Initiated Dialoges" label="Player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-XzarAndMontaron" noDisplay="1" />
 					</mod>
-					<component id="yeslicknpc:0" name="Yeslick is a regular Fighter-Cleric" label="Pixel Kaiser's Yeslick" modId="Yeslick-NPC" default="1" complexity="minor" cost="4" recommended="npc" package="returningNpcs" />
+					<component id="yeslicknpc:0" name="Yeslick is a regular Fighter-Cleric" label="Yeslick" modId="Yeslick-NPC" default="1" complexity="minor" cost="4" recommended="npc" package="returningNpcs" />
 				</bioware>
 				<custom label="Custom NPCs">
 					<mod id="Adrian-NPC" label="Adrian - half-elven LE sorcerer">
@@ -1459,8 +1464,8 @@
 			<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_BARD" name="Bard" label="Make Clara a bard" modId="A7-NoEENPCs" recommended="npc" package="npcChoices" complexity="minor" cost="7" />
 			<alternatives label="Make Hexxat a...">
 				<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_ASSASSIN" name="Assassin" label="Assassin" modId="A7-NoEENPCs" complexity="minor" />
-				<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_FIGHTER_ASSASSIN" name="Fighter / Assassin" label="Fighter/Assassin" modId="A7-NoEENPCs" recommended="npc" package="npcChoices" default="1" complexity="minor" cost="11" />
-				<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_FIGHTER_SHADOWDANCER" name="Fighter / Shadowdancer" label="Fighter / Shadowdancer" modId="A7-NoEENPCs" complexity="minor" />
+				<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_FIGHTER_ASSASSIN" name="Fighter / Assassin" label="Fighter/Assassin" modId="A7-NoEENPCs" default="1" complexity="minor" cost="11" />
+				<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_FIGHTER_SHADOWDANCER" name="Fighter / Shadowdancer" label="Fighter / Shadowdancer" modId="A7-NoEENPCs" complexity="minor" recommended="npc" package="npcChoices" />
 			</alternatives>
 			<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_CHAOS_SORCERER" name="Chaos Sorcerer" label="Make Neera a Chaos Sorcerer" modId="A7-NoEENPCs" recommended="npc" package="npcChoices" complexity="minor" cost="21" />
 			<component id="p#_kivan_deheriana_wildmage" name="Wild Mage" label="Make Deheriana (f/m/c) a Wild Mage" modId="Kivan_and_Deheriana" displayIf="p#_kivan" complexity="minor" cost="4" />
@@ -1476,7 +1481,7 @@
 			<component id="S9BGEENPCTweaks:400" name="Make Dynaheir a Sorcerer" label="Make Dynaheir a Sorcerer" modId="S9BGEENPCTweaks" recommended="npc" package="npcChoices" />
 			<component id="S9BGEENPCTweaks:410" name="Make Faldorn an Avenger" label="Make Faldorn an Avenger" modId="S9BGEENPCTweaks" recommended="npc" package="npcChoices" />
 			<component id="S9BGEENPCTweaks:418" name="Make Kagain a Dwarven Defender" label="Make Kagain a Dwarven Defender" modId="S9BGEENPCTweaks" recommended="npc" package="npcChoices" />
-			<component id="S9BGEENPCTweaks:420" name="Make Kivan an Archer" label="Make Kivan an Archer" modId="S9BGEENPCTweaks" />
+			<component id="S9BGEENPCTweaks:420" name="Make Kivan an Archer" label="Make Kivan an Archer" modId="S9BGEENPCTweaks" recommended="npc" package="npcChoices" />
 			<component id="S9BGEENPCTweaks:430" name="Make Safana a Swashbuckler" label="Make Safana a Swashbuckler" modId="S9BGEENPCTweaks" recommended="npc" package="npcChoices" />
 			<component id="S9BGEENPCTweaks:450" name="Make Skie a Shadowdancer" label="Make Skie a Shadowdancer" modId="S9BGEENPCTweaks" recommended="npc" package="npcChoices" />
 		</group>
