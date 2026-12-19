@@ -251,7 +251,6 @@
 					<component id="OL-EEEE-CLOAKWOOD-BRIDGE" name="EEEE: Daenni's Bridge Bandits" label="Daenni's Bridge Bandits" complexity="minor" cost="1" />
 				</mod>
 				<component id="AWizardDidIt-Blackhearts_BG1" name="Install Blackhearts for &quot;BGEE&quot; or &quot;EET including BGEE and BG2EE&quot;" label="Blackhearts" modId="Black-Hearts" recommended="blendWell" complexity="major" cost="13" />
-				<component id="SotSC:0" name="Shades of the Sword Coast – Expansion Pack for BGEE" label="Shades of the Sword Coast" desc="Adds many smaller quests and encounters" modId="shades-of-the-sword-coast" complexity="major" cost="58" />
 				<mod id="The_Calling" label="The Calling" recommended="extended">
 					<component id="cd_the_calling_mage" name="The Calling: Mage - The Cursed Bracers" label="Mage - the Cursed Bracers" complexity="moderate" cost="6" />
 					<component id="cd_the_calling_fighter" name="The Calling: Fighter - Expanded Gnoll Fortress" label="Fighter - Expanded Gnoll Fortress" complexity="moderate" cost="18" />
@@ -260,14 +259,7 @@
 					<component id="cd_the_calling_thief" name="The Calling: Thief - The Bargain" label="Thief - the Bargain" complexity="moderate" cost="2" />
 					<component id="cd_the_calling_peaceful_kaishas_resolution" name="Peaceful Werewolf Isle Resolution" label="Peaceful Werewolf Isle Resolution" recommended="vanillaPlus" complexity="minor" cost="2" />
 				</mod>
-				<component id="Coutelier-AerieBG1" name="Aerie for BG:EE" label="Aerie in BG:EE" recommended="extended" modId="AerieBG1" complexity="minor" cost="2" />
-				<component id="L#-THEVANISHINGOFSKIESILVERSHIELD" name="The Vanishing of Skie Silvershield – a new quest for BGEE that lets Eldoth and Skie join your party sooner" label="The Vanishing of Skie Silvershield" recommended="extended" desc="Lets Eldoth and Skie join your party sooner" modId="the-vanishing-of-skie-silvershield" complexity="minor" cost="2" />
 				<component id="NQR" name="NecromancersQuestRestored. Restores the original BG1 freedom in the Arkion/Nemphre/Ordulinian questline in a bloodless way." label="Necromancers Quest Restored" modId="NecromancersQuestRestored" recommended="restoration" complexity="minor" cost="1" />
-				<mod id="gorgon" label="Gorgon's Eye">
-					<component id="gorgon:0" name="Install The Gorgon's Eye" label="Gorgon's Eye" core="1" complexity="major" />
-					<component id="gorgon:1" name="Give portraits to all characters added from this mod" label="Give portraits to all characters added from this mod" alwaysIf="gorgon:0" noDisplay="1" complexity="minor" />
-					<component id="gorgon:4" name="Add More Pickpocketable Items" label="Add more Pickpocketable items" complexity="minor" />
-				</mod>
 				<mod id="baldurian-bar-hop" label="Baldurian Bar Hop" engine="bg1">
 					<component id="baldurianbarhop:0" name="Thirst Things First" label="Thirst Things First" complexity="minor" />
 					<component id="baldurianbarhop:10" name="Dress to Distress" label="Dress to Distress" complexity="minor" />
@@ -285,15 +277,13 @@
 						<component id="AY-ChattyImoen-CharSnds" name="Chatty Imoen: Expanded Character Sounds" label="Expanded character sounds" complexity="minor" cost="2" />
 						<component id="AY-ChattyImoen-NPCInteractions" name="Chatty Imoen: Add NPC Interactions" label="Add NPC interactions" complexity="minor" cost="1" />
 					</mod>
-					<component id="garrick-mirandir" name="Garrick: Tales of a Troubadour" label="Garrick: Tales of a Troubadour" modId="Garrick_Tales-of-a-Troubadour" complexity="minor" cost="4" package="npcExpansions" />
 					<component id="XanBG1Friend:0" name="Xan's friendship path for BG1" label="Xan Friendship" modId="Xan_BG1_Friendship" complexity="minor" cost="2" package="npcExpansions" />
-					<component id="Domi-CoranBGFriend-Main" name="Coran's Extended BG Friendship Talks" label="Coran Friendship" modId="CoranBGFriend" complexity="minor" cost="1" package="npcExpansions" />
-					<component id="neera_expansion" name="Neera Expansion" label="Neera Expansion" modId="Neera-Expansion" tags="Beamdog" complexity="minor" cost="2" package="npcExpansions" />
 					<mod id="Ajantis_BG1_Expansion" label="Ajantis Expansion">
 						<component id="AjantisBG1Expansion-main" name="Installs Ajantis BG1 Expansion Modification" label="Ajantis BG1 expansion modification" core="1" complexity="minor" cost="5" package="npcExpansions" />
 						<component id="AjantisBG1Expansion-shieldBAM" name="Install the unique BG:EE BAM for Ajantis' Family Shield" label="Ajantis BG1 expansion modification - install the unique BG:EE BAM for Ajantis' Family Shield" alwaysIf="AjantisBG1Expansion-main" noDisplay="1" complexity="minor" cost="1" />
 					</mod>
 					<component id="Artisans_Rasaad_BG1:0" name="Rasaad Expansion for Baldur's Gate: Enhanced Edition" label="Rasaad Expansion" modId="Rasaad-Expansion-BG1" tags="Beamdog" complexity="minor" cost="2" package="npcExpansions" />
+					<component id="neera_expansion" name="Neera Expansion" label="Neera Expansion" modId="Neera-Expansion" tags="Beamdog" complexity="minor" cost="2" package="npcExpansions" />
 				</expansions>
 				<romances label="Romances" noBranches="1" package="romances">
 					<mod id="BG1NPC">
@@ -307,23 +297,14 @@
 					</mod>
 					<mod id="Neera-Expansion" label="Neera Expansion" tags="Beamdog">
 						<component id="neera_romanceable_by_women" name="Make Neera romanceable by women" label="Make Neera romanceable by women" complexity="minor" cost="1" />
-						<component id="rasaad_romanceable_by_men" name="Make Rasaad romanceable by men" label="Make Rasaad romanceable by men" complexity="minor" cost="1" />
 					</mod>
 				</romances>
 				<custom label="Custom NPCs">
                     <component id="FinchNPC-main" name="Finch NPC" label="Finch - gnomish NG cleric" modId="Finch_NPC" package="customNpcs" complexity="minor" />
-                    <mod id="Gavin_BG">
-                        <component id="b!gavin_main" name="Gavin NPC for Tutu, BGT, and BG:EE" label="Gavin - human NG cleric" core="1" package="customNpcs" complexity="minor" />
-                        <component id="b!gavin_pid" name="Gavin: Player Initiated Dialogue" label="Gavin: Player Initiated Dialogue" complexity="minor" noDisplay="1" alwaysIf="b!gavin_main" />
-                    </mod>
                     <component id="valerie:0" name="Valerie NPC Mod for BG1 Tutu, BGT BG:EE and EET" label="Valerie - human LG sorcerer" modId="Valerie-NPC" complexity="minor" package="customNpcs" cost="2" />
                     <component id="Helga:0" name="Helga NPC Mod" label="Helga - dwarven CN fighter/cleric" core="1" modId="Helga-BG1" package="customNpcs" complexity="minor" />
 					<component id="Helga:3" name="Fighter/Priest of Haela (Fighter Multi-class)" label="Fighter/Priest of Haela (Fighter Multi-class)" modId="Helga-BG1" engine="bg1,bg2" complexity="minor" alwaysIf="Helga:0" noDisplay="1" />
                     <component id="Drake:0" name="Default Portrait (The Artisan)" label="Drake - human NG Priest of Tyr" modId="Drake" package="customNpcs" complexity="minor" cost="5" />
-                    <mod id="Indira_NPC">
-                        <component id="IndiraNPC-main" name="Indira NPC" label="Indira - half-elven LG fighter/mage" core="1" complexity="minor" />
-                        <component id="IndiraNPC-interjections" name="Install Interjections for Indira (BETA)" label="Install Interjections for Indira (BETA)" noDisplay="1" alwaysIf="IndiraNPC-main" />
-                    </mod>
                     <component id="isra_npc_for_bg" name="Isra NPC Mod for BG:EE, EET, BGT and TuTu" label="Isra - human LG paladin" core="1" modId="Isra-NPC" package="customNpcs" complexity="minor" />
                     <mod id="Emily-BG1">
                         <component id="Emily:0" name="Emily NPC for BG1EE" label="Emily - half-elven NG Archer" core="1" package="customNpcs" complexity="minor" />
@@ -342,8 +323,6 @@
                         <component id="Recorder:0" name="Recorder NPC MoD" label="Recorder - gnomish NG Lorekeeper (bard)" package="customNpcs" complexity="minor" />
                         <component id="Recorder:1" name="Recorder's Music" label="Recorder's Music" complexity="minor" noDisplay="1" alwaysIf="Recorder:0" />
                     </mod>
-                    <component id="Sirene:0" name="Sirene NPC for Baldur's Gate: Enhanced Edition" label="Sirene - tiefling LG Martyr (paladin)" core="1" modId="Sirene-BG1" package="customNpcs" complexity="minor" />
-                    <component id="L#-VERRBGEE" name="Verr'Sza - the rakshasa NPC for BG1EE" label="Verr'Sza - rakshasa CE Naztharune Ranger" modId="verrsza-bg1ee" complexity="minor" />
                     <component id="Vienxay:0" name="Vienxay NPC for BG1EE" label="Vienxay - elven NE Shadowmage" modId="Vienxay-BG1" package="customNpcs" complexity="minor" />
                     <component id="gv#_glams_npc_pack" name="Glam's NPC Pack for BG:EE, BGT and BG TUTU" label="Glam's NPC Pack" modId="Glam-NPC-Pack" desc="5 NPCs" package="customNpcs" complexity="minor" />
 				</custom>
@@ -477,22 +456,8 @@
 				</mod>
 			</restructure>
 			<npc label="Joinable NPCs">
-				<expansions>
-					<component id="kinfriendship:1" name="M'Khiin Friendship for Siege of Dragonspear" label="M'Khiin expansion" modId="M-khiin-Friendship" tags="Beamdog" recommended="npc" package="npcExpansions" complexity="minor" cost="2" />
-				</expansions>
-				<bioware label="Returning Playable NPCs" unfolded="1" recommended="npc" package="returningNpcs">
-					<component id="L#-ELDOTH-SOD" name="Eldoth for the Siege of Dragonspear" label="Eldoth" modId="eldoth-for-sod" complexity="minor" cost="3" />
-					<component id="L#-Faldorn-SOD" name="Faldorn for Siege of Dragonspear" label="Faldorn" modId="faldorn-for-sod" complexity="minor" cost="2" />
-					<component id="k9SHarteel-SoD" name="Install Shar-Teel NPC Mod" label="Shar-Teel" modId="Sharteel-NPC-SoD" complexity="minor" cost="5" />
-					<component id="AddKagainDD" name="Assign Dwarven Defender kit to Kagain" label="Continuous Kagain (Dwarven Defender)" desc="Continuous, but mute" modId="continuous-npcs" engine="bg1" complexity="minor" cost="3" />
-					<component id="AddXan" name="[Xan] Add Xan to SoD and BG2" label="Continuous Xan" desc="Continuous, but mute" modId="continuous-npcs" engine="bg1" complexity="minor" />
-					<component id="AddYeslick" name="[Yeslick] Add Yeslick to SoD and BG2" label="Continuous Yeslick" desc="Continuous, but mute" modId="continuous-npcs" engine="bg1" complexity="minor" />
-					<group label="Continuous Kivan (Archer)" engine="bg1">
-						<component id="AddKivanArcher" name="[Kivan] Assign Archer kit to Kivan" label="Core" desc="Continuous, but mute" modId="continuous-npcs" core="1" complexity="minor" />
-						<component id="KivanTimedQuest" name="[Kivan] Removed Kivan's timed quest" label="Removed Kivan's Timed Quest" modId="continuous-npcs" complexity="minor" />
-						<component id="KivanAbilityScores" name="[Kivan] Slightly Boost Kivan's Ability Scores" label="Slightly boost Kivan's Ability Scores" modId="continuous-npcs" complexity="minor" />
-					</group>
-                    <component id="L#-ARKANIS-SOD" name="Sir Arkanis for Siege of Dragonspear" label="Arkanis - dwarven LG paladin" modId="sir-arkanis-for-sod" complexity="minor" />
+				<bioware>
+					<component id="k9SHarteel-SoD" name="Install Shar-Teel NPC Mod" label="Shar-Teel" modId="Sharteel-NPC-SoD" complexity="minor" cost="5" package="customNpcs" />
 				</bioware>
 				<banters>
 					<component id="C#Ajantis_SoD_NPC-crossmod_content" name="Ajantis SoD NPC: Crossmod Content" label="Ajantis crossmod" modId="Ajantis_BG1_Expansion" recommended="npc" package="npcExpansions" complexity="minor" cost="1" />
@@ -575,7 +540,7 @@
 					<component id="hidden_adventures-tunnel_saradush" name="A Tunnel for Saradush" label="A Tunnel for Saradush" complexity="minor" cost="1" />
 					<component id="hidden_adventures-masktemple_docks" name="Temple of Mask in Docks District" label="Temple of Mask in Docks District" complexity="minor" cost="2" />
 				</mod>
-				<component id="CorthalaRomantique-SphereGuard" name="Install Leonora Content: A Guard for the Sphere" label="A Guard for the Sphere" desc="Corthala Romantique's Leonora Content" modId="Corthala_Romantique" complexity="minor" cost="3" />
+				<component id="CorthalaRomantique-SphereGuard" name="Install Leonora Content: A Guard for the Sphere" label="A Guard for the Sphere" desc="Corthala Romantique's Leonora Content" modId="Corthala_Romantique" complexity="minor" cost="3" recommended="extended" />
                 <component id="alternatives:0" name="Alternatives" label="Alternatives" modId="Alternatives" recommended="extended" complexity="moderate" />
                 <component id="Assassinations:0" name="Assassinations mod for Baldur's Gate II" label="Assassinations" modId="Assassinations" recommended="extended" complexity="moderate" cost="4" />
 				<mod id="Romantic_Encounters_BG2" label="Romantic Encounters" recommended="extended">
@@ -601,17 +566,10 @@
 				</mod>
 				<component id="ThroneoftheMadGod:0" name="Throne of the Mad God" label="Throne of the Mad God" modId="Throne-of-the-Mad-God" recommended="extended" complexity="major" cost="46" />
 				<component id="Poisoned_pathways:0" name="Poisoned pathways" label="Poisoned Pathways" modId="Poisoned-Pathways" recommended="extended" complexity="major" cost="35" />
-				<component id="TangledIsle:0" name="Yes, but don't patch existing save games" label="Athkatlan Grounds: The Tangled Oak Isle" modId="tangled-oak-isle" complexity="major" cost="16" />
-				<component id="L#-OOZESLOUNGE" name="Athkatlan Grounds: The Ooze's Lounge - a new area under Athkatlan Slums" label="Athkatlan Grounds: The Ooze's Lounge" modId="oozes-lounge" complexity="major" cost="8" />
-				<alternatives label="SoD's Skie plot closure">
-					<component id="L#-SKIECOST-MAINQUEST" name="Skie: The Cost of One Girl's Soul - New quest for Baldur's Gate 2 EE" label="Skie: The Cost of One Girl's Soul" modId="skie-the-cost-of-one-girls-soul" recommended="extended" complexity="minor" cost="6" />
-					<component id="sod2bg2_skie_closure:0" name="SoD to BG2: Skie Closure" label="Skie Closure" modId="sod2bg2_skie_closure" complexity="minor" />
-				</alternatives>
+				<component id="sod2bg2_skie_closure:0" name="SoD to BG2: Skie Closure" label="Skie Closure" modId="sod2bg2_skie_closure" complexity="minor" recommended="extended" />
 				<component id="cowledmenace:1000" name="Main Component" label="Cowled Menace" modId="CowledMenace" recommended="extended" complexity="major" cost="5" />
 				<component id="AWizardDidIt-Blackhearts_BG2" name="Install Blackhearts for &quot;BG2EE only&quot;" label="Blackhearts" modId="Black-Hearts" recommended="extended" displayIfNot="AWizardDidIt-Blackhearts_BG1" complexity="moderate" />
 				<component id="Autumns_Twilight:0" name="Autumn's Twilight MOD" label="Autumn's Twilight" modId="bg2-autumns-twilight-mod" complexity="major" />
-                <component id="BG1NPCSoA:0" name="Water Gardens. New Athkatla's district &amp; new quests" label="Water Gardens. New Athkatla's district &amp; new quests" modId="BG1-NPCs-for-SoA-ToB" complexity="moderate" />
-				<component id="BG1NPCSoA:55" name="Expanded cirqus quest (Standard difficulty)" label="Expanded cirqus quest (Standard difficulty)" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
 				<mod id="Chronicles-of-the-Sword-Coast" label="Chronicles of the Sword Coast" recommended="blendWell">
 					<component id="CotSC:33" name="QC: River District in Athkatla" label="River District in Athkatla" />
 					<component id="CotSC:34" name="QC: Ranger and His Wife" label="Ranger and His Wife" />
@@ -638,10 +596,8 @@
 					<component id="mazzy:0" name="Mazzy Friendship" label="Mazzy Friendship" modId="Mazzy-Friendship" complexity="minor" cost="2" />
 					<component id="korganfriendship:0" name="Korgan Friendship for BG2: ToB" label="Korgan Friendship" modId="Korgan-Friendship" complexity="minor" cost="2" />
 					<component id="sarevokfriendship:0" name="Sarevok Friendship for BGII: ToB" label="Sarevok Friendship" modId="Sarevok-Friendship" complexity="minor" cost="2" />
-					<component id="viconia:0" name="Viconia Friendship" label="Viconia Friendship" modId="Viconia-Friendship" complexity="minor" cost="2" />
 					<component id="Dorn_friendship" name="Dorn Friendship for BG2EE" label="Dorn Friendship" modId="Dorn-Friendship" tags="Beamdog" complexity="minor" cost="2" />
 					<component id="HexxatFriendship:0" name="Hexxat Friendship for BG2EE" label="Hexxat Friendship" modId="Hexxat-Friendship" tags="Beamdog" complexity="minor" cost="2" />
-					<component id="YoshimosRemorse:0" name="Yoshimo's Remorse" label="Yoshimo's Remorse" desc="Makes Yoshimo a playable NPC in SoD" modId="Yoshimos_Remorse" complexity="minor" cost="4" />
 					<component id="korgan:0" name="Korgan's Redemption" label="Korgan's Redemption" desc="Provides the possibility of redeeming Korgan if Mazzy is in your party." modId="Korgan-Redemption" complexity="minor" cost="3" />
 					<component id="Wings:0" name="Wings for BG2:EE" label="Wings - Aerie expansion" modId="Wings" complexity="minor" cost="7" />
 				</expansions>
@@ -661,9 +617,6 @@
 					<mod id="Nalia_At_Last" label="Nalia at Last (ToB Romance)">
 						<component id="Nalia_at_Last:0" name="[Nalia at Last (ToB Romance)] Bring me my wife, Nalia, the thief/mage." label="Nalia at Last (ToB Romance)" complexity="minor" cost="2" package="romances" />
 						<component id="Nalia_at_Last:1" name="[Nalia At Last: Romance Theme Soundtrack] Romance Theme Music" label="Romance Theme Music" alwaysIf="Nalia_at_Last:0" noDisplay="1" complexity="minor" cost="1" />
-					</mod>
-					<mod id="yoshimo-romance" label="Yoshimo Romance">
-						<component id="L#-YOSHIMO-ROMANCE" name="Yoshimo Romance and additional friendship talks for BG2 / BG2EE" label="Yoshimo Romance" complexity="minor" cost="9" package="romances" />
 					</mod>
 					<mod id="Edwin-Romance" label="Edwin Romance">
 						<component id="LaufeysEdwinRomance-Main" name="Edwin Romance" label="Edwin Romance" complexity="minor" cost="8" package="romances" />
@@ -685,108 +638,41 @@
                     <component id="Dorn:0" name="Dorn expanded romance by trinit" label="Dorn expanded romance" modId="Bg2Dorn" engine="bg2" complexity="minor" package="romances" />
 				</romances>
 				<bioware label="Returning Original Cast NPCs">
-					<alternatives label="Ajantis">
-						<mod id="Ajantis_BG2" label="jastey's Sir Ajantis">
-							<component id="ajantisbg2:0" name="Sir Ajantis NPC for BGII" label="jastey's Sir Ajantis" complexity="minor" cost="20" recommended="npc" package="returningNpcs" />
-							<component id="ajantisbg2:1" name="Install the unique BG(II):EE BAM for Ajantis' Family Shield" label="Install the unique BG(II):EE BAM for Ajantis' Family Shield" alwaysIf="ajantisbg2:0" noDisplay="1" complexity="minor" cost="1" />
-							<component id="ajantisbg2:40" name="Speed: 1 hour real time (standard) minimum between Dialogues" label="Speed: 1 hour real time (standard) minimum between dialogues" alwaysIf="ajantisbg2:0" noDisplay="1" complexity="minor" cost="1" />
-						</mod>
-						<component id="BG1NPCSoA:60" name="Ajantis (SoA &amp; ToB)" label="Smiling Imp's Ajantis" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<alternatives label="Alora">
-						<component id="Raven-alora_npc_for_bg2" name="Chosen of Mystra's Alora NPC Mod (Requires Throne of Bhaal)" label="Raven's Alora" modId="Alora-NPC-for-BG2" complexity="minor" cost="4" recommended="npc" package="returningNpcs" />
-						<component id="BG1NPCSoA:25" name="Alora (SoA &amp; ToB)" label="Smiling Imp's Alora" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
+					<mod id="Ajantis_BG2" label="jastey's Sir Ajantis">
+						<component id="ajantisbg2:0" name="Sir Ajantis NPC for BGII" label="Ajantis" complexity="minor" cost="20" recommended="npc" package="returningNpcs" />
+						<component id="ajantisbg2:1" name="Install the unique BG(II):EE BAM for Ajantis' Family Shield" label="Install the unique BG(II):EE BAM for Ajantis' Family Shield" alwaysIf="ajantisbg2:0" noDisplay="1" complexity="minor" cost="1" />
+						<component id="ajantisbg2:40" name="Speed: 1 hour real time (standard) minimum between Dialogues" label="Speed: 1 hour real time (standard) minimum between dialogues" alwaysIf="ajantisbg2:0" noDisplay="1" complexity="minor" cost="1" />
+					</mod>
 					<component id="zdbae:0" name="Baeloth BG2" label="Baeloth" modId="BaeBG2" tags="Beamdog" complexity="minor" cost="4" recommended="npc" package="returningNpcs" />
-					<alternatives label="Branwen">
-						<component id="Branwen:0" name="Branwen BG2 NPC mod for players and modders" label="Kulyok's Branwen" modId="Branwen_for_BGII" recommended="npc" package="returningNpcs" complexity="minor" />
-						<component id="BG1NPCSoA:10" name="Branwen NPC in BG2 (SoA)" label="Smiling Imp's Branwen" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<component id="LivingClara-main" name="Living Clara" label="Clara instead of Hexxat" desc="Includes Darkside Anomen" modId="LivingClara" tags="Beamdog" complexity="minor" cost="8" />
-					<alternatives label="Coran">
-						<mod id="Coran_for_BGII" label="Kulyok's Coran">
-							<component id="O#CoranBGII-main" name="Coran NPC MOD for Baldur's Gate II" label="Kulyok's Coran" complexity="minor" cost="5" recommended="npc" package="returningNpcs" />
-							<component id="O#CoranBGII-Delete_original_Coran" name="Delete old Coran from the Forest of Tethyr (RECOMMENDED)" label="Delete old Coran from the forest of tethyr (recommended)" alwaysIf="O#CoranBGII-main" noDisplay="1" complexity="minor" cost="1" />
-						</mod>
-						<component id="BG1NPCSoA:20" name="Coran &amp; Safana Chronicles (SoA &amp; ToB)" label="Smiling Imp's Coran &amp; Safana" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<alternatives label="Dynaheir">
-						<mod id="dynaheir-bg2ee" label="Lava's Dynaheir instead of Minsc">
-							<component id="L#-DynaheirBG2EE" name="Dynaheir for Baldur's Gate 2: EE" label="Core" core="1" complexity="minor" cost="10" recommended="npc" package="returningNpcs" />
-							<component id="L#-DynaheirBG2EE-PID" name="Dynaheir for Baldur's Gate 2: EE - Player-Initiated Dialogues" label="Player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-DynaheirBG2EE" noDisplay="1" />
-						</mod>
-						<!--component id="BG1NPCSoA:65" name="Dynaheir (SoA)" label="Smiling Imp's Dynaheir" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" /-->
-					</alternatives>
-					<alternatives label="Faldorn">
-						<mod id="faldorn-bg2ee" label="Lava's Faldorn instead of Cernd">
-							<component id="FaldornBG2:0" name="Faldorn NPC for BG2EE" label="Core" core="1" complexity="minor" cost="6" recommended="npc" package="returningNpcs" />
-							<component id="FaldornBG2:1" name="Faldorn NPC for BG2EE: Player-Initiated Dialogues (PIDs)" label="Player-initiated dialogues (PIDs)" complexity="minor" cost="2" alwaysIf="FaldornBG2:0" noDisplay="1" />
-						</mod>
-						<component id="BG1NPCSoA:40" name="Faldorn's New Leaf (SoA &amp; ToB)" label="Smiling Imp's Faldorn" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<component id="BG1NPCSoA:6" name="Brave Sir Garrick NPC in BG2 (SoA)" label="Garrick" modId="BG1-NPCs-for-SoA-ToB" recommended="npc" package="returningNpcs" complexity="minor" />
-					<alternatives label="Kagain">
-						<component id="AddKagainDD" name="Assign Dwarven Defender kit to Kagain" label="Morpheus562's Continuous Kagain (Dwarven Defender)" desc="Continuous, but mute" modId="continuous-npcs" complexity="minor" cost="3" />
-						<component id="BG1NPCSoA:35" name="Store with Vanilla Items Only" label="Smiling Imp's Kagain's Corner" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" recommended="npc" package="returningNpcs" />
-					</alternatives>
+					<component id="LivingClara-main" name="Living Clara" label="Clara instead of Hexxat" desc="Includes Darkside Anomen" modId="LivingClara" tags="Beamdog" complexity="minor" cost="8" recommended="npc" package="returningNpcs" />
+					<mod id="Coran_for_BGII" label="Coran">
+						<component id="O#CoranBGII-main" name="Coran NPC MOD for Baldur's Gate II" label="Coran" complexity="minor" cost="5" recommended="npc" package="returningNpcs" />
+						<component id="O#CoranBGII-Delete_original_Coran" name="Delete old Coran from the Forest of Tethyr (RECOMMENDED)" label="Delete old Coran from the forest of tethyr (recommended)" alwaysIf="O#CoranBGII-main" noDisplay="1" complexity="minor" cost="1" />
+					</mod>
 					<mod id="khalid-bg2" label="Khalid instead of Jaheira">
 						<component id="L#-KHALIDBG2EE" name="Khalid for BG2EE" label="Core" core="1" complexity="minor" cost="7" recommended="npc" package="returningNpcs" />
 						<component id="L#-KHALIDBG2EE-PIDS" name="Khalid for BG2EE: Player-Initiated Dialogues" label="Player-initiated dialogues" complexity="minor" cost="1" alwaysIf="L#-KHALIDBG2EE" noDisplay="1" />
 					</mod>
+					<mod id="dynaheir-bg2ee" label="Dynaheir instead of Minsc">
+						<component id="L#-DynaheirBG2EE" name="Dynaheir for Baldur's Gate 2: EE" label="Core" core="1" complexity="minor" cost="10" recommended="npc" package="returningNpcs" />
+						<component id="L#-DynaheirBG2EE-PID" name="Dynaheir for Baldur's Gate 2: EE - Player-Initiated Dialogues" label="Player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-DynaheirBG2EE" noDisplay="1" />
+					</mod>
 					<alternatives label="Kivan">
-						<group label="Morpheus562's Continuous Kivan (Archer)">
-							<component id="AddKivanArcher" name="[Kivan] Assign Archer kit to Kivan" label="Core" desc="Continuous, but mute" modId="continuous-npcs" core="1" complexity="minor" />
-							<component id="KivanTimedQuest" name="[Kivan] Removed Kivan's timed quest" label="Removed Kivan's Timed Quest" modId="continuous-npcs" complexity="minor" />
-							<component id="KivanAbilityScores" name="[Kivan] Slightly Boost Kivan's Ability Scores" label="Slightly boost Kivan's Ability Scores" modId="continuous-npcs" complexity="minor" />
-						</group>
 						<component id="p#_kivan" name="Kivan of Shilmista" label="Domi's Kivan and Deheriana" modId="Kivan_and_Deheriana" default="1" complexity="minor" cost="9" recommended="npc" package="returningNpcs" />
-						<!--component id="BG1NPCSoA:70" name="Kivan (SoA &amp; ToB)" label="Smiling Imp's Kivan" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" /-->
 					</alternatives>
 					<mod id="mkhiinbg2" label="M'Khiin" tags="Beamdog" engine="bg2">
 						<component id="mkhiinbg2:0" name="M'Khiin NPC for BG2EE" label="M'Khiin" core="1" complexity="minor" recommended="npc" package="returningNpcs" />
 					</mod>
-					<alternatives label="Quayle and Tiax">
-						<group label="Separate by Lava and Kulyok">
-							<mod id="quayle-bg2" label="Lava's Quayle instead of Aerie">
-								<component id="L#-QUAYLEBG2" name="Quayle NPC for Baldur's Gate 2" label="Core" core="1" complexity="minor" cost="7" recommended="npc" package="returningNpcs" />
-								<component id="L#-QUAYLEBG2-PID" name="Quayle NPC: Player-Initiated Dialogues" label="Quayle NPC: player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-QUAYLEBG2" noDisplay="1" />
-							</mod>
-							<component id="Tiax:0" name="Tiax NPC MOD for Baldur's Gate II" label="Kulyok's Tiax" modId="Tiax_for_BGII" complexity="minor" recommended="npc" package="returningNpcs" />
-						</group>
-						<component id="BG1NPCSoA:50" name="Gnomes in the City: Quayle &amp; Tiax (SoA &amp; ToB)" label="Smiling Imp's Quayle &amp; Tiax" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<alternatives label="Shar-Teel">
-						<mod id="shar-teel-bg2ee" label="Lava's Shar-Teel">
-							<component id="L#-SHARTEELBG2EE" name="Shar-Teel for Baldur's Gate 2: Enhanced Edition" label="Shar-Teel for Baldur's Gate 2: Enhanced Edition" complexity="minor" cost="6" recommended="npc" package="returningNpcs" />
-							<component id="L#-SHARTEELBG2EE-PIDS" name="Shar-Teel for Baldur's Gate 2: Enhanced Edition - Player Initiated Dialogues (PIDs)" label="Player-initiated dialogues (PIDs)" complexity="minor" cost="2" alwaysIf="L#-SHARTEELBG2EE" noDisplay="1" />
-						</mod>
-						<component id="BG1NPCSoA:2" name="Shar-Teel NPC in BG2. &quot;Nightbringer of Shar&quot; (SoA)" label="Smiling Imp's Shar-Teel" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<alternatives label="Skie">
-						<mod id="skie-the-cost-of-one-girls-soul" label="Lava's Skie">
-							<component id="L#-SKIECOST-NPCSKIE" name="Skie: The Cost of One Girl's Soul - Allow Skie to return as a joinable NPC" label="Skie: The Cost of One Girl's Soul" complexity="minor" cost="3" recommended="npc" package="returningNpcs" />
-							<component id="L#-SKIECOST-NPCSKIEPIDS" name="Skie: The Cost of One Girl's Soul - Add Player-Initiated Dialogue (PID) for Skie" label="Add player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-SKIECOST-NPCSKIE" noDisplay="1" />
-						</mod>
-						<component id="BG1NPCSoA:8" name="Skie &amp; Eldoth NPCs in BG2 (SoA)" label="Smiling Imp's Skie &amp; Eldoth" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<alternatives label="Xan">
-						<component id="AddXan" name="[Xan] Add Xan to SoD and BG2" label="Morpheus562's Continuous Xan" desc="Continuous, but mute" modId="continuous-npcs" complexity="minor" />
-						<component id="xan:0" name="[Xan] Xan NPC MOD for Baldur's Gate II" label="Kulyok's Xan" modId="Xan_for_BGII" default="1" complexity="minor" cost="15" recommended="npc" package="returningNpcs" />
-						<!--component id="BG1NPCSoA:75" name="Xan (SoA &amp; ToB)" label="Smiling Imp's Xan" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" /-->
-					</alternatives>
-					<alternatives label="Xzar and Montaron">
-						<mod id="the-return-of-xzar-and-montaron" label="Lava's The Return of Xzar and Montaron">
-							<component id="L#-XzarAndMontaron" name="The Return of Xzar and Montaron" label="The Return of Xzar and Montaron" core="1" complexity="minor" cost="10" recommended="npc" package="returningNpcs" />
-							<component id="L#-XzarAndMontaron-PIDs" name="The Return of Xzar and Montaron - Player-Initiated Dialoges" label="Player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-XzarAndMontaron" noDisplay="1" />
-						</mod>
-						<component id="BG1NPCSoA:45" name="Xzar and Monty Murder Mysteries (SoA &amp; ToB) (R, 18+!)" label="Smiling Imp's Xzar and Monty Murder Mysteries" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<alternatives label="Yeslick">
-						<component id="AddYeslick" name="[Yeslick] Add Yeslick to SoD and BG2" label="Morpheus562's Continuous Yeslick" desc="Continuous, but mute" modId="continuous-npcs" complexity="minor" />
-						<component id="yeslicknpc:0" name="Yeslick is a regular Fighter-Cleric" label="Pixel Kaiser's Yeslick" modId="Yeslick-NPC" default="1" complexity="minor" cost="4" recommended="npc" package="returningNpcs" />
-						<component id="BG1NPCSoA:4" name="Yeslick Orothiar NPC in BG2 (SoA)" label="Smiling Imp's Yeslick" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
-					</alternatives>
-					<component id="BG1NPCSoA:11" name="ToB-part for Shar-Teel or/and Yeslick, Garrick, Branwen, Skie, Eldoth" label="ToB-part for Shar-Teel or/and Yeslick, Garrick, Branwen, Skie, Eldoth" modId="BG1-NPCs-for-SoA-ToB" package="customNpcs" complexity="minor" noDisplay="1" alwaysIf="BG1NPCSoA:2|BG1NPCSoA:4|BG1NPCSoA:6|BG1NPCSoA:10|BG1NPCSoA:8" />
+					<mod id="shar-teel-bg2ee" label="Lava's Shar-Teel">
+						<component id="L#-SHARTEELBG2EE" name="Shar-Teel for Baldur's Gate 2: Enhanced Edition" label="Shar-Teel" complexity="minor" cost="6" recommended="npc" package="returningNpcs" />
+						<component id="L#-SHARTEELBG2EE-PIDS" name="Shar-Teel for Baldur's Gate 2: Enhanced Edition - Player Initiated Dialogues (PIDs)" label="Player-initiated dialogues (PIDs)" complexity="minor" cost="2" alwaysIf="L#-SHARTEELBG2EE" noDisplay="1" />
+					</mod>
+					<component id="xan:0" name="[Xan] Xan NPC MOD for Baldur's Gate II" label="Xan" modId="Xan_for_BGII" default="1" complexity="minor" cost="15" recommended="npc" package="returningNpcs" />
+					<mod id="the-return-of-xzar-and-montaron" label="Lava's The Return of Xzar and Montaron">
+						<component id="L#-XzarAndMontaron" name="The Return of Xzar and Montaron" label="Xzar and Montaron" core="1" complexity="minor" cost="10" recommended="npc" package="returningNpcs" />
+						<component id="L#-XzarAndMontaron-PIDs" name="The Return of Xzar and Montaron - Player-Initiated Dialoges" label="Player-initiated dialogues" complexity="minor" cost="2" alwaysIf="L#-XzarAndMontaron" noDisplay="1" />
+					</mod>
+					<component id="yeslicknpc:0" name="Yeslick is a regular Fighter-Cleric" label="Pixel Kaiser's Yeslick" modId="Yeslick-NPC" default="1" complexity="minor" cost="4" recommended="npc" package="returningNpcs" />
 				</bioware>
 				<custom label="Custom NPCs">
 					<mod id="Adrian-NPC" label="Adrian - half-elven LE sorcerer">
@@ -795,14 +681,6 @@
 					</mod>
 					<component id="SisterVigilantes_Angelo-main" name="Angelo NPC MOD for Baldur's Gate II" label="Angelo - human CN fighter/mage" modId="Angelo" complexity="minor" cost="9" package="customNpcs" />
 					<component id="AurenAseph-main" name="Auren Aseph for BG2:ToB" label="Auren Aseph - human NG fighter" core="1" modId="AurenAseph" package="customNpcs" complexity="minor" />
-					<mod id="dvaradime">
-						<component id="L#-DVARADIME" name="Dvaradime - Baldur's Gate 2: EE NPC" label="Dvaradime - dwarven NG fighter/mage/thief" core="1" complexity="minor" />
-						<component id="L#-DVARADIME-PID" name="Dvaradime - Player-Initiated Dialogue" label="Dvaradime - Player-Initiated Dialogue" complexity="minor" noDisplay="1" alwaysIf="L#-DVARADIME" />
-					</mod>
-					<mod id="skie-the-cost-of-one-girls-soul">
-						<component id="L#-SKIECOST-NPCEDDARD" name="Skie: The Cost of One Girl's Soul - The Return of Eddard Silvershield (quest &amp; a joinable NPC)" label="Eddard - human NG Caravan Intercessor (Bard)" engine="bg2" complexity="minor" />
-						<component id="L#-SKIECOST-NPCEDDARDPIDS" name="Skie: The Cost of One Girl's Soul - Add Player-Initiated Dialogue (PID) for Eddard" label="Add Player-Initiated Dialogue (PID) for Eddard" complexity="minor" alwaysIf="L#-SKIECOST-NPCEDDARD" noDisplay="1" />
-					</mod>
 					<mod id="Fade-NPC" label="Fade - tiefling CN Shadowdancer">
 						<component id="Fade:0" name="Fade: An NPC for Baldur's Gate II: SoA and ToB" label="Tiefling CN Shadowdancer" core="1" complexity="minor" cost="8" package="customNpcs" />
 						<component id="Fade:1" name="Fade NPC: reactions to Romantic Encounters (RE may be installed before or after this component)" label="Reactions to romantic encounters" complexity="minor" cost="2" alwaysIf="Fade:0" noDisplay="1" />
@@ -812,12 +690,7 @@
                         <component id="L#-Fhaugy" name="Fhaugy - Baldur's Gate 2: EE NPC" label="Fhaugy - half-orc TN monk" core="1" complexity="minor"  package="customNpcs" />
                         <component id="L#-Fhaugy-PID" name="Fhaugy: Player-Initiated Dialogues (PIDs)" label="Fhaugy: Player-Initiated Dialogues (PIDs)" complexity="minor" noDisplay="1" alwaysIf="L#-Fhaugy" />
                     </mod>
-                    <mod id="fyalvara">
-                        <component id="L#-fyalvara-BC" name="Make Fyalvara a kitless fighter." label="Fyalvara - human TN fighter" core="1" complexity="minor" />
-                        <component id="fyalvara:3" name="Fyalvara - install Player-Initiated Dialogues?" label="Fyalvara - install Player-Initiated Dialogues?" noDisplay="1" alwaysIf="L#-fyalvara-BC|L#-fyalvara-WS" />
-                    </mod>
                     <component id="Gahesh:0" name="Gahesh NPC" label="Gahesh - half-orc LG sorcerer" modId="gahesh" complexity="minor"  package="customNpcs" />
-                    <component id="b!gavin_bg2_2700" name="Speed: 45 minutes real time minimum between dialogues" label="Gavin - human NG cleric" core="1" modId="Gavin_BG2" package="customNpcs" complexity="minor" />
                     <component id="isra_npc_for_bg2" name="Isra for BGII" label="Isra - human LG Cavalier" core="1" modId="Isra-NPC-BG2" package="customNpcs" complexity="minor" />
                     <component id="kelsey:0" name="Kelsey" label="Kelsey - human NG sorcerer" core="1" modId="Kelsey" package="customNpcs" complexity="minor" />
                     <component id="keto:0" name="Keto-SOA NPC" label="Keto - human NG bard" core="1" modId="Keto" package="customNpcs" complexity="minor" />
@@ -825,10 +698,6 @@
                     <component id="ninde_npc_for_bg2" name="Ninde NPC Mod for BGII" label="Ninde - elven NE necromancer" modId="Ninde-NPC" package="customNpcs" complexity="minor" />
                     <component id="paina:0" name="Pai'Na NPC for BG2:EE" label="Pai'Na - half-drow TN Hivemaster (druid)" modId="Pai-Na-NPC-mod-for-BG2-EE" package="customNpcs" complexity="minor" />
                     <component id="saradas_magic_npc_for_bg2_monk" name="Saradas has a monk sprite (original)" label="Saradas - human LN priest/mage" modId="Saradas-Magic-BG2" package="customNpcs" complexity="minor" />
-                    <mod id="Sirene-NPC-for-BG2-EE">
-                        <component id="Sirene_BG2:0" name="Sirene NPC for BG2:EE" label="Sirene - tiefling LG Martyr" core="1" package="customNpcs" complexity="minor" />
-                        <component id="Sirene_BG2:1" name="BG1 Default (sporeboy)" label="BG1 Default (sporeboy)" complexity="minor" noDisplay="1" alwaysIf="Sirene_BG2:0" />
-                    </mod>
 					<mod id="SkitiaNPCs" label="Skitia NPCs">
 						<component id="SkitiaNPCs:0" name="Skitia NPCs for Baldur's Gate 2" label="Skitia NPCs" core="1" package="customNpcs" complexity="minor" />
 						<component id="SkitiaNPCs:2" name="Romance Theme Music" label="Romance Theme Music" package="customNpcs" />
@@ -836,10 +705,8 @@
 					<mod id="Solaufeins_Rescue_NPC" label="Solaufein - drow LN fighter">
 						<component id="JasteysSolaufeinRescue-Main" name="Solaufein's Rescue: Jastey's Solaufein NPC for BGII" label="Solaufein - drow LN fighter" complexity="minor" cost="10" package="customNpcs" />
 					</mod>
-                    <component id="L#-VERRSZABG2" name="Verr'Sza – the rakshasa NPC for BG2EE" label="Verr'Sza - rakshasa CE Naztharune Ranger" modId="verrsza-bg2ee" complexity="minor" />
 				</custom>
 				<banters label="Banters and Crossmods" recommended="npc" package="npcExpansions">
-                    <component id="BG1NPCSoA:87" name="Inter Component Banter Pack" label="Inter Component Banter Pack" modId="BG1-NPCs-for-SoA-ToB" complexity="minor" />
                     <component id="mkhiinbg2:20" name="Crossmod with Baeloth for BG2" label="M'Khiin crossmod with baeloth" modId="mkhiinbg2" displayIf="mkhiinbg2:0" tags="Beamdog" complexity="minor" />
 					<component id="adrian_crossmod_content" name="Crossmod content" label="Adrian crossmod" modId="Adrian-NPC" alwaysIf="adrian_sorcerer" noDisplay="1" complexity="minor" cost="2" />
                     <component id="isra_npc_for_bg2_crossmod_content" name="Isra Crossmod Content" label="Isra Crossmod Content" modId="Isra-NPC-BG2" noDisplay="1" alwaysIf="isra_npc_for_bg2" />
@@ -877,25 +744,22 @@
 				</tweaks>
 			</npc>
 			<quest>
-				<mod id="HTaM" label="Heroes, Thieves and Moneylenders">
+				<mod id="HTaM" label="Heroes, Thieves and Moneylenders" recommended="extended">
 					<component id="HerThiMoney:0" name="Component 1. Interjections &amp; Mini-quests (by Austin &amp; Arcanecoast Team)" label="Interjections &amp; Mini-quests" complexity="minor" />
 					<component id="HerThiMoney:10" name="Component 2. First Calimport Bank Pack (by Scheele &amp; Austin &amp; Arcanecoast Team)" label="First Calimport Bank Pack" complexity="minor" />
 					<component id="HerThiMoney:20" name="Component 3. Shadow-Covered Love &amp; Death (by Alisia &amp; Austin)" label="Shadow-Covered Love" complexity="minor" />
 					<component id="HerThiMoney:30" name=" Component 4. The Missing Troll Case (by Alisia &amp; Austin)" label="The Missing Troll Case" complexity="minor" />
 					<component id="HerThiMoney:40" name="Component 5. Unlocked original dialogs of all NPC (by Tipun &amp; Austin)" label="Unlocked original dialogs of all NPC" complexity="minor" />
 				</mod>
-				<component id="SearchGuild:0" name="Detective Guild of Athkatla (by Scheele, Alisia, Austin &amp; Arcanecoast Team)" label="Detective Guild of Athkatla" modId="SearchGuild" complexity="major" />
 			</quest>
 			<items label="Items">
 				<add label="New Items" noBranches="1" unfolded="1">
 					<component id="u#_under-represented_items" name="Underrepresented Items From Icewind Dale II" label="Underrepresented items from Icewind Dale II" modId="Under-Respresented_Items" recommended="blendWell" complexity="minor" cost="3" />
-					<component id="L#-SKIECOST-SHOP" name="Skie: The Cost of One Girl's Soul - Add brand new SoD-oriented items to BG2" label="Brand new SoD-oriented items" modId="skie-the-cost-of-one-girls-soul" recommended="extended" complexity="minor" cost="2" />
 					<component id="A7-IMPROVEDARCHER-BOWS_AND_AMMO" name="Add +4 arrows, bolts and powerful bows to the game" label="+4 arrows, bolts and powerful bows" modId="A7-ImprovedArcher" recommended="blendWell" complexity="minor" cost="3" />
 					<component id="cowledmenace:2100" name="Appropriate Rewards for High-Level Spellcasters (recommended)" label="Appropriate items for high-level Spellcasters" modId="CowledMenace" recommended="extended" complexity="minor" cost="1" />
 					<component id="jarnip:0" name="Jarnip: New Bonus Merchant in the Adventurers Mart" label="Jarnip: New bonus merchant in the Adventurers Mart" modId="Jarnip" recommended="extended" complexity="minor" cost="3" />
 					<component id="Jarnip:1" name="Jarnip in ToB: A New Merchant in Saradush" label="Jarnip in ToB: A New Merchant in Saradush" modId="Jarnip" recommended="extended" complexity="minor" />
-					<component id="PlanarItems:0" name="Revised Items" label="Planaritems" modId="PlanarItems" complexity="minor" />
-					<component id="cd_spc_creslyn_item_pack" name="Creslyn's BG2 Item Pack" label="Creslyn's Item Pack" modId="SP_Collection" complexity="minor" />
+					<component id="cd_spc_creslyn_item_pack" name="Creslyn's BG2 Item Pack" label="Creslyn's Item Pack" modId="SP_Collection" complexity="minor" recommended="extended" />
 					<mod id="forgotten-armament" label="Forgotten Armament" recommended="blendWell">
 						<component id="ForgottenArmament-RubyRay" name="Add Ruby Ray Scrolls to Trademeet Store" label="Ruby Ray Scrolls in Trademeet Store" complexity="minor" cost="1" />
 						<component id="ForgottenArmament-FreedomScroll" name="Add Freedom Scrolls to Ribald's Store (Pre-Underdark)" label="Freedom Scrolls in Ribald's Store (pre-Underdark)" complexity="minor" cost="1" />
@@ -981,7 +845,6 @@
 					</mod>
 					<component id="randomiser:9000" name="Cespenar can forge SoA items" label="Cespenar can forge SoA items" engine="bg2,eet" recommended="vanillaPlus" modId="randomiser" complexity="minor" cost="2" />
 					<component id="swordap:0" name="Improved Haer'Dalis' swords (special for Kania)" label="Improved Haer'Dalis' Swords" modId="HaerDalis-Swords" recommended="extended" complexity="minor" cost="2" />
-					<component id="L#-OfHeirloomsAndClasses" name="Of Heirlooms and Classes - new forgeable artifacts for different classes" label="Of Heirlooms and Classes" desc="New artifacts forgeable by Cromwell" modId="of-heirlooms-and-classes" recommended="extended" complexity="minor" cost="4" />
 					<mod id="Tweaks-Anthology" label="Item Upgrade" recommended="blendWell">
 						<component id="cd_tweaks_cromwell_updates_wk_items" name="Allow Cromwell to Upgrade Watcher's Keep Items" label="Allow Cromwell to upgrade Watcher's Keep items" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_1220" complexity="minor" cost="5" />
 						<component id="cd_tweaks_cespenar_updates_soa_items" name="Allow Cespenar to Use Cromwell Recipes" label="Allow Cespenar to use Cromwell recipes" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_1230" complexity="minor" cost="5" />
@@ -1581,7 +1444,6 @@
 				<update>
                     <component id="cd_project_javelin" name="Project Javelin" label="Project Javelin" modId="Project_Javelin" recommended="extended" complexity="moderate" />
 					<component id="cd_tweaks_2h_bastard_swords" name="Two-Handed Bastard Swords" label="Two-handed bastard swords" modId="Tweaks-Anthology" recommended="extended" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2020" complexity="minor" cost="37" />
-					<component id="cd_tweaks_2h_katanas" name="Two-Handed Katanas" label="Two-handed katanas" modId="Tweaks-Anthology" recommended="extended" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2030" complexity="minor" cost="29" />
 				</update>
 				<upgrade>
 					<component id="rr:8" name="Upgradeable Equipment" label="Upgradeable thieves and bards equipment" modId="rogue_rebalancing" recommended="extended" complexity="minor" cost="3" />
@@ -1601,10 +1463,6 @@
 				<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_FIGHTER_SHADOWDANCER" name="Fighter / Shadowdancer" label="Fighter / Shadowdancer" modId="A7-NoEENPCs" complexity="minor" />
 			</alternatives>
 			<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_CHAOS_SORCERER" name="Chaos Sorcerer" label="Make Neera a Chaos Sorcerer" modId="A7-NoEENPCs" recommended="npc" package="npcChoices" complexity="minor" cost="21" />
-			<group label="Make Viconia...">
-				<component id="L#-VIC-REV-M-SH-C" name="Multi-class: Shadowdancer/Cleric" label="...A Shadowdancer/cleric" modId="viconia-revamped" complexity="minor" cost="8" />
-				<component id="L#-VIC-REV-ABI" name="Add special ability: Embrace of Shar" label="Add a special ability for Viconia: Embrace of Shar" modId="viconia-revamped" recommended="npc" package="npcChoices" complexity="minor" cost="3" />
-			</group>
 			<component id="p#_kivan_deheriana_wildmage" name="Wild Mage" label="Make Deheriana (f/m/c) a Wild Mage" modId="Kivan_and_Deheriana" displayIf="p#_kivan" complexity="minor" cost="4" />
 			<component id="SkillsAndAbilitiesXanSorcererOptimized" name="Optimize ability scores (STR 17, DEX 19, CON 16, INT 11, WIS 10, CHA 17)" label="Make Xan a Fighter/Sorcerer" recommended="npc" package="npcChoices" modId="skills-and-abilities" complexity="minor" />
 			<alternatives label="Upgrade Nalia's thief Class to...">
@@ -1613,7 +1471,6 @@
 				<component id="cd_tweaks_nalia_thief_level_7" name="To Thief level 7" label="Level 7 (further increases Open Locks, Pick Pockets)" modId="Tweaks-Anthology" recommended="npc" package="npcChoices" default="1" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_4212" complexity="minor" cost="7" />
 				<component id="cd_tweaks_nalia_thief_level_8" name="To Thief level 8" label="Level 8 (further increases Pick Pockets, adds Single Weapon Style)" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_4213" complexity="minor" />
 			</alternatives>
-			<component id="YoshimosRemorse:2" name="Bounty Hunter 13 / Fighter" label="Make Yoshimo a Bounty Hunter 13 / fighter in ToB"  modId="Yoshimos_Remorse" displayIf="YoshimosRemorse:0" complexity="minor" cost="2" />
 			<component id="Morpheus562sKitpackDBSarevok" name="Assign kit to Sarevok" label="Make Sarevok a Deathbringer" modId="morpheus562s-kitpack" recommended="npc" package="npcChoices" engine="bg2,eet" complexity="minor"/>
 			<component id="Morpheus562sKitpackRashemaar1" name="Assign kit to Minsc" label="Assign kit to Minsc" modId="morpheus562s-kitpack" engine="bg,eet" recommended="npc" package="npcChoices" complexity="minor" />
 			<component id="S9BGEENPCTweaks:400" name="Make Dynaheir a Sorcerer" label="Make Dynaheir a Sorcerer" modId="S9BGEENPCTweaks" recommended="npc" package="npcChoices" />
@@ -1650,6 +1507,7 @@
 		</group>
 		<component id="cd_tweaks_mp_kickout_dialogue" name="Improved Multi-Player Kick-Out Dialogues" label="Improved multi-player kick-out dialogues" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_1070" complexity="minor" />
 		<component id="SubtleD_Item_Tweaks:1093" name="Only +1 Bonus Slots AND Limited to 7th Level Spells" label="Nerf Edwin's Amulet" modId="SubtleD_Item_Tweaks" default="1" recommended="npc" package="npcChoices" complexity="minor" />
+		<component id="Continuous_NPC_for_EET" name="Continuous NPC for EET (Install after NPC mods)" label="Continuous NPC for EET" modId="Continuous_End" complexity="moderate" recommended="npc" />
 	</npcChoices>
 
 	<sounds recommended="sounds">
@@ -1732,7 +1590,6 @@
 		</group>
 		<component id="sha_BG1StylePortraits_PC_Portraits" name="Replace and expand PC Portrait collection" label="Replace and expand PC Portrait collection" modId="BG1-Style-Portraits" engine="bg,eet" recommended="gfx" complexity="minor" />
 		<component id="cd_icpp_iwd2" name="Icewind Dale AND Icewind Dale II Portraits" label="Install IWD1 and IWD2 portraits" modId="Infinity_Collection_Portrait_Pack" engine="iwd" alwaysIf="IWD_EET_integration:100" complexity="minor" />
-		<component id="cd_tweaks_no_drow_avatars_in_underdark" name="No Drow Avatars On Party In Underdark [Weimer]" label="No drow avatars on party in Underdark" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3170" complexity="minor" recommended="gfx" />
 		<component id="EET_Tweaks:1050" name="Cameo NPCs appearance" label="Cameo NPCs from BG1" desc="Coran, Tiax, etc" modId="EET_Tweaks" engine="bg2,eet" complexity="minor" recommended="gfx" />
 	</portraits>
 
@@ -1790,7 +1647,6 @@
 			<component id="cd_tweaks_remove_equipped_blur_spell_trap_effects" name="Remove all of the above" label="Remove all of the above" modId="Tweaks-Anthology" default="1" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3151" complexity="minor" />
 		</alternatives>
 		<component id="METweaks:3600" name="Implement a different kind of chunked death animation" label="Implement a different kind of chunked death animation" modId="Olvyn-Tweaks" complexity="minor" />
-		<component id="MorpheusTweaks-OverhauledCreatureSprites" name="HD Sprites" label="HD Sprites" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="major" />
 	</gfx>
 
 	<scripts engine="bg,eet,iwd">
@@ -1833,7 +1689,6 @@
 	</campaigns>
 
 	<base engine="eet">
-		<component id="Continuous_NPC_for_EET" name="Continuous NPC for EET (Install after NPC mods)" label="Continuous NPC for EET" modId="Continuous_End" complexity="moderate" recommended="npc" />
 		<component id="EET_end:0" name="EET core (resource importation)" label="Baldur's Gate: Enhanced Edition Trilogy (EET) - end" modId="EET" required="1" noDisplay="1" complexity="minor" />
 	</base>
 
@@ -1873,7 +1728,7 @@
 			<component id="METweaks:2200" name="Make creatures take up less space" label="Make creatures take up less space" modId="Olvyn-Tweaks" complexity="minor" cost="4" />
 		</tweaks>
 		<ai label="AI enhancements / Sword Coast Stratagems (SCS)" recommended="combat">
-			<component id="METweaks:2400" name="Make enemies change their attack targets more quickly" label="Make enemies change their attack targets more quickly" recommended="higherDifficulty" modId="Olvyn-Tweaks" engine="bg,iwd,eet" complexity="minor" cost="12" />
+			<component id="METweaks:2400" name="Make enemies change their attack targets more quickly" label="Make enemies change their attack targets more quickly" recommended="combat" modId="Olvyn-Tweaks" engine="bg,iwd,eet" complexity="minor" cost="12" />
 			<mod id="SwordCoastStratagems" label="AI Enhancements Initialization" engine="iwd">
 				<component id="stratagems:6020" name="Smarter general AI and better calls for help" label="Smarter general AI and better calls for help" complexity="major" />
 				<component id="stratagems:6700" name="Revised Icewind Dale Undead" label="Revised Icewind Dale undead" complexity="moderate" />
@@ -1999,7 +1854,6 @@
 		<component id="AutoLoot:0" name="Bubb's Auto Loot, for Baldur's Gate Enhanced Edition Games" label="Bubb's Auto Loot" modId="AutoLoot" complexity="minor" cost="112" />
 		<component id="BuffBot-Main" name="BuffBot: In-Game Buff Automation" label="Buffbot: In-game buff automation" modId="bg-eeex-buffbot" displayIf="EEex:1" complexity="moderate" />
 		<component id="BuffBot-LuaJIT" name="BuffBot: EEex LuaJIT Support (auto-detected)" label="BuffBot: EEex LuaJIT Support" modId="bg-eeex-buffbot" complexity="minor" alwaysIf="BuffBot-Main" noDisplay="1" />
-		<component id="cd_tweaks_restored_loading_hints" name="Restored Loading Hints" label="Restored loading hints" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3400" complexity="minor" cost="20" />
 		<group label="Save game tweaks">
 			<component id="cd_tweaks_personalize_savename_opt6" name="Use scheme: 000000000-[Protagonist] Save-Name" label="Use save filenames scheme: 000000000-[protagonist] save-name" engine="bg,eet,iwd,pst" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3295" complexity="minor" cost="4" />
 			<component id="cd_tweaks_create_interval_four_saves_15" name="Every 15 minutes (cycle through four saves)" label="Interval saves every 15 minutes" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3354" complexity="minor" cost="5" />
@@ -2021,25 +1875,12 @@
 			<component id="A7_MISCTWEAKS_DUALCLASS_BACK_BUTTON" name="Reactivate &quot;Back&quot; button in the Dual-Class menu" label="Reactivate 'back' button in the dual-class menu" modId="A7-MiscTweaks" recommended="fixes" complexity="minor" cost="2" />
 			<component id="A7_MISCTWEAKS_TOOLTIPS_DISABLE_CRE" name="Disable creature tooltips" label="Disable creature tooltips" modId="A7-MiscTweaks" engine="bg,eet,iwd,pst" complexity="minor" cost="45" />
 		</mod>
-		<sadoee modId="SadoEE" label="SadoEE enhancements" engine="bg,eet">
-			<component modId="SadoEE" id="SADOEE-SORTED-LOOT" name="Sorted loot: on the ground, in containers and in the loot bar" label="Sorted loot - on the ground, in containers and in the loot bar" complexity="minor" />
-			<component modId="SadoEE" id="SADOEE-QOL-MOUSE-BUTTONS" name="Mouse buttons: middle click, buttons 4 to 8 and the wheel, alone or with Shift / Ctrl / Alt, run any action of the game's keybindings or attack-move (button 4 by default), set in the SadoEE options page (requires EEex)" label="Add mouse buttons handling"  complexity="minor" displayIf="EEex:1" />
-			<component modId="SadoEE" id="SADOEE-QOL-ATTACK-MOVE" name="Attack-move: the selected party walks to the cursor fighting every enemy seen on the way, RTS style; bound by the Mouse buttons component (button 4 by default) (requires EEex)" label="Attack-move: the selected party walks to the cursor fighting every enemy seen on the way, RTS style; bound by the Mouse buttons component (button 4 by default) (requires EEex)" complexity="minor" noDisplay="1" alwaysIf="SADOEE-QOL-MOUSE-BUTTONS" />
-			<component modId="SadoEE" id="SADOEE-PARTY-BIG" name="Big party: 7 to 32 members (an extra portrait bar, the game's scripts and dialogues extended to members 7+)" label="Allow more than 6 party members" complexity="moderate" />
-		</sadoee>
 	</ui>
 
 	<ui engine="bg,eet,iwd">
         <component id="db-diablofication-camera_lock" name="Camera Lock (Beta)" label="Camera Lock" modId="bg-diablofication" engine="bg,eet,iwd" complexity="minor" />
 		<component id="cd_tweaks_colorize_npc_names_brightness_normal" name="Normal brightness" label="Colorize NPC names and tooltips" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_250" complexity="minor" />
 		<component id="cd_tweaks_colorblind_overlays" name="Enhanced Overlays for Colorblind Players [Fouinto]" label="Enhanced overlays for colorblind players" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_220" complexity="minor" />
-		<sadoee label="SadoEE enhancements" engine="bg,eet" recommended="lowerDifficulty">
-			<component modId="SadoEE" id="SADOEE-MAIN-BG2-LOOK" name="Baldur's Gate II look (recommended)" label="Common stash" complexity="moderate" />
-			<component modId="SadoEE" id="SADOEE-OPT-LOSESTASH" name="Option (hardcore): the campaign changes empty the stash too, like everything the party carries" label="Option (hardcore): the campaign changes empty the stash too, like everything the party carries" noDisplay="1" alwaysIf="SADOEE-MAIN-BG2-LOOK" complexity="moderate" />
-			<component modId="SadoEE" id="SADOEE-QOL-VALUABLE-CONTAINERS" name="Valuable containers: containers holding something valuable (high value/weight, magical, jewelry, gem, scroll) get a permanent gold outline (requires EEex)" label="Highlight containers holding something valuable" complexity="minor" displayIf="EEex:1" />
-			<component modId="SadoEE" id="SADOEE-QOL-CHESTS-IN-GROUND-BAR" name="Chests in the ground items bar" label="Chests in the ground items bar" complexity="minor" />
-			<component modId="SadoEE" id="SADOEE-QOL-AUTO-DISARM" name="Automatic trap disarming: out of combat, every idle thief with trap detection on disarms the detected traps she can; a click on a trapped or locked container sends the best disarmer, lockpicker or basher (requires EEex)" label="Automatic trap disarming" desc="Out of combat, every idle thief with trap detection on disarms the detected traps she can; a click on a trapped or locked container sends the best disarmer, lockpicker or basher" complexity="moderate" displayIf="EEex:1" />
-		</sadoee>
 	</ui>
 
 	<mechanics engine="bg,eet,iwd">
@@ -2115,7 +1956,7 @@
 			</group>
 			<component id="MorpheusTweaks-Subraces" name="Add Subraces to Character Creation (requires EEex)" label="Add subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" recommended="extended" complexity="moderate" displayIf="EEex:1" />
 			<component id="MorpheusTweaks-SubracesNPCs" name="Recruitable NPCs get subraces" label="Recruitable NPCs get subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="minor" noDisplay="1" alwaysIf="MorpheusTweaks-Subraces" />
-			<component id="MorpheusTweaks-EnergyDamage" name="Radiant and Negative Energy" label="Radiant and Negative Energy" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="moderate" />
+			<component id="MorpheusTweaks-EnergyDamage" name="Radiant and Negative Energy" label="Radiant and Negative Energy" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="moderate" recommended="extended" />
 			<component id="SADOEE-QOL-ALLIES-CLEAR-FOG" name="Allies clear the fog of war: summons, familiars, charmed creatures and quest allies reveal the map around them" label="Allies clear the fog of war" modId="SadoEE" engine="bg,eet,iwd" recommended="extended" complexity="minor" />
 		</universal>
 		<stats label="Stats">
@@ -2126,8 +1967,8 @@
 					<component id="D5_REDUCED_HD" name="Reduced hit points" label="Make the new average lower than vanilla" modId="SubtleD_Stat_Overhauls" recommended="higherDifficulty" complexity="moderate" cost="11" />
 				</alternatives>
 			</hp>
-			<component id="D5_REVISED_ABILITY_SCORES" name="Ability Score Overhaul" label="Ability score overhaul" desc="Helps to make all stats useful" modId="SubtleD_Stat_Overhauls" complexity="major" cost="159" />
-			<component id="HouseTweaks:9" name="Constitution Bonuses for All Classes + Regeneration Changes" label="CON bonuses for all classes + speed-up regeneration" modId="House-Rule-Tweaks" complexity="moderate" />
+			<component id="D5_REVISED_ABILITY_SCORES" name="Ability Score Overhaul" label="Ability score overhaul" desc="Helps to make all stats useful" modId="SubtleD_Stat_Overhauls" complexity="major" cost="159" recommended="mechanics" />
+			<component id="HouseTweaks:9" name="Constitution Bonuses for All Classes + Regeneration Changes" label="CON bonuses for all classes + speed-up regeneration" modId="House-Rule-Tweaks" complexity="moderate" recommended="mechanics" />
 			<component id="cd_tweaks_exceptional_strength_weight_limits" name="Exceptional Strength Weight Limit Changes [sarevok57]" label="Exceptional STR weight limit changes" modId="Tweaks-Anthology" recommended="mechanics" engine="bg,eet,iwd,pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2500" complexity="minor" cost="6" />
 			<component id="D5_ABILITY_SCORE_SPELL_SLOTS" name="Stat-based Bonus Spell Slots" label="Consider more stats for bonus spell slots" modId="SubtleD_Stat_Overhauls" recommended="mechanics" complexity="minor" cost="9" />
 			<group label="Level Progression">
@@ -2155,7 +1996,7 @@
 					<alternatives label="Overhaul Proficiency System - add new Proficiencies and Weapon Styles">
 						<component id="SkillsAndAbilitiesNewProf1" name="Vanilla Proficiency Progression" label="Vanilla Proficiency Progression" default="1" complexity="minor" />
 						<component id="SkillsAndAbilitiesNewProf2" name="Accelerated Proficiency Progression" label="Accelerated Proficiency Progression" complexity="moderate" />
-						<component id="SkillsAndAbilitiesNewProf3" name="NWN2 Style Proficiency Progression" label="NWN2-style Proficiency Progression" complexity="major" cost="528" />
+						<component id="SkillsAndAbilitiesNewProf3" name="NWN2 Style Proficiency Progression" label="NWN2-style Proficiency Progression" complexity="major" cost="528" recommended="mechanics" />
 						<component id="SkillsAndAbilitiesHybridFeats" name="3.5 Edition Feat System - Replace weapon proficiency allocation with feats" label="3.5 Edition Feat System - Replace weapon proficiency allocation with feats" modId="skills-and-abilities" engine="eet,iwd" complexity="major" displayIf="EEex:1" />
 					</alternatives>
 				</mod>
