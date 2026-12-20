@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   acquireButtonKind,
   acquireButtonLabel,
+  acquireSize,
   estimateAcquireTotal,
   modsNeedingAcquire,
 } from './acquireTargets'
@@ -59,6 +60,25 @@ describe('acquireButtonKind', () => {
 })
 
 describe('estimateAcquireTotal', () => {
+  it('keeps GitLab size unknown when only a catalog estimate exists', () => {
+    const target = mod({
+      codename: 'large-gitlab-mod',
+      url: 'https://gitlab.com/group/mod',
+      sizeBytes: 2_284_744,
+      overlays: { sizeBytes: 3_000_000 },
+    })
+    expect(estimateAcquireTotal({ targets: [target], pending: new Map() })).toEqual({
+      totalBytes: null,
+      knownCount: 0,
+      estimateCount: 0,
+      unknownCount: 1,
+    })
+    const stale = { strategy: 'gitlab_source', sizeBytes: 3_000_000, sizeIsEstimate: true }
+    expect(acquireSize(target, stale).sizeBytes).toBeNull()
+    const asset = { strategy: 'gitlab_asset', sizeBytes: 4_500_000_000, sizeIsEstimate: false }
+    expect(acquireSize(target, asset).sizeBytes).toBe(4_500_000_000)
+  })
+
   it('uses pending size then catalog estimate', () => {
     const targets = [
       mod({ codename: 'a', sizeBytes: 50 }),

@@ -62,7 +62,26 @@ export function acquireButtonLabel(kind: AcquireButtonKind): string {
   }
 }
 
-/** Sum sizes for confirm dialog; catalog size used when remote unknown. */
+export function acquireSize(
+  mod: Pick<WorkingMod, 'url' | 'overlays' | 'sizeBytes'>,
+  remote?: Pick<PendingRemoteMeta, 'sizeBytes' | 'sizeIsEstimate' | 'strategy'>,
+): Pick<PendingRemoteMeta, 'sizeBytes' | 'sizeIsEstimate'> {
+  const gitlab =
+    remote?.strategy.startsWith('gitlab_') ||
+    /^https?:\/\/(?:www\.)?gitlab\.com(?::\d+)?(?:[/?#]|$)/i.test(mod.url.trim())
+
+  if (remote?.sizeBytes != null && remote.sizeBytes >= 0 && (!gitlab || !remote.sizeIsEstimate)) {
+    return { sizeBytes: remote.sizeBytes, sizeIsEstimate: remote.sizeIsEstimate }
+  }
+  if (gitlab) return { sizeBytes: null, sizeIsEstimate: false }
+
+  const catalog =
+    mod.overlays.sizeBytes !== undefined ? mod.overlays.sizeBytes : mod.sizeBytes
+  const sizeBytes = catalog != null && catalog >= 0 ? catalog : null
+  return { sizeBytes, sizeIsEstimate: sizeBytes != null }
+}
+
+/** Sum known sizes and any permitted catalog estimates for the confirmation dialog. */
 export function estimateAcquireTotal(args: {
   targets: readonly WorkingMod[]
   pending: ReadonlyMap<string, PendingRemoteMeta>
@@ -76,32 +95,20 @@ export function estimateAcquireTotal(args: {
   let knownCount = 0
   let estimateCount = 0
   let unknownCount = 0
-  let any = false
 
   for (const mod of args.targets) {
-    const tip = args.pending.get(mod.codename)
-    if (tip?.sizeBytes != null && tip.sizeBytes >= 0) {
-      total += tip.sizeBytes
-      any = true
-      if (tip.sizeIsEstimate) estimateCount += 1
-      else knownCount += 1
+    const size = acquireSize(mod, args.pending.get(mod.codename))
+    if (size.sizeBytes == null) {
+      unknownCount += 1
       continue
     }
-    const catalog =
-      mod.overlays.sizeBytes !== undefined
-        ? mod.overlays.sizeBytes
-        : mod.sizeBytes
-    if (catalog != null && catalog >= 0) {
-      total += catalog
-      any = true
-      estimateCount += 1
-    } else {
-      unknownCount += 1
-    }
+    total += size.sizeBytes
+    if (size.sizeIsEstimate) estimateCount += 1
+    else knownCount += 1
   }
 
   return {
-    totalBytes: any ? total : null,
+    totalBytes: knownCount + estimateCount > 0 ? total : null,
     knownCount,
     estimateCount,
     unknownCount,

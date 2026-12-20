@@ -1300,6 +1300,7 @@ async fn download_to_file(
     token: Option<&str>,
     cancel: &AcquireCancelFlag,
     expected_size: Option<u64>,
+    is_gitlab: bool,
 ) -> Result<(u64, Option<String>), String> {
     let client = http_client()?;
     let mut req = client.get(url);
@@ -1334,7 +1335,11 @@ async fn download_to_file(
     if !res.status().is_success() {
         return Err(format!("Download failed HTTP {} for {url}", res.status()));
     }
-    let total = res.content_length().or(expected_size);
+    if is_gitlab {
+        gitlab::validate_download_headers(res.status(), res.headers())?;
+    }
+    let content_length = res.content_length();
+    let total = content_length.or(expected_size);
     let modified = archive_modified_date(res.headers());
     let mut file = File::create(dest).map_err(|e| e.to_string())?;
     let mut stream = res.bytes_stream();
@@ -1357,13 +1362,23 @@ async fn download_to_file(
             },
         );
     }
+    if is_gitlab {
+        if let Some(expected) = content_length.filter(|expected| *expected != received) {
+            return Err(format!(
+                "Incomplete GitLab download: received {received} bytes, expected {expected}"
+            ));
+        }
+    }
     file.flush().map_err(|e| e.to_string())?;
     Ok((received, modified))
 }
 
-fn extract_zip(archive: &Path, dest: &Path) -> Result<(), String> {
+fn open_zip(archive: &Path) -> Result<zip::ZipArchive<File>, String> {
     let file = File::open(archive).map_err(|e| e.to_string())?;
-    let mut zip = zip::ZipArchive::new(file).map_err(|e| e.to_string())?;
+    zip::ZipArchive::new(file).map_err(|e| e.to_string())
+}
+
+fn extract_zip(mut zip: zip::ZipArchive<File>, dest: &Path) -> Result<(), String> {
     for i in 0..zip.len() {
         let mut entry = zip.by_index(i).map_err(|e| e.to_string())?;
         let name = entry
@@ -1456,10 +1471,14 @@ fn extract_with_7z(app: &AppHandle, archive: &Path, dest: &Path) -> Result<(), S
     Ok(())
 }
 
-fn extract_archive(app: &AppHandle, archive: &Path, dest: &Path, ext: &str) -> Result<(), String> {
+fn extract_non_zip_archive(
+    app: &AppHandle,
+    archive: &Path,
+    dest: &Path,
+    ext: &str,
+) -> Result<(), String> {
     fs::create_dir_all(dest).map_err(|e| e.to_string())?;
     match ext {
-        "zip" => extract_zip(archive, dest),
         "7z" => extract_7z(archive, dest).or_else(|_| extract_with_7z(app, archive, dest)),
         "rar" => extract_with_7z(app, archive, dest),
         other => Err(format!("Unsupported archive format: {other}")),
@@ -1626,6 +1645,11 @@ pub async fn acquire_mod(
     let extract_dir = work.join("extract");
     fs::create_dir_all(&extract_dir).map_err(|e| e.to_string())?;
 
+    let is_gitlab = remote.strategy.starts_with("gitlab_")
+        || reqwest::Url::parse(download_url).is_ok_and(|url| gitlab::is_host(&url));
+    let expected_size = remote
+        .size_bytes
+        .filter(|_| !is_gitlab || !remote.size_is_estimate);
     let result = async {
         let (size, modified) = download_to_file(
             &app,
@@ -1637,13 +1661,26 @@ pub async fn acquire_mod(
                 .as_deref()
                 .filter(|_| remote.strategy.starts_with("github_")),
             &cancel,
-            remote.size_bytes,
+            expected_size,
+            is_gitlab,
         )
         .await?;
 
         if cancel.is_requested() {
             return Err(CANCELLED.into());
         }
+
+        let zip = if ext == "zip" {
+            Some(open_zip(&archive_path).map_err(|err| {
+                if is_gitlab {
+                    format!("GitLab download is not a complete ZIP ({size} bytes): {err}")
+                } else {
+                    err
+                }
+            })?)
+        } else {
+            None
+        };
 
         emit_progress(
             &app,
@@ -1656,7 +1693,11 @@ pub async fn acquire_mod(
             },
         );
 
-        extract_archive(&app, &archive_path, &extract_dir, &ext)?;
+        if let Some(zip) = zip {
+            extract_zip(zip, &extract_dir)?;
+        } else {
+            extract_non_zip_archive(&app, &archive_path, &extract_dir, &ext)?;
+        }
         let _ = unwrap_single_root(&extract_dir);
         strip_setup_exes(&extract_dir)?;
         strip_git_dirs(&extract_dir)?;
@@ -1782,6 +1823,18 @@ mod tests {
         );
     }
 
+    #[test]
+    fn zip_without_its_end_record_fails_validation() {
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("mod.zip");
+        let file = zip::ZipWriter::new(File::create(&archive).unwrap())
+            .finish()
+            .unwrap();
+        assert!(open_zip(&archive).is_ok());
+        file.set_len(file.metadata().unwrap().len() - 1).unwrap();
+        assert!(open_zip(&archive).is_err());
+    }
+
     #[cfg(unix)]
     #[test]
     fn zip_extraction_preserves_execute_bits_without_setuid() {
@@ -1799,7 +1852,7 @@ mod tests {
         writer.write_all(b"#!/bin/sh\nexit 0\n").unwrap();
         writer.finish().unwrap();
         let dest = root.path().join("out");
-        extract_zip(&archive, &dest).unwrap();
+        extract_zip(open_zip(&archive).unwrap(), &dest).unwrap();
         assert_eq!(
             fs::metadata(dest.join("helper"))
                 .unwrap()

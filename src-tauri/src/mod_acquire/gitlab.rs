@@ -5,7 +5,10 @@ use super::{
     wants_asset_download, ModPageMeta, RemoteProbeResult,
 };
 use regex::Regex;
-use reqwest::{StatusCode, Url};
+use reqwest::{
+    header::{HeaderMap, CONTENT_RANGE, CONTENT_TYPE},
+    StatusCode, Url,
+};
 use serde_json::Value;
 
 pub(super) struct Project {
@@ -23,6 +26,33 @@ struct Archive {
 pub(super) fn is_host(url: &Url) -> bool {
     matches!(url.scheme(), "http" | "https")
         && matches!(url.host_str(), Some("gitlab.com" | "www.gitlab.com"))
+}
+
+pub(super) fn validate_download_headers(
+    status: StatusCode,
+    headers: &HeaderMap,
+) -> Result<(), String> {
+    if status == StatusCode::PARTIAL_CONTENT || headers.contains_key(CONTENT_RANGE) {
+        return Err("GitLab returned a partial archive download".into());
+    }
+    if status != StatusCode::OK {
+        return Err(format!(
+            "Expected a complete GitLab archive, got HTTP {status}"
+        ));
+    }
+    if let Some(content_type) = headers
+        .get(CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+    {
+        let mime = content_type.split(';').next().unwrap_or_default().trim();
+        if ["text/html", "application/xhtml+xml", "application/json"]
+            .iter()
+            .any(|expected| mime.eq_ignore_ascii_case(expected))
+        {
+            return Err(format!("Expected a GitLab archive, got {content_type}"));
+        }
+    }
+    Ok(())
 }
 
 impl Project {
@@ -276,6 +306,23 @@ fn asset_archive(raw_url: &str, name: &str, size: Option<u64>) -> Option<Archive
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn download_response_requires_a_full_archive() {
+        let mut headers = HeaderMap::new();
+        assert!(validate_download_headers(StatusCode::OK, &headers).is_ok());
+        assert!(validate_download_headers(StatusCode::PARTIAL_CONTENT, &headers).is_err());
+        assert!(validate_download_headers(StatusCode::NO_CONTENT, &headers).is_err());
+
+        headers.insert(CONTENT_RANGE, "bytes 0-99/200".parse().unwrap());
+        assert!(validate_download_headers(StatusCode::OK, &headers).is_err());
+        headers.remove(CONTENT_RANGE);
+
+        headers.insert(CONTENT_TYPE, "text/html; charset=utf-8".parse().unwrap());
+        assert!(validate_download_headers(StatusCode::OK, &headers).is_err());
+        headers.insert(CONTENT_TYPE, "application/octet-stream".parse().unwrap());
+        assert!(validate_download_headers(StatusCode::OK, &headers).is_ok());
+    }
     use serde_json::json;
 
     fn project() -> Project {

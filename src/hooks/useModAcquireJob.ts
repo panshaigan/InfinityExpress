@@ -10,6 +10,7 @@ import {
 } from '../lib/desktop/modAcquire'
 import { isDesktopApp } from '../lib/desktop/fsDialogs'
 import {
+  acquireSize,
   estimateAcquireTotal,
   modsNeedingAcquire,
   type PendingRemoteMeta,
@@ -318,15 +319,7 @@ export function useModAcquireJob(args: {
           if (remote.rateLimited || remote.usedScrapeFallback) {
             rateLimitHint = true
           }
-          let pending = remoteToPending(remote)
-          const catalogSize = effectiveModFields(mod).sizeBytes
-          if (pending.sizeBytes == null && catalogSize != null) {
-            pending = {
-              ...pending,
-              sizeBytes: catalogSize,
-              sizeIsEstimate: true,
-            }
-          }
+          const pending = { ...remoteToPending(remote), ...acquireSize(mod, remote) }
           nextPending.set(mod.codename, pending)
 
           const localVersion = effectiveModFields(mod).version
@@ -523,15 +516,7 @@ export function useModAcquireJob(args: {
             setEntry(mod.codename, 'skipped', 'Cancelled')
             break
           }
-          pending = remoteToPending(remote)
-          const catalogSize = effectiveModFields(mod).sizeBytes
-          if (pending.sizeBytes == null && catalogSize != null) {
-            pending = {
-              ...pending,
-              sizeBytes: catalogSize,
-              sizeIsEstimate: true,
-            }
-          }
+          pending = { ...remoteToPending(remote), ...acquireSize(mod, remote) }
           nextPending.set(mod.codename, pending)
         }
 
@@ -552,8 +537,7 @@ export function useModAcquireJob(args: {
 
         const sizeBytes =
           result.sizeBytes ??
-          pending.sizeBytes ??
-          effectiveModFields(mod).sizeBytes
+          acquireSize(mod, pending).sizeBytes
 
         applyAcquireSuccess(
           mod.codename,
