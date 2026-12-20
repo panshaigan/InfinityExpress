@@ -225,7 +225,9 @@ describe('formatBytes', () => {
     expect(formatBytes(1536)).toBe('1.5 KB')
     expect(formatBytes(10 * 1024)).toBe('10 KB')
     expect(formatBytes(7898622)).toBe('7.5 MB')
-    expect(formatBytes(2542925946)).toBe('2.4 GB')
+    expect(formatBytes(2542925946)).toBe('2.368 GB')
+    expect(formatBytes(10 * 1024 ** 3)).toBe('10.000 GB')
+    expect(formatBytes(1024 ** 4)).toBe('1.000 TB')
   })
 })
 

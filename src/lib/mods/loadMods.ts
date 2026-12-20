@@ -326,6 +326,7 @@ export function formatBytes(n: number): string {
     value /= 1024
     unitIndex++
   }
+  if (unitIndex >= 2) return `${value.toFixed(3)} ${units[unitIndex]}`
   const rounded = value >= 10 ? value.toFixed(0) : value.toFixed(1)
   return `${rounded.replace(/\.0$/, '')} ${units[unitIndex]}`
 }
