@@ -1,3 +1,5 @@
+import { modsCsv } from '../../lib/catalogSources'
+import { editsSourceCatalog } from '../../lib/runtime'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import {
   scrapeModPageMeta,
@@ -41,7 +43,7 @@ interface Props {
   initial: Partial<ModInfo> | null
   existingCodenames: ReadonlySet<string>
   facetOptions: ModEditorFacetOptions
-  onSave: (input: UserModInput) => void
+  onSave: (input: UserModInput) => void | Promise<void>
   onCancel: () => void
 }
 
@@ -168,17 +170,20 @@ export function ModEditorDialog({
   const [trackMode, setTrackModeUi] = useState<TrackMode>(() =>
     trackModeFromTrack(initial?.track ?? ''),
   )
+  const [saving, setSaving] = useState(false)
   const [scraping, setScraping] = useState(false)
   const scrapeCacheRef = useRef<(ModPageMeta & { url: string }) | null>(null)
   const scrapePromiseRef = useRef<Map<string, Promise<ModPageMeta | null>>>(
     new Map(),
   )
+  const originalCsv = useRef(modsCsv)
   const formRef = useRef(form)
   formRef.current = form
   const backdrop = useBackdropDismiss(onCancel)
 
   useEffect(() => {
     if (!open) return
+    originalCsv.current = modsCsv
     setForm(toForm(initial))
     setTrackModeUi(trackModeFromTrack(initial?.track ?? ''))
     setError(null)
@@ -380,19 +385,30 @@ export function ModEditorDialog({
     }
 
     setError(null)
-    onSave({
-      ...next,
-      url,
-      readme,
-      game: joinGameTokens(collapseGameTokens(splitGameTokens(next.game))),
-      codename: code,
-      track,
-      download,
-      sizeBytes:
-        next.sizeBytes != null && Number.isFinite(next.sizeBytes)
-          ? Math.floor(next.sizeBytes)
-          : null,
-    })
+    if (editsSourceCatalog && originalCsv.current !== modsCsv) {
+      setError('mods.csv changed. Reopen the editor to review the latest data.')
+      return
+    }
+    setSaving(true)
+    try {
+      await onSave({
+        ...next,
+        url,
+        readme,
+        game: joinGameTokens(collapseGameTokens(splitGameTokens(next.game))),
+        codename: code,
+        track,
+        download,
+        sizeBytes:
+          next.sizeBytes != null && Number.isFinite(next.sizeBytes)
+            ? Math.floor(next.sizeBytes)
+            : null,
+      })
+    } catch (error) {
+      setError(String(error))
+    } finally {
+      setSaving(false)
+    }
   }
 
   const categoryOptions = withEmptyOption(facetOptions.categories, '—')
@@ -551,7 +567,7 @@ export function ModEditorDialog({
             <button type="button" className="btn secondary" onClick={onCancel}>
               Cancel
             </button>
-            <button type="submit" className="btn" disabled={scraping}>
+            <button type="submit" className="btn" disabled={scraping || saving}>
               {mode === 'create' ? 'Add' : 'Save'}
             </button>
           </div>

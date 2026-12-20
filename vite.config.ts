@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitest/config'
+import { devCatalog } from './devCatalog.ts'
 import react from '@vitejs/plugin-react'
 
 const host = process.env.TAURI_DEV_HOST
@@ -11,7 +12,7 @@ const pkg = JSON.parse(
 
 export default defineConfig(({ mode }) => ({
   base: mode === 'demo' ? '/InfinityExpress/' : '/',
-  plugins: [react()],
+  plugins: [react(), mode === 'development' && devCatalog()],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },

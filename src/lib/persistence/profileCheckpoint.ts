@@ -2,8 +2,7 @@ import { invoke } from '@tauri-apps/api/core'
 import { isDesktopApp } from '../desktop/fsDialogs'
 import { APP_VERSION } from '../appVersion'
 import { contentRevision, prepareCatalogSnapshot } from './catalogSnapshots'
-import xml from '../../data/InstallSequence.xml?raw'
-import csv from '../../data/mods.csv?raw'
+import { installSequenceXml as xml, modsCsv as csv } from '../catalogSources'
 
 const RELEASE_KEY = 'infinity-express.profile-release-v1'
 

@@ -9,6 +9,7 @@ import { getProject, listProjects } from '../lib/projects'
 
 vi.mock('../lib/runtime', () => ({
   isBrowserDemo: true,
+  editsSourceCatalog: false,
   DESKTOP_ONLY_TIP: 'Available in the desktop app',
   DESKTOP_DOWNLOAD_URL: 'https://github.com/panshaigan/InfinityExpress/releases/latest',
 }))

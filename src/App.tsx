@@ -1,7 +1,7 @@
 import { isBrowserDemo } from './lib/runtime'
 import { DemoBanner } from './ui/DemoBanner'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import installSequenceXml from './data/InstallSequence.xml?raw'
+import { installSequenceXml as initialXml, useInstallSequenceXml } from './lib/catalogSources'
 import { parseInstallSequence } from './lib/xml/parseInstallSequence'
 import {
   STATION_LABELS,
@@ -168,7 +168,7 @@ function destinationsImportKey(paths: GameFolderPaths): string {
   })
 }
 
-const parsed = parseInstallSequence(installSequenceXml)
+const parsed = parseInstallSequence(initialXml)
 const projectBootstrap = bootstrapProjects(parsed.model)
 
 function normalizeStation(slot: AppNavSlot): Exclude<AppNavSlot, 'engine'> {
@@ -204,6 +204,7 @@ export default function App() {
 
 function AppShell() {
   const { pushToast } = useToast()
+  const installSequenceXml = useInstallSequenceXml()
   const [activeCatalog, setActiveCatalog] = useState(parsed)
   const appliedXmlRef = useRef(installSequenceXml)
   const [workspaceGeneration, setWorkspaceGeneration] = useState(0)
@@ -822,7 +823,7 @@ function AppShell() {
     scheduleInstallRunStateWrite(session)
   }, [])
 
-  async function openProject(id: ProjectId) {
+  async function openProject(id: ProjectId, refreshing = false) {
     const gen = ++projectOpenGenRef.current
     weiduImportGenRef.current++
     try {
@@ -837,18 +838,16 @@ function AppShell() {
       if (gen !== projectOpenGenRef.current) return
 
       setActiveCatalog({ model: projectModel, warnings: loaded.warnings })
-      setFilters(createDefaultFilterCriteria(collectFilterOptions(projectModel).tags, filterSeed))
+      if (!refreshing) setFilters(createDefaultFilterCriteria(collectFilterOptions(projectModel).tags, filterSeed))
       setProjectId(record.meta.id)
       setProjectMeta(record.meta)
       setGameFolders(record.meta.destinations)
       setGame(engine)
-      setAppPhase('components')
-      setMountedPhases({
-        components: true,
-        mods: false,
-        install: !!install,
-      })
-      setSearchScope('section')
+      if (!refreshing) {
+        setAppPhase('components')
+        setMountedPhases({ components: true, mods: false, install: !!install })
+        setSearchScope('section')
+      }
       clearFocus()
       const restoredImport = session
         ? persistedWeiduLogToImport(session.installedFromWeiduLog)
@@ -918,8 +917,14 @@ function AppShell() {
   useEffect(() => {
     if (appliedXmlRef.current === installSequenceXml || appBlocking) return
     appliedXmlRef.current = installSequenceXml
-    if (projectId) void openProject(projectId)
-    else setActiveCatalog(parsed)
+    if (projectId) void openProject(projectId, true)
+    else {
+      try {
+        setActiveCatalog(parseInstallSequence(installSequenceXml))
+      } catch (error) {
+        pushToast({ tone: 'error', message: String(error) })
+      }
+    }
   }, [installSequenceXml, appBlocking, projectId])
 
   function goToProjectEntry() {

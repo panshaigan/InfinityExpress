@@ -1,16 +1,15 @@
-import modsCsv from '../../data/mods.csv?raw'
+import { modsByCodename } from '../catalogSources'
 import {
   collectAuthorOptions,
   modSizeBounds,
-  parseModsCsv,
-  type ModInfo,
   type AuthorOption,
   type SizeBounds,
 } from './loadMods'
 
-const parsedMods = parseModsCsv(modsCsv)
+export { modsByCodename }
 
-export const modsByCodename: ReadonlyMap<string, ModInfo> = parsedMods
+// Initial filter defaults. App derives live options from the working rows.
+const parsedMods = modsByCodename
 
 export const catalogSizeBounds: SizeBounds | null = modSizeBounds(parsedMods)
 

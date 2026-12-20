@@ -28,6 +28,7 @@ import {
   type ModsSortKey,
   type ModsTableFilters,
 } from '../../lib/mods/modsTable'
+import { editsSourceCatalog } from '../../lib/runtime'
 import { modsByCodename as shippedMods } from '../../lib/mods/catalog'
 import type { UserModInput } from '../../lib/mods/userCatalog'
 import { isDesktopApp } from '../../lib/desktop/fsDialogs'
@@ -59,9 +60,9 @@ interface Props {
   detailWidth: number
   onDetailWidthChange: (width: number) => void
   onToggleDetailCollapsed: () => void
-  onAddMod: (input: UserModInput) => void
-  onEditMod: (codename: string, input: UserModInput) => void
-  onDeleteMods: (codenames: string[]) => void
+  onAddMod: (input: UserModInput) => void | Promise<void>
+  onEditMod: (codename: string, input: UserModInput) => void | Promise<void>
+  onDeleteMods: (codenames: string[]) => void | Promise<void>
   onSetDiskStatus: (
     codename: string,
     status: WorkingMod['diskStatus'],
@@ -118,7 +119,7 @@ export function ModsStation({
     [installLock],
   )
   const { pushToast } = useToast()
-  const { developerMode } = useDeveloperMode()
+  const developerMode = useDeveloperMode().developerMode || editsSourceCatalog
   const journeyLocked = routeComplete && !!journey
   const [filters, setFilters] = useState<ModsTableFilters>(() =>
     createDefaultModsTableFilters(),
@@ -507,6 +508,7 @@ export function ModsStation({
 
   const deleteConfirmMessage = useMemo(() => {
     if (!pendingDelete || pendingDelete.length === 0) return ''
+    if (editsSourceCatalog) return 'This removes the selected rows from src/data/mods.csv and deletes any downloaded files from disk. InstallSequence.xml stays unchanged.'
     if (pendingDelete.length === 1) {
       return 'This removes the mod from your working catalog and deletes any downloaded files from disk.'
     }
@@ -725,12 +727,12 @@ export function ModsStation({
           stabilities: facets.stabilities,
         }}
         onCancel={() => setEditor(null)}
-        onSave={(input) => {
+        onSave={async (input) => {
           if (editor?.mode === 'edit') {
-            onEditMod(editor.initial.codename, input)
+            await onEditMod(editor.initial.codename, input)
             setFocusedCodename(input.codename.trim())
           } else {
-            onAddMod(input)
+            await onAddMod(input)
             setFocusedCodename(input.codename.trim())
             setSelected((prev) => new Set(prev).add(input.codename.trim()))
           }
@@ -774,9 +776,14 @@ export function ModsStation({
                 }
               }
             }
-            void onRemoveFromDisk(toDelete).then(() => {
-              onDeleteMods(toDelete)
-            })
+            if (editsSourceCatalog) {
+              void Promise.resolve(onDeleteMods(toDelete))
+                .then(() => onRemoveFromDisk(toDelete))
+                .then(({ errors }) => { if (errors.length) flashNotice(errors[0]) })
+                .catch(error => pushToast({ tone: 'error', message: String(error) }))
+            } else {
+              void onRemoveFromDisk(toDelete).then(() => onDeleteMods(toDelete))
+            }
             setSelected((prev) => {
               const next = new Set(prev)
               for (const codename of toDelete) next.delete(codename)

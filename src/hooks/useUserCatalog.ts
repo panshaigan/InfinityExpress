@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { listSubdirNames, removeModDir } from '../lib/desktop/modFs'
 import { isDesktopApp } from '../lib/desktop/fsDialogs'
-import { modsByCodename } from '../lib/mods/catalog'
+import { modsByCodename as initialBase, modsCsv, useModsBase } from '../lib/catalogSources'
+import { editsSourceCatalog } from '../lib/runtime'
+import { saveModsCsv } from '../lib/mods/sourceCatalog'
 import {
   applyDiskPresence,
   clearDiskPresence,
@@ -25,10 +27,12 @@ import { readAppDirPaths } from '../lib/ui/appDirPrefs'
 import { PATHS_CHANGED_EVENT } from '../lib/ui/pathPrefsEvents'
 
 function initialStore(): UserCatalogStore {
-  return loadOrCreateUserCatalog(modsByCodename)
+  return loadOrCreateUserCatalog(initialBase)
 }
 
 export function useUserCatalog() {
+  const modsByCodename = useModsBase()
+  const source = modsCsv
   const [store, setStore] = useState<UserCatalogStore>(initialStore)
 
   useEffect(() => {
@@ -89,40 +93,46 @@ export function useUserCatalog() {
     }
     window.addEventListener(PATHS_CHANGED_EVENT, onPathsChanged)
     return () => window.removeEventListener(PATHS_CHANGED_EVENT, onPathsChanged)
-  }, [refreshDiskStatus])
+  }, [refreshDiskStatus, modsByCodename])
 
   const addMod = useCallback(
     (input: UserModInput) => {
-      persist(addUserMod(store, input))
+      const next = addUserMod(store, input)
+      if (editsSourceCatalog) return saveModsCsv(source, [], input)
+      persist(next)
       void refreshDiskStatus()
     },
-    [persist, refreshDiskStatus, store],
+    [persist, refreshDiskStatus, source, store],
   )
 
   const editMod = useCallback(
     (codename: string, input: UserModInput) => {
-      persist(updateUserMod(store, codename, input))
+      const next = updateUserMod(store, codename, input)
+      if (editsSourceCatalog) return saveModsCsv(source, [codename], input)
+      persist(next)
       void refreshDiskStatus()
     },
-    [persist, refreshDiskStatus, store],
+    [persist, refreshDiskStatus, source, store],
   )
 
   const deleteMod = useCallback((codename: string) => {
+    if (editsSourceCatalog) return saveModsCsv(source, [codename])
     setStore((prev) => {
       const next = removeUserMod(prev, codename)
       writeUserCatalogStore(next)
       return next
     })
-  }, [])
+  }, [source])
 
   const deleteMods = useCallback((codenames: string[]) => {
     if (codenames.length === 0) return
+    if (editsSourceCatalog) return saveModsCsv(source, codenames)
     setStore((prev) => {
       const next = removeUserMods(prev, codenames)
       writeUserCatalogStore(next)
       return next
     })
-  }, [])
+  }, [source])
 
   const setDiskStatus = useCallback(
     (
@@ -197,24 +207,29 @@ export function useUserCatalog() {
         }
       }
 
-      let next = store
       for (const code of codenames) {
-        const mod = next.mods.find((m) => m.codename === code)
+        const mod = store.mods.find((m) => m.codename === code)
         if (!mod) continue
         try {
           await removeModDir(downloadDir, code)
-          next = replaceOverlays(next, code, {}, 'not_present')
           removed.push(code)
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err)
           errors.push(`${code}: ${message}`)
         }
       }
-      if (removed.length > 0) persist(next)
+      if (removed.length > 0) {
+        setStore(previous => {
+          const next = removed.reduce((current, code) =>
+            replaceOverlays(current, code, {}, 'not_present'), previous)
+          writeUserCatalogStore(next)
+          return next
+        })
+      }
       await refreshDiskStatus()
       return { removed, errors }
     },
-    [persist, refreshDiskStatus, store],
+    [refreshDiskStatus, store],
   )
 
   return {

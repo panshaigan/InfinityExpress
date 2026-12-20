@@ -5,6 +5,7 @@ import type {
   WorkingMod,
 } from './loadMods'
 import { gitlabProjectSlug, normalizeDownload, normalizeTrack } from './loadMods'
+import { editsSourceCatalog } from '../runtime'
 import { readSavedStore } from '../persistence/savedStore'
 
 export const USER_CATALOG_STORAGE_KEY = 'infinity-express.mods-catalog'
@@ -170,7 +171,7 @@ export function mergeBaseIntoWorkingCopy(
     byCode.set(codename, {
       ...modInfoToStored(info, 'base', {
         diskStatus: prev.diskStatus,
-        overlays: prev.overlays ?? {},
+        overlays: editsSourceCatalog && canonicalChanged ? {} : prev.overlays ?? {},
       }),
       // Scraped metadata may fill an unchanged blank; a canonical change can clear it.
       author: canonicalChanged ? info.author : info.author.trim() || prev.author,
@@ -205,7 +206,11 @@ export function createInitialCatalogStore(
   }
 }
 
+// Dev sessions only need transient download state. Leave existing profiles untouched.
+let devStore: UserCatalogStore | null = null
+
 export function readUserCatalogStore(): UserCatalogStore | null {
+  if (editsSourceCatalog) return devStore
   return readSavedStore<UserCatalogStore | null>(USER_CATALOG_STORAGE_KEY, (value) => {
     const parsed = value as UserCatalogStore & {
       mods: LegacyStoredModEntry[]
@@ -227,6 +232,10 @@ export function readUserCatalogStore(): UserCatalogStore | null {
 }
 
 export function writeUserCatalogStore(store: UserCatalogStore): void {
+  if (editsSourceCatalog) {
+    devStore = store
+    return
+  }
   localStorage.setItem(USER_CATALOG_STORAGE_KEY, JSON.stringify(store))
 }
 

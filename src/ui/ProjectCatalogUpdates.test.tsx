@@ -14,6 +14,7 @@ const canonical = vi.hoisted(() => ({
 
 vi.mock('../lib/runtime', () => ({
   isBrowserDemo: true,
+  editsSourceCatalog: false,
   DESKTOP_ONLY_TIP: 'Available in the desktop app',
   DESKTOP_DOWNLOAD_URL: 'https://github.com/panshaigan/InfinityExpress/releases/latest',
 }))
@@ -67,9 +68,9 @@ it('renders canonical XML for old and new projects and persists reconciled selec
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)) })
     expect(ui.container.textContent).toContain('New catalog choice')
   })
-  // Simulate a raw-data hot update while React preserves the open project's state.
+  const { replaceInstallSequenceXml } = await import('../lib/catalogSources')
   canonical.xml = '<installSequence><base><component id="hot:0" label="Hot updated choice"/><component id="required:0" required="1"/></base></installSequence>'
-  ui.render(<App />)
+  act(() => replaceInstallSequenceXml(canonical.xml))
   await vi.waitFor(async () => {
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)) })
     expect(ui.container.textContent).toContain('Hot updated choice')

@@ -59,7 +59,7 @@ export interface AuthorOption {
 }
 
 /** Parse a single CSV line, respecting double-quoted fields and "" escapes. */
-function parseCsvLine(line: string): string[] {
+export function parseCsvLine(line: string): string[] {
   const fields: string[] = []
   let cur = ''
   let inQuotes = false

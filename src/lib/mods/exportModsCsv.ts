@@ -1,5 +1,5 @@
 import { modsByCodename } from './catalog'
-import { effectiveModFields, type WorkingMod } from './loadMods'
+import { effectiveModFields, type ModInfo, type WorkingMod } from './loadMods'
 
 /** Full catalog header matching shipped `src/data/mods.csv`. */
 export const MODS_CSV_HEADER =
@@ -38,6 +38,26 @@ function orderModsForCsvExport(
   return ordered
 }
 
+export function serializeModRow(e: ModInfo): string {
+  return [
+    csvEscape(e.codename),
+    csvEscape(e.name),
+    csvEscape(e.abbreviation),
+    csvEscape(e.type),
+    csvEscape(e.category),
+    csvEscape(e.url),
+    csvEscape(e.game),
+    csvEscape(e.track),
+    csvEscape(e.download),
+    csvEscape(e.release),
+    csvEscape(e.version),
+    csvEscape(e.stability),
+    sizeCell(e.sizeBytes),
+    csvEscape(e.author),
+    csvEscape(e.readme),
+  ].join(',')
+}
+
 /** Serialize working mods (overlays applied) to full-catalog CSV text. */
 export function serializeModsCsv(
   mods: readonly WorkingMod[],
@@ -45,26 +65,7 @@ export function serializeModsCsv(
 ): string {
   const lines = [MODS_CSV_HEADER]
   for (const mod of orderModsForCsvExport(mods, baseOrder)) {
-    const e = effectiveModFields(mod)
-    lines.push(
-      [
-        csvEscape(e.codename),
-        csvEscape(e.name),
-        csvEscape(e.abbreviation),
-        csvEscape(e.type),
-        csvEscape(e.category),
-        csvEscape(e.url),
-        csvEscape(e.game),
-        csvEscape(e.track),
-        csvEscape(e.download),
-        csvEscape(e.release),
-        csvEscape(e.version),
-        csvEscape(e.stability),
-        sizeCell(e.sizeBytes),
-        csvEscape(e.author),
-        csvEscape(e.readme),
-      ].join(','),
-    )
+    lines.push(serializeModRow(effectiveModFields(mod)))
   }
   return `${lines.join('\n')}\n`
 }
