@@ -508,7 +508,7 @@ export function ModsStation({
 
   const deleteConfirmMessage = useMemo(() => {
     if (!pendingDelete || pendingDelete.length === 0) return ''
-    if (editsSourceCatalog) return 'This removes the selected rows from src/data/mods.csv and deletes any downloaded files from disk. InstallSequence.xml stays unchanged.'
+    if (editsSourceCatalog) return 'This removes the selected mods from mods.csv, removes their components from InstallSequence.xml, and deletes any downloaded files from disk.'
     if (pendingDelete.length === 1) {
       return 'This removes the mod from your working catalog and deletes any downloaded files from disk.'
     }

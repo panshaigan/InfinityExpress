@@ -18,7 +18,7 @@ Curated data:
 
 With `npm run dev` or `npm run tauri:dev` on localhost, saving either data file updates the running app. XML changes wait for blocking work to finish and reconcile the active project. Invalid XML leaves the current view intact until the next valid save.
 
-The Mods editor adds, edits, renames and deletes rows directly in `src/data/mods.csv`. Review the Git diff before committing. A catalog deletion also requests removal of downloaded files on desktop. Removing files from disk alone keeps the row. Check XML references manually when renaming or deleting a mod. The component browser is read-only and project checkboxes only change project state.
+The Mods editor adds, edits, renames and deletes rows directly in `src/data/mods.csv`. Review the Git diff before committing. Deleting a mod also removes its components from InstallSequence.xml and requests removal of downloaded files on desktop. Removing files from disk alone keeps the row. Check XML references manually when renaming a mod. The component browser is read-only and project checkboxes only change project state.
 
 Development ignores the old local catalog and keeps download metadata in memory. Release and demo builds retain their existing profile storage. Recovery snapshots are still kept.
 

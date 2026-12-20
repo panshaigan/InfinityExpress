@@ -1,4 +1,4 @@
-import { modsCsv, replaceModsCsv } from '../catalogSources'
+import { installSequenceXml, modsCsv, replaceModsCsv } from '../catalogSources'
 import { MODS_CSV_HEADER, serializeModRow } from './exportModsCsv'
 import { parseCsvLine, type ModInfo } from './loadMods'
 
@@ -40,7 +40,7 @@ export async function saveModsCsv(expected: string, remove: readonly string[], m
   const response = await fetch('/__catalog/mods', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ expected, next }),
+    body: JSON.stringify({ expected, next, expectedXml: !mod && remove.length ? installSequenceXml : undefined }),
   })
   if (!response.ok) throw new Error(await response.text())
   if (modsCsv === expected) replaceModsCsv(next)

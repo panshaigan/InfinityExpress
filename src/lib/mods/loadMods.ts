@@ -1,5 +1,5 @@
-import type { InstallSequenceModel, TreeNode } from '../xml/schema'
-import { normalizeGameField, splitAuthorNames } from './modFieldParse'
+import type { InstallSequenceModel, TreeNode } from '../xml/schema.ts'
+import { normalizeGameField, splitAuthorNames } from './modFieldParse.ts'
 
 export interface ModInfo {
   codename: string
