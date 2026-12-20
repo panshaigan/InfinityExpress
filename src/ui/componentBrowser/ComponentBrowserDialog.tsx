@@ -80,6 +80,26 @@ interface ContextMenuState {
   y: number
 }
 
+const componentCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
+const componentColumns = [
+  { heading: '#', compare: (a, b) => a.number - b.number },
+  { heading: 'Name', compare: (a, b) => componentCollator.compare(a.name, b.name) },
+  {
+    heading: 'WeiDU LABEL',
+    compare: (a, b) => componentCollator.compare(a.label.join(' '), b.label.join(' ')),
+  },
+  {
+    heading: 'Group',
+    compare: (a, b) => componentCollator.compare(a.group?.join(' · ') ?? '', b.group?.join(' · ') ?? ''),
+  },
+] as const satisfies readonly {
+  heading: string
+  compare: (a: WeiduComponentInfo, b: WeiduComponentInfo) => number
+}[]
+
+type ComponentColumn = (typeof componentColumns)[number]
+type ComponentSort = { column: ComponentColumn; direction: 'ascending' | 'descending' }
+
 function normalized(value: string): string {
   return value.trim().toLocaleLowerCase()
 }
@@ -389,6 +409,7 @@ export function ComponentBrowserDialog({
   const [languageIndex, setLanguageIndex] = useState('')
   const [components, setComponents] = useState<WeiduComponentInfo[]>([])
   const [componentQuery, setComponentQuery] = useState('')
+  const [sort, setSort] = useState<ComponentSort | null>(null)
   const [openSelect, setOpenSelect] = useState<'tp2' | 'language' | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -539,6 +560,20 @@ export function ComponentBrowserDialog({
     if (!query) return components
     return components.filter((component) => componentSearchText(component).includes(query))
   }, [componentQuery, components])
+
+  const displayedComponents = useMemo(() => {
+    if (!sort) return filteredComponents
+    const direction = sort.direction === 'ascending' ? 1 : -1
+    return [...filteredComponents].sort((a, b) => direction * sort.column.compare(a, b))
+  }, [filteredComponents, sort])
+
+  function sortBy(column: ComponentColumn) {
+    setSort((previous) => {
+      if (previous?.column !== column) return { column, direction: 'ascending' }
+      if (previous.direction === 'ascending') return { column, direction: 'descending' }
+      return null
+    })
+  }
 
   const tp2Options = candidates.map((candidate) => ({
     value: candidate.relativePath,
@@ -1031,15 +1066,31 @@ export function ComponentBrowserDialog({
                       aria-label="Select all visible components"
                     />
                   </th>
-                  <th>#</th>
-                  <th>Name</th>
-                  <th>WeiDU LABEL</th>
-                  <th>Group</th>
+                  {componentColumns.map((column) => {
+                    const direction = sort?.column === column ? sort.direction : undefined
+                    return (
+                      <th key={column.heading} scope="col" aria-sort={direction}>
+                        <button
+                          type="button"
+                          className={`mods-sort-btn${direction ? ' active' : ''}`}
+                          onClick={() => sortBy(column)}
+                        >
+                          {column.heading}
+                          <span
+                            className={`mods-sort-indicator${direction ? ' active' : ''}`}
+                            aria-hidden="true"
+                          >
+                            {direction === 'ascending' ? '↑' : direction === 'descending' ? '↓' : '↕'}
+                          </span>
+                        </button>
+                      </th>
+                    )
+                  })}
                   <th aria-label="Actions" />
                 </tr>
               </thead>
               <tbody>
-                {filteredComponents.map((component) => {
+                {displayedComponents.map((component) => {
                   const key = componentBrowserKey(component)
                   const subgroup = component.subgroup?.trim() ?? ''
                   const exists = activeCandidate

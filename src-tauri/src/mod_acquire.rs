@@ -1471,14 +1471,43 @@ fn extract_with_7z(app: &AppHandle, archive: &Path, dest: &Path) -> Result<(), S
     Ok(())
 }
 
+fn extract_tar_gz(archive: &Path, dest: &Path, cancel: &AcquireCancelFlag) -> Result<(), String> {
+    let file = File::open(archive).map_err(|e| e.to_string())?;
+    let mut tar = tar::Archive::new(flate2::read::MultiGzDecoder::new(file));
+    tar.set_mask(0o7000);
+    for entry in tar.entries().map_err(|e| e.to_string())? {
+        if cancel.is_requested() {
+            return Err(CANCELLED.into());
+        }
+        let mut entry = entry.map_err(|e| e.to_string())?;
+        let kind = entry.header().entry_type();
+        if kind.is_pax_global_extensions() {
+            continue;
+        }
+        if !kind.is_file() && !kind.is_dir() {
+            return Err(format!("Unsupported TAR entry type: {kind:?}"));
+        }
+        if !entry.unpack_in(dest).map_err(|e| e.to_string())? {
+            return Err("Unsafe path in TAR archive".into());
+        }
+    }
+
+    // The TAR end marker can arrive before the gzip footer. Read through the
+    // end so the decoder verifies the checksum and catches a truncated response.
+    io::copy(&mut tar.into_inner(), &mut io::sink()).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 fn extract_non_zip_archive(
     app: &AppHandle,
     archive: &Path,
     dest: &Path,
     ext: &str,
+    cancel: &AcquireCancelFlag,
 ) -> Result<(), String> {
     fs::create_dir_all(dest).map_err(|e| e.to_string())?;
     match ext {
+        "tar.gz" => extract_tar_gz(archive, dest, cancel),
         "7z" => extract_7z(archive, dest).or_else(|_| extract_with_7z(app, archive, dest)),
         "rar" => extract_with_7z(app, archive, dest),
         other => Err(format!("Unsupported archive format: {other}")),
@@ -1696,7 +1725,7 @@ pub async fn acquire_mod(
         if let Some(zip) = zip {
             extract_zip(zip, &extract_dir)?;
         } else {
-            extract_non_zip_archive(&app, &archive_path, &extract_dir, &ext)?;
+            extract_non_zip_archive(&app, &archive_path, &extract_dir, &ext, &cancel)?;
         }
         let _ = unwrap_single_root(&extract_dir);
         strip_setup_exes(&extract_dir)?;
@@ -1821,6 +1850,43 @@ mod tests {
             archive_modified_date(&headers).as_deref(),
             Some("2025-05-05")
         );
+    }
+
+    #[test]
+    fn tar_gz_extracts_source_files_and_rejects_a_truncated_footer() {
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("source.tar.gz");
+        let file = File::create(&archive).unwrap();
+        let encoder = flate2::write::GzEncoder::new(file, flate2::Compression::fast());
+        let mut builder = tar::Builder::new(encoder);
+        let mut global = tar::Header::new_gnu();
+        global.set_entry_type(tar::EntryType::XGlobalHeader);
+        let comment = b"13 comment=x\n";
+        global.set_size(comment.len() as u64);
+        builder
+            .append_data(&mut global, "pax_global_header", &comment[..])
+            .unwrap();
+
+        let mut header = tar::Header::new_gnu();
+        let body = b"example mod";
+        header.set_size(body.len() as u64);
+        header.set_mode(0o644);
+        builder
+            .append_data(&mut header, "repo-commit/mod/readme.txt", &body[..])
+            .unwrap();
+        let file = builder.into_inner().unwrap().finish().unwrap();
+        let dest = root.path().join("out");
+        fs::create_dir(&dest).unwrap();
+        let cancel = AcquireCancelFlag::new();
+
+        extract_tar_gz(&archive, &dest, &cancel).unwrap();
+        unwrap_single_root(&dest).unwrap();
+        assert_eq!(fs::read(dest.join("mod/readme.txt")).unwrap(), body);
+
+        file.set_len(file.metadata().unwrap().len() - 1).unwrap();
+        let incomplete = root.path().join("incomplete");
+        fs::create_dir(&incomplete).unwrap();
+        assert!(extract_tar_gz(&archive, &incomplete, &cancel).is_err());
     }
 
     #[test]

@@ -69,6 +69,7 @@ name = "app"
 version = "0.10.0"
 dependencies = [
  "chrono",
+ "flate2",
  "futures-util",
  "log",
  "regex",
@@ -76,6 +77,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sevenz-rust",
+ "tar",
  "tauri",
  "tauri-build",
  "tauri-plugin-dialog",

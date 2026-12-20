@@ -6705,6 +6705,13 @@ body.is-resizing-detail * {
 .component-browser-table th:nth-child(4) { width: 27%; }
 .component-browser-table th:nth-child(6) { width: 4.5rem; }
 
+.component-browser-table .mods-sort-btn {
+  padding: 0;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+}
+
 .component-browser-table td {
   padding: 0.5rem 0.6rem;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 68%, transparent);

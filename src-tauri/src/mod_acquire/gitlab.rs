@@ -209,11 +209,12 @@ impl Project {
     }
 
     fn source_archive(&self, reference: &str) -> Archive {
-        let mut url = self.endpoint(&["repository", "archive.zip"]);
+        // The API can deliver large source ZIPs without a readable central directory.
+        let mut url = self.endpoint(&["repository", "archive.tar.gz"]);
         url.query_pairs_mut().append_pair("sha", reference);
         Archive {
             url,
-            extension: "zip".into(),
+            extension: "tar.gz".into(),
             size: None,
         }
     }
@@ -366,10 +367,10 @@ mod tests {
         let branch = project.branch_result(&commit).unwrap();
         assert_eq!(branch.version, "abc1234");
         assert_eq!(branch.release, "2026-03-15");
-        assert_eq!(branch.extension.as_deref(), Some("zip"));
+        assert_eq!(branch.extension.as_deref(), Some("tar.gz"));
         assert_eq!(
             branch.download_url.as_deref(),
-            Some("https://gitlab.com/api/v4/projects/group%2Fsubgroup%2Fmod/repository/archive.zip?sha=abc123456789")
+            Some("https://gitlab.com/api/v4/projects/group%2Fsubgroup%2Fmod/repository/archive.tar.gz?sha=abc123456789")
         );
 
         let release = project
