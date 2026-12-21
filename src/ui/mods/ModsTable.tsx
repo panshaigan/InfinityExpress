@@ -40,8 +40,7 @@ export interface ModsRowActions {
   acquireDisabled: (mod: WorkingMod) => boolean
   jobRunning: boolean
   editDisabled?: boolean
-  catalogDeleteDisabled?: boolean
-  isModProtected?: (codename: string) => boolean
+  canManageCatalog: boolean
   onAcquire: (codename: string) => void
   onCheckUpdates: (codename: string) => void
   onBrowseComponents: (codename: string) => void
@@ -439,16 +438,17 @@ function ModsRowContextMenu({
         <RemoveFromDiskIcon />
         <span>Remove from disk</span>
       </button>
-      <button
-        type="button"
-        role="menuitem"
-        className="mods-row-context-item"
-        disabled={actions.catalogDeleteDisabled || actions.isModProtected?.(mod.codename)}
-        onClick={() => run(() => actions.onDeleteFromCatalog(mod.codename))}
-      >
-        <DeleteFromCatalogIcon />
-        <span>Remove from catalog</span>
-      </button>
+      {actions.canManageCatalog && (
+        <button
+          type="button"
+          role="menuitem"
+          className="mods-row-context-item"
+          onClick={() => run(() => actions.onDeleteFromCatalog(mod.codename))}
+        >
+          <DeleteFromCatalogIcon />
+          <span>Remove from catalog</span>
+        </button>
+      )}
     </div>,
     document.body,
   )

@@ -29,7 +29,6 @@ import {
   type ModsTableFilters,
 } from '../../lib/mods/modsTable'
 import { editsSourceCatalog } from '../../lib/runtime'
-import { modsByCodename as shippedMods } from '../../lib/mods/catalog'
 import type { UserModInput } from '../../lib/mods/userCatalog'
 import { isDesktopApp } from '../../lib/desktop/fsDialogs'
 import { readAppDirPaths } from '../../lib/ui/appDirPrefs'
@@ -119,8 +118,10 @@ export function ModsStation({
     [installLock],
   )
   const { pushToast } = useToast()
-  const developerMode = useDeveloperMode().developerMode || editsSourceCatalog
+  const { developerMode } = useDeveloperMode()
+  const canManageCatalog = developerMode && !installFrozen
   const journeyLocked = routeComplete && !!journey
+  const editDisabled = installFrozen || (journeyLocked && !developerMode && !editsSourceCatalog)
   const [filters, setFilters] = useState<ModsTableFilters>(() =>
     createDefaultModsTableFilters(),
   )
@@ -272,12 +273,6 @@ export function ModsStation({
   )
 
   const selectedList = useMemo(() => [...selected], [selected])
-
-  const selectedHasShipped = useMemo(
-    () =>
-      !developerMode && selectedList.some((code) => shippedMods.has(code)),
-    [developerMode, selectedList],
-  )
 
   const allRequiredDownloaded = useMemo(() => {
     if (!journey) return false
@@ -461,17 +456,9 @@ export function ModsStation({
   }, [installFrozen, modLocked])
 
   const requestDeleteFromCatalog = useCallback((codenames: string[]) => {
-    if (installFrozen) return
-    if (journeyLocked && !developerMode) return
-    const deletable = developerMode
-      ? codenames
-      : codenames.filter((c) => !shippedMods.has(c))
-    if (deletable.length === 0) {
-      flashNotice('Built-in mods cannot be removed from the catalog.')
-      return
-    }
-    setPendingDelete(deletable)
-  }, [developerMode, flashNotice, installFrozen, journeyLocked])
+    if (!canManageCatalog || !codenames.length) return
+    setPendingDelete(codenames)
+  }, [canManageCatalog])
 
   const confirmRemoveFromDisk = useCallback(async () => {
     if (!pendingRemove || removing) return
@@ -567,11 +554,10 @@ export function ModsStation({
               removeFromDiskDisabled={removeFromDiskDisabled}
               onRemoveFromDisk={() => requestRemoveFromDisk(selectedList)}
               onDeleteFromCatalog={() => requestDeleteFromCatalog(selectedList)}
-              onAddMod={() => setEditor({ mode: 'create', initial: null })}
-              catalogActionsDisabled={
-                installFrozen || (!developerMode && journeyLocked)
-              }
-              selectedHasShipped={selectedHasShipped}
+              onAddMod={() => {
+                if (canManageCatalog) setEditor({ mode: 'create', initial: null })
+              }}
+              canManageCatalog={canManageCatalog}
               allRequiredDownloaded={allRequiredDownloaded}
               onProceedToInstall={onProceedToInstall}
             />
@@ -610,13 +596,10 @@ export function ModsStation({
                   void acquire.runCheck([codename])
                 },
                 onBrowseComponents: onOpenComponentBrowser,
-                editDisabled: (!developerMode && journeyLocked) || installFrozen,
-                catalogDeleteDisabled:
-                  installFrozen || (!developerMode && journeyLocked),
-                isModProtected: (codename) =>
-                  !developerMode && shippedMods.has(codename),
+                editDisabled,
+                canManageCatalog,
                 onEdit: (codename) => {
-                  if ((!developerMode && journeyLocked) || installFrozen) return
+                  if (editDisabled) return
                   const mod = mods.find((m) => m.codename === codename)
                   if (mod) setEditor({ mode: 'edit', initial: mod })
                 },
@@ -636,7 +619,7 @@ export function ModsStation({
           onWidthChange={onDetailWidthChange}
           onToggleCollapsed={onToggleDetailCollapsed}
           onEdit={() => {
-            if ((!developerMode && journeyLocked) || installFrozen) return
+            if (editDisabled) return
             if (focusedMod) {
               setEditor({ mode: 'edit', initial: focusedMod })
             }
@@ -644,17 +627,8 @@ export function ModsStation({
           onDeleteFromCatalog={() => {
             if (focusedMod) requestDeleteFromCatalog([focusedMod.codename])
           }}
-          editDisabled={(!developerMode && journeyLocked) || installFrozen}
-          catalogDeleteDisabled={
-            installFrozen ||
-            (!developerMode && journeyLocked) ||
-            (!developerMode &&
-              (focusedMod ? shippedMods.has(focusedMod.codename) : false))
-          }
-          catalogDeleteProtected={
-            !developerMode &&
-            (focusedMod ? shippedMods.has(focusedMod.codename) : false)
-          }
+          editDisabled={editDisabled}
+          canManageCatalog={canManageCatalog}
           acquireLabel={acquireButtonLabel(focusedAcquireKind)}
           acquireDisabled={
             installFrozen ||
@@ -732,6 +706,7 @@ export function ModsStation({
             await onEditMod(editor.initial.codename, input)
             setFocusedCodename(input.codename.trim())
           } else {
+            if (editor?.mode !== 'create' || !canManageCatalog) return
             await onAddMod(input)
             setFocusedCodename(input.codename.trim())
             setSelected((prev) => new Set(prev).add(input.codename.trim()))
@@ -748,7 +723,7 @@ export function ModsStation({
         danger
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => {
-          if (pendingDelete) {
+          if (pendingDelete && canManageCatalog) {
             const toDelete = pendingDelete
             const deleteSet = new Set(toDelete)
             let nextFocus = focusedCodename

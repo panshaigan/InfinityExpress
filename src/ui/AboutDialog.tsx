@@ -78,7 +78,7 @@ function isSecretModifier(e: { ctrlKey: boolean; metaKey: boolean }): boolean {
 export function AboutDialog({ open, onClose, updatesBlocked = false, onBeforeInstallUpdate }: Props) {
   const panelRef = useRef<HTMLDivElement>(null)
   const closeTimerRef = useRef<number | null>(null)
-  const { toggleDeveloperMode } = useDeveloperMode()
+  const { developerMode, toggleDeveloperMode } = useDeveloperMode()
   const { pushToast } = useToast()
   const [blooming, setBlooming] = useState(false)
   const [updateCheck, setUpdateCheck] = useState<AppUpdateCheckResult | null>(
@@ -132,9 +132,9 @@ export function AboutDialog({ open, onClose, updatesBlocked = false, onBeforeIns
     const next = toggleDeveloperMode()
     pushToast({
       tone: 'success',
-      message: next ? 'Catalog forge unlocked.' : 'Catalog forge sealed.',
+      message: next ? 'Developer mode on. Catalog unlocked.' : 'Developer mode off. Catalog locked.',
     })
-    if (prefersReducedMotion()) {
+    if (!next || prefersReducedMotion()) {
       onClose()
       return
     }
@@ -242,6 +242,7 @@ export function AboutDialog({ open, onClose, updatesBlocked = false, onBeforeIns
           >
             shaigan
           </span>
+          {developerMode && ' (developer mode)'}
         </p>
         <p className="keyboard-help-lede">
           Plan and order Infinity Engine mod installs — your mod route.

@@ -47,7 +47,7 @@ interface Props {
   jobRunning?: boolean
   /** When true, all mod action icons are disabled (install running). */
   actionsFrozen?: boolean
-  catalogActionsDisabled?: boolean
+  canManageCatalog: boolean
   onAcquire: () => void
   onCheckUpdates: () => void
   checkUpdatesDisabled: boolean
@@ -57,8 +57,6 @@ interface Props {
   onAddMod: () => void
   allRequiredDownloaded: boolean
   onProceedToInstall?: () => void
-  /** True when the selection includes a shipped (built-in) catalog mod. */
-  selectedHasShipped?: boolean
 }
 
 const ALL_STATUSES: DiskStatus[] = [
@@ -86,7 +84,7 @@ export function ModsToolbar({
   acquireDisabled,
   jobRunning = false,
   actionsFrozen = false,
-  catalogActionsDisabled = false,
+  canManageCatalog,
   onAcquire,
   onCheckUpdates,
   checkUpdatesDisabled,
@@ -96,7 +94,6 @@ export function ModsToolbar({
   onAddMod,
   allRequiredDownloaded,
   onProceedToInstall,
-  selectedHasShipped = false,
 }: Props) {
   const bulkDisabled = selectedCount === 0
   const acquireBusy = jobRunning
@@ -245,18 +242,19 @@ export function ModsToolbar({
 
       <div className="mods-toolbar-row">
         <div className="mods-toolbar-actions">
-          <span className="mods-action-icon-wrap has-icon-tip">
-            <button
-              type="button"
-              className="mods-action-icon-btn primary"
-              disabled={actionsFrozen}
-              onClick={onAddMod}
-              aria-label="Add mod"
-            >
-              <AddModIcon />
-            </button>
-            <IconTip>Add mod</IconTip>
-          </span>
+          {canManageCatalog && (
+            <span className="mods-action-icon-wrap has-icon-tip">
+              <button
+                type="button"
+                className="mods-action-icon-btn primary"
+                onClick={onAddMod}
+                aria-label="Add mod"
+              >
+                <AddModIcon />
+              </button>
+              <IconTip>Add mod</IconTip>
+            </span>
+          )}
           <span className="mods-action-icon-wrap has-icon-tip">
             <button
               type="button"
@@ -269,31 +267,20 @@ export function ModsToolbar({
             </button>
             <IconTip>Remove from disk</IconTip>
           </span>
-          <span className="mods-action-icon-wrap has-icon-tip">
-            <button
-              type="button"
-              className="mods-action-icon-btn"
-              disabled={
-                actionsFrozen ||
-                bulkDisabled ||
-                catalogActionsDisabled ||
-                selectedHasShipped
-              }
-              onClick={onDeleteFromCatalog}
-              aria-label={
-                selectedHasShipped
-                  ? 'Built-in mods cannot be removed from the catalog'
-                  : 'Remove from catalog'
-              }
-            >
-              <DeleteFromCatalogIcon />
-            </button>
-            <IconTip>
-              {selectedHasShipped
-                ? 'Built-in mods cannot be removed from the catalog.'
-                : 'Remove from catalog'}
-            </IconTip>
-          </span>
+          {canManageCatalog && (
+            <span className="mods-action-icon-wrap has-icon-tip">
+              <button
+                type="button"
+                className="mods-action-icon-btn"
+                disabled={bulkDisabled}
+                onClick={onDeleteFromCatalog}
+                aria-label="Remove from catalog"
+              >
+                <DeleteFromCatalogIcon />
+              </button>
+              <IconTip>Remove from catalog</IconTip>
+            </span>
+          )}
           <span className="mods-action-icon-wrap has-icon-tip">
             <button
               type="button"

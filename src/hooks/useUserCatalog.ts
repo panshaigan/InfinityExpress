@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { listSubdirNames, removeModDir } from '../lib/desktop/modFs'
 import { isDesktopApp } from '../lib/desktop/fsDialogs'
 import { modsByCodename as initialBase, modsCsv, useModsBase } from '../lib/catalogSources'
+import { useDeveloperMode } from '../ui/developerModeContext'
 import { editsSourceCatalog } from '../lib/runtime'
 import { saveModsCsv } from '../lib/mods/sourceCatalog'
 import {
@@ -14,7 +15,6 @@ import {
   addUserMod,
   loadOrCreateUserCatalog,
   patchWorkingMod,
-  removeUserMod,
   removeUserMods,
   replaceOverlays,
   reconcileUserCatalog,
@@ -32,6 +32,7 @@ function initialStore(): UserCatalogStore {
 
 export function useUserCatalog() {
   const modsByCodename = useModsBase()
+  const { developerMode } = useDeveloperMode()
   const source = modsCsv
   const [store, setStore] = useState<UserCatalogStore>(initialStore)
 
@@ -97,12 +98,13 @@ export function useUserCatalog() {
 
   const addMod = useCallback(
     (input: UserModInput) => {
+      if (!developerMode) return
       const next = addUserMod(store, input)
       if (editsSourceCatalog) return saveModsCsv(source, [], input)
       persist(next)
       void refreshDiskStatus()
     },
-    [persist, refreshDiskStatus, source, store],
+    [developerMode, persist, refreshDiskStatus, source, store],
   )
 
   const editMod = useCallback(
@@ -115,24 +117,15 @@ export function useUserCatalog() {
     [persist, refreshDiskStatus, source, store],
   )
 
-  const deleteMod = useCallback((codename: string) => {
-    if (editsSourceCatalog) return saveModsCsv(source, [codename])
-    setStore((prev) => {
-      const next = removeUserMod(prev, codename)
-      writeUserCatalogStore(next)
-      return next
-    })
-  }, [source])
-
   const deleteMods = useCallback((codenames: string[]) => {
-    if (codenames.length === 0) return
+    if (!developerMode || codenames.length === 0) return
     if (editsSourceCatalog) return saveModsCsv(source, codenames)
     setStore((prev) => {
       const next = removeUserMods(prev, codenames)
       writeUserCatalogStore(next)
       return next
     })
-  }, [source])
+  }, [developerMode, source])
 
   const setDiskStatus = useCallback(
     (
@@ -237,7 +230,6 @@ export function useUserCatalog() {
     modsByCode,
     addMod,
     editMod,
-    deleteMod,
     deleteMods,
     setDiskStatus,
     applyAcquireSuccess,

@@ -28,9 +28,7 @@ interface Props {
   onEdit: () => void
   onDeleteFromCatalog: () => void
   editDisabled?: boolean
-  catalogDeleteDisabled?: boolean
-  /** Focused mod is shipped; delete stays disabled with an explanatory tip. */
-  catalogDeleteProtected?: boolean
+  canManageCatalog: boolean
   acquireLabel: string
   acquireDisabled: boolean
   jobRunning?: boolean
@@ -84,8 +82,7 @@ export function ModDetail({
   onEdit,
   onDeleteFromCatalog,
   editDisabled = false,
-  catalogDeleteDisabled = false,
-  catalogDeleteProtected = false,
+  canManageCatalog,
   acquireLabel,
   acquireDisabled,
   jobRunning = false,
@@ -159,26 +156,19 @@ export function ModDetail({
                     </button>
                     <IconTip>Remove from disk</IconTip>
                   </span>
-                  <span className="mods-action-icon-wrap has-icon-tip">
-                    <button
-                      type="button"
-                      className="mods-action-icon-btn"
-                      disabled={catalogDeleteDisabled}
-                      onClick={onDeleteFromCatalog}
-                      aria-label={
-                        catalogDeleteProtected
-                          ? 'Built-in mods cannot be removed from the catalog'
-                          : 'Remove from catalog'
-                      }
-                    >
-                      <DeleteFromCatalogIcon />
-                    </button>
-                    <IconTip>
-                      {catalogDeleteProtected
-                        ? 'Built-in mods cannot be removed from the catalog.'
-                        : 'Remove from catalog'}
-                    </IconTip>
-                  </span>
+                  {canManageCatalog && (
+                    <span className="mods-action-icon-wrap has-icon-tip">
+                      <button
+                        type="button"
+                        className="mods-action-icon-btn"
+                        onClick={onDeleteFromCatalog}
+                        aria-label="Remove from catalog"
+                      >
+                        <DeleteFromCatalogIcon />
+                      </button>
+                      <IconTip>Remove from catalog</IconTip>
+                    </span>
+                  )}
                   <span className="mods-action-icon-wrap has-icon-tip">
                     <button
                       type="button"

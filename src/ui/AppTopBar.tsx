@@ -170,7 +170,7 @@ export function AppTopBar({
         }}
       >
         <span className="brand-title" data-glow="iNeX">
-          iNeX
+          iNeX{developerMode && <small className="brand-dev"> DEV</small>}
         </span>
         <IconTip>About</IconTip>
       </button>

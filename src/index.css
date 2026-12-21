@@ -150,6 +150,12 @@ body {
   transition: opacity var(--ease);
 }
 
+.brand-dev {
+  color: var(--accent);
+  font-size: 0.65rem;
+  vertical-align: middle;
+}
+
 .brand.developer-mode .brand-title {
   text-shadow:
     0 0 6px color-mix(in srgb, var(--accent) 45%, transparent),
