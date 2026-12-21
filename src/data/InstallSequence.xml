@@ -8,17 +8,26 @@
 			<component id="cd_eefp_game_text_update" name="Game Text Update" label="Game text update" modId="EE_Fixpack" noDisplay="1" alwaysIf="cd_eefp_core_fixes" complexity="minor" cost="1" />
 		</group>
 		<component id="EET:0" name="EET core (resource importation)" label="Baldur's Gate: Enhanced Edition Trilogy (EET)" desc="Merges the whole saga into one game and provides continuity between the events of Baldur's Gate, Tales of the Sword Coast, Shadows of Amn, Throne of Bhaal and Siege of Dragonspear expansions" modId="EET" engine="eet" required="1" noDisplay="1" complexity="major" cost="600" />
-		<mod id="EEex" label="EEex - an executable extender" desc="Required for advanced modding" engine="bg,eet,iwd">
-			<component id="EEex:0" name="Quick Menu Core" label="Quick menu core" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="2" />
-			<component id="EEex:1" name="EEex" label="EEex - an executable extender (required for advanced modding)" complexity="major" recommended="ui" package="EEex" cost="3" />
-			<component id="EEex:2" name="Enable effect menu module: LShift-on-hover to view spells affecting creature" label="Enable effect menu module: LShift-on-hover to view spells affecting creature" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
-			<component id="EEex:3" name="Enable empty container module: Highlight empty containers in gray instead of cyan" label="Enable empty container module: Highlight empty containers in gray instead of cyan" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
-			<component id="EEex:4" name="Enable hotkey module: Edit override/B3Hotkey.lua to create advanced spell hotkeys" label="Enable hotkey module: Edit override/B3Hotkey.lua to create advanced spell hotkeys" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
-			<component id="EEex:5" name="Enable scale module: Customizable UI scaling factor" label="Enable scale module: Customizable UI scaling factor" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
-			<component id="EEex:6" name="Enable time step module: Advance 1 game tick on keypress" label="Enable time step module: Advance 1 game tick on keypress" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
-			<component id="EEex:7" name="Enable timer module: Visual indicators for modal actions, contingencies, and spell/item cooldowns" label="Enable timer module: Visual indicators for modal actions, contingencies, and spell/item cooldowns" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
-			<component id="EEex:8" name="Experimental - Use LuaJIT: Can help stuttering" label="Use LuaJIT" complexity="minor" />
-		</mod>
+		<alternatives label="Executable extender" desc="Required for advanced modding">
+			<mod id="EEex" label="EEex" engine="bg,eet,iwd">
+				<component id="EEex:0" name="Quick Menu Core" label="Quick menu core" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="2" />
+				<component id="EEex:1" name="EEex" label="EEex - an executable extender (required for advanced modding)" complexity="major" recommended="ui" package="EEex" cost="3" />
+				<component id="EEex:2" name="Enable effect menu module: LShift-on-hover to view spells affecting creature" label="Enable effect menu module: LShift-on-hover to view spells affecting creature" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
+				<component id="EEex:3" name="Enable empty container module: Highlight empty containers in gray instead of cyan" label="Enable empty container module: Highlight empty containers in gray instead of cyan" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
+				<component id="EEex:4" name="Enable hotkey module: Edit override/B3Hotkey.lua to create advanced spell hotkeys" label="Enable hotkey module: Edit override/B3Hotkey.lua to create advanced spell hotkeys" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
+				<component id="EEex:5" name="Enable scale module: Customizable UI scaling factor" label="Enable scale module: Customizable UI scaling factor" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
+				<component id="EEex:6" name="Enable time step module: Advance 1 game tick on keypress" label="Enable time step module: Advance 1 game tick on keypress" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
+				<component id="EEex:7" name="Enable timer module: Visual indicators for modal actions, contingencies, and spell/item cooldowns" label="Enable timer module: Visual indicators for modal actions, contingencies, and spell/item cooldowns" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="1" />
+				<component id="EEex:8" name="Experimental - Use LuaJIT: Can help stuttering" label="Use LuaJIT" complexity="minor" />
+			</mod>
+			<mod id="IEX-releases" label="IEX" engine="bg,eet,iwd">
+				<component id="IEX-Core" name="IEX core (EEex-compatible engine extender)" label="IEX core" core="1" complexity="major" package="IEX" />
+				<component id="IEX-LuaLibraries" name="Lua io, os and bit libraries for mods (EEex LuaJIT mode)" label="Lua io, os and bit libraries for mods (EEex LuaJIT mode)" alwaysIf="IEX-Core" noDisplay="1" complexity="minor" />
+				<component id="IEX-Multiclass" name="Multiclasses (2 or 3 base classes, one kit per class)" label="Multiclasses (2 or 3 base classes, one kit per class)" alwaysIf="IEX-Core" noDisplay="1" complexity="minor" />
+				<component id="IEX-LoaderDb" name="Empty InfinityLoader.db for mods that append EEex patterns (Skills and Abilities)" label="Empty InfinityLoader.db for mods that append EEex patterns (Skills and Abilities)" alwaysIf="IEX-Core" noDisplay="1" complexity="minor" />
+			</mod>
+		</alternatives>
+		<component id="MorpheusTweaks-EngineLevelFixpack" name="Engine-Level Fixpack" label="Engine-Level Fixpack" modId="morpheus562s-tweaks" complexity="moderate" recommended="extended" />
 	</base>
 
 	<ui engine="bg,eet,iwd">
@@ -1069,6 +1078,13 @@
 						<component id="c#greythedog-Crossmod" name="Grey the Dog: Crossmod Content" label="Grey the Dog: Crossmod Content" alwaysIf="c#greythedog-main" noDisplay="1" complexity="minor" />
 					</mod>
                 </custom>
+				<banters>
+					<mod id="Chronicles-of-the-Sword-Coast-Crossmod-Pack">
+						<component id="CotSCCrossmod:0" name="CotSC crossmod: Skitia NPCs (Emily, Helga, Kale, Recorder, Vienxay)" label="Skitia's NPCs" engine="bg,eet" recommended="npc" package="customNpcs" complexity="minor" />
+						<component id="CotSCCrossmod:1" name="CotSC crossmod: Isra" label="CotSC crossmod: Isra" engine="bg,eet" recommended="npc" package="customNpcs" complexity="minor" />
+						<component id="CotSCCrossmod:2" name="CotSC x Indira: companion interjections" label="CotSC x Indira: companion interjections" engine="bg,eet" recommended="npc" package="customNpcs" complexity="minor" />
+					</mod>
+				</banters>
 				<tweaks label="Tweaks" noBranches="1" unfolded="1">
 					<component id="reflection:0" name="Reflection" label="Reflection (new dialogue options)" modId="Reflection" complexity="minor" />
 					<mod id="Tweaks-Anthology" recommended="blendWell">
@@ -1366,6 +1382,7 @@
 				<component id="npc-bodies:1100" name="Travel while the main character is petrified (Experimental, may not work)" label="Travel while the main character is petrified (Experimental, may not work)" complexity="minor" noDisplay="1" alwaysIf="NPC_BODIES_MAIN_COMPONENT" />
 				<component id="npc-bodies:1200" name="NPC Bodies Death Cam (like cdtweaks' Death Cam, but a petrified main character does not end the game)" label="NPC Bodies Death Cam (like cdtweaks' Death Cam, but a petrified main character does not end the game)" complexity="minor" noDisplay="1" alwaysIf="NPC_BODIES_MAIN_COMPONENT" />
 			</mod>
+			<component id="MorpheusTweaks-RemoveArmorClassCaps" name="Remove Armor Class Caps" label="Remove Armor Class Caps" modId="morpheus562s-tweaks" recommended="mechanics" complexity="moderate" />
 		</miscellaneous>
 	</mechanics>
 
@@ -1418,6 +1435,7 @@
 			<mod id="ZSTweaks" recommended="spells">
 				<component id="ZSTweaks:1559" name="Make Protection From Magic scroll not a cheesy way to dispel all magic from an enemy" label="Make Protection from Magic Scroll not a cheesy way to dispel all magic from an enemy" complexity="minor" cost="9" />
 			</mod>
+			<component id="MorpheusTweaks-TimeStopTimers" name="Time Stop pauses creature effect timers" label="Time Stop pauses creature effect timers" modId="morpheus562s-tweaks" recommended="spells" complexity="minor" />
 		</update>
 	</spells>
 
@@ -1459,7 +1477,6 @@
 	<npcChoices engine="bg,eet" displayIfNot="IE_focus_dedicated_campaigns">
 		<group label="Class/kit">
 			<component id="ajantisbg2:5" name="Ajantis kit choice: make Ajantis Cavalier" label="Make Ajantis a Cavalier in BG2" modId="Ajantis_BG2" displayIf="ajantisbg2:0" complexity="minor" />
-			<component id="SkillsAndAbilitiesAerieFavoredSoulSorcererOptimized" name="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" label="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" modId="skills-and-abilities" recommended="npc" package="npcChoices" complexity="minor" />
 			<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_BARD" name="Bard" label="Make Clara a bard" modId="A7-NoEENPCs" recommended="npc" package="npcChoices" complexity="minor" cost="7" />
 			<alternatives label="Make Hexxat a...">
 				<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_ASSASSIN" name="Assassin" label="Assassin" modId="A7-NoEENPCs" complexity="minor" />
@@ -1468,7 +1485,6 @@
 			</alternatives>
 			<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_CHAOS_SORCERER" name="Chaos Sorcerer" label="Make Neera a Chaos Sorcerer" modId="A7-NoEENPCs" recommended="npc" package="npcChoices" complexity="minor" cost="21" />
 			<component id="p#_kivan_deheriana_wildmage" name="Wild Mage" label="Make Deheriana (f/m/c) a Wild Mage" modId="Kivan_and_Deheriana" displayIf="p#_kivan" complexity="minor" cost="4" />
-			<component id="SkillsAndAbilitiesXanSorcererOptimized" name="Optimize ability scores (STR 17, DEX 19, CON 16, INT 11, WIS 10, CHA 17)" label="Make Xan a Fighter/Sorcerer" recommended="npc" package="npcChoices" modId="skills-and-abilities" complexity="minor" />
 			<alternatives label="Upgrade Nalia's thief Class to...">
 				<component id="cd_tweaks_nalia_thief_level_5" name="To Thief level 5" label="Level 5 (further increases Open Locks)" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_4210" complexity="minor" />
 				<component id="cd_tweaks_nalia_thief_level_6" name="To Thief level 6" label="Level 6 (further increases Find Traps, Pick Pockets)" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_4211" complexity="minor" />
@@ -1882,12 +1898,6 @@
 		</mod>
 	</ui>
 
-	<ui engine="bg,eet,iwd">
-        <component id="db-diablofication-camera_lock" name="Camera Lock (Beta)" label="Camera Lock" modId="bg-diablofication" engine="bg,eet,iwd" complexity="minor" />
-		<component id="cd_tweaks_colorize_npc_names_brightness_normal" name="Normal brightness" label="Colorize NPC names and tooltips" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_250" complexity="minor" />
-		<component id="cd_tweaks_colorblind_overlays" name="Enhanced Overlays for Colorblind Players [Fouinto]" label="Enhanced overlays for colorblind players" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_220" complexity="minor" />
-	</ui>
-
 	<mechanics engine="bg,eet,iwd">
 		<warriors label="Warriors" desc="Fighter/ranger/paladin/monk">
 			<fighter label="Fighter">
@@ -2018,10 +2028,31 @@
 
 	<npcChoices engine="bg,eet" displayIfNot="IE_focus_dedicated_campaigns">
 		<group label="Class/kit">
-			<component id="SkillsAndAbilitiesAerieFavoredSoulSorcererOptimized" name="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" label="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" modId="skills-and-abilities" recommended="npc" package="npcChoices" complexity="minor" />
+			<component id="SkillsAndAbilitiesAerieFavoredSoulSorcererOptimized" name="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" label="Make Aerie a Favored Soul/Sorcerer" modId="skills-and-abilities" recommended="npc" package="npcChoices" complexity="minor" />
 			<component id="SkillsAndAbilitiesXanSorcererOptimized" name="Optimize ability scores (STR 17, DEX 19, CON 16, INT 11, WIS 10, CHA 17)" label="Make Xan a Fighter/Sorcerer" recommended="npc" package="npcChoices" modId="skills-and-abilities" complexity="minor" />
 		</group>
 	</npcChoices>
+
+	<ui engine="bg,eet,iwd" recommended="ui">
+		<sadoee modId="SadoEE" label="SadoEE enhancements" engine="bg,eet">
+			<component modId="SadoEE" id="SADOEE-QOL-MOUSE-BUTTONS" name="Mouse buttons: middle click, buttons 4 to 8 and the wheel, alone or with Shift / Ctrl / Alt, run any action of the game's keybindings or attack-move (button 4 by default), set in the SadoEE options page (requires EEex)" label="Add mouse buttons handling"  complexity="minor" displayIf="EEex:1" />
+			<component modId="SadoEE" id="SADOEE-QOL-ATTACK-MOVE" name="Attack-move: the selected party walks to the cursor fighting every enemy seen on the way, RTS style; bound by the Mouse buttons component (button 4 by default) (requires EEex)" label="Attack-move: the selected party walks to the cursor fighting every enemy seen on the way, RTS style; bound by the Mouse buttons component (button 4 by default) (requires EEex)" complexity="minor" noDisplay="1" alwaysIf="SADOEE-QOL-MOUSE-BUTTONS" />
+			<component modId="SadoEE" id="SADOEE-PARTY-BIG" name="Big party: 7 to 32 members (an extra portrait bar, the game's scripts and dialogues extended to members 7+)" label="Allow more than 6 party members" complexity="moderate" />
+			<component modId="SadoEE" id="SADOEE-QOL-KEEP-GEAR" name="Party keeps its gear on death" label="Party keeps its gear on death" complexity="moderate" displayIf="EEex:1" />
+		</sadoee>
+	</ui>
+
+	<ui engine="bg,eet,iwd">
+		<component id="db-diablofication-camera_lock" name="Camera Lock (Beta)" label="Camera Lock" modId="bg-diablofication" engine="bg,eet,iwd" complexity="minor" />
+		<component id="cd_tweaks_colorize_npc_names_brightness_normal" name="Normal brightness" label="Colorize NPC names and tooltips" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_250" complexity="minor" />
+		<component id="cd_tweaks_colorblind_overlays" name="Enhanced Overlays for Colorblind Players [Fouinto]" label="Enhanced overlays for colorblind players" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_220" complexity="minor" />
+		<sadoee label="SadoEE enhancements" engine="bg,eet" recommended="lowerDifficulty">
+			<!--component modId="SadoEE" id="SADOEE-MAIN-BG2-LOOK" name="Baldur's Gate II look (recommended)" label="Common stash" complexity="moderate" /-->
+			<component modId="SadoEE" id="SADOEE-QOL-VALUABLE-CONTAINERS" name="Valuable containers: containers holding something valuable (high value/weight, magical, jewelry, gem, scroll) get a permanent gold outline (requires EEex)" label="Highlight containers holding something valuable" complexity="minor" displayIf="EEex:1" />
+			<component modId="SadoEE" id="SADOEE-QOL-PASSIVE-TRAPS" name="Passive trap detection: thieves spot traps without the Find Traps mode (requires EEex)" label="Passive trap detection" desc="Thieves spot traps without the Find Traps mode" complexity="moderate" displayIf="EEex:1" />
+			<component modId="SadoEE" id="SADOEE-QOL-AUTO-DISARM" name="Automatic trap disarming: out of combat, every idle thief with trap detection on disarms the detected traps she can; a click on a trapped or locked container sends the best disarmer, lockpicker or basher (requires EEex)" label="Automatic trap disarming" desc="Out of combat, every idle thief with trap detection on disarms the detected traps she can; a click on a trapped or locked container sends the best disarmer, lockpicker or basher" complexity="moderate" displayIf="EEex:1" />
+		</sadoee>
+	</ui>
 
 	<adjustments engine="bg,eet,iwd">
 		<group label="XP Economy" unfolded="1">
