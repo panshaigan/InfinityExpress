@@ -7514,6 +7514,18 @@ body.is-resizing-detail * {
   white-space: nowrap;
 }
 
+.install-row.install-status-skipped {
+  background: rgb(0 0 0 / 28%);
+}
+
+.install-row.install-status-skipped > td:not(.install-col-status):not(.install-col-actions) {
+  opacity: 0.6;
+}
+
+.install-row.install-status-skipped .install-col-component .mods-cell-clip {
+  text-decoration: line-through;
+}
+
 .install-row.row-hover:not(.selected):not(.install-cursor):not(.focused),
 .install-row:hover:not(.selected):not(.install-cursor):not(.focused) {
   background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
