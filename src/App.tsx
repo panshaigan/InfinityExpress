@@ -81,6 +81,7 @@ import { ComponentBrowserDialog } from './ui/componentBrowser/ComponentBrowserDi
 import { PresetDetail } from './ui/PresetDetail'
 import { DetailPane } from './ui/DetailPane'
 import {
+  checkRequiredMods,
   listSelectedModCodenames,
   resolveModLookupKey,
   collectAuthorOptions,
@@ -716,23 +717,19 @@ function AppShell() {
     modsByCodename,
   ])
 
-  const installPhaseReady = useMemo(() => {
-    if (!game || !isDesktopApp()) return false
-    if (!route.routeComplete) return false
-    const map = new Map(userCatalog.mods.map((m) => [m.codename.toLowerCase(), m]))
-    return neededCodenames.every((c) => {
-      const m = map.get(c.toLowerCase())
-      return m != null && m.diskStatus !== 'not_present'
-    })
-  }, [game, neededCodenames, route.routeComplete, userCatalog.mods])
-
+  const requiredMods = useMemo(
+    () => checkRequiredMods(neededCodenames, userCatalog.mods),
+    [neededCodenames, userCatalog.mods],
+  )
   const installPhaseTitle = useMemo(() => {
     if (!isDesktopApp()) return 'Requires the desktop app'
     if (!game) return 'Choose an engine first'
     if (!route.routeComplete) return 'Finish every components station first'
-    if (!installPhaseReady) return 'Download all required mods first'
+    if (requiredMods.missing.length) return 'Required mods are missing from the catalog. See Mods for details.'
+    if (!requiredMods.ready) return 'Download all required mods first'
     return undefined
-  }, [game, installPhaseReady, route.routeComplete])
+  }, [game, requiredMods, route.routeComplete])
+  const installPhaseReady = !installPhaseTitle
 
   const globalSearchCheckState = useMemo(() => {
     if (!game) return 'unchecked' as const
@@ -1391,6 +1388,8 @@ function AppShell() {
               selectedIds={selectedIds}
               mods={userCatalog.mods}
               neededCodenames={neededCodenames}
+              requiredMods={requiredMods}
+              installPhaseTitle={installPhaseTitle}
               journey={modsJourney}
               routeComplete={route.routeComplete}
               detailCollapsed={detailCollapsed}

@@ -13,7 +13,7 @@ import {
   acquireButtonLabel,
   modsNeedingAcquire,
 } from '../../lib/mods/acquireTargets'
-import type { WorkingMod } from '../../lib/mods/loadMods'
+import type { checkRequiredMods, WorkingMod } from '../../lib/mods/loadMods'
 import {
   buildModComponentCatalogStats,
   modCodenamesWithCatalogComponents,
@@ -53,6 +53,8 @@ interface Props {
   selectedIds: ReadonlySet<string>
   mods: WorkingMod[]
   neededCodenames: string[]
+  requiredMods: ReturnType<typeof checkRequiredMods>
+  installPhaseTitle?: string
   journey: ModsJourneyState | null
   routeComplete: boolean
   detailCollapsed: boolean
@@ -91,6 +93,8 @@ export function ModsStation({
   selectedIds,
   mods,
   neededCodenames,
+  requiredMods,
+  installPhaseTitle,
   journey,
   routeComplete,
   detailCollapsed,
@@ -216,12 +220,12 @@ export function ModsStation({
       games: [],
       authors: [],
       statuses: [],
-      requiredCodenames: journey.requiredCodenames,
+      requiredCodenames: neededCodenames,
     }))
-    setSelected(new Set(journey.requiredCodenames))
-    setFocusedCodename(journey.requiredCodenames[0] ?? null)
-    selectionAnchorRef.current = journey.requiredCodenames[0] ?? null
-  }, [journey, routeComplete])
+    setSelected(new Set(neededCodenames))
+    setFocusedCodename(neededCodenames[0] ?? null)
+    selectionAnchorRef.current = neededCodenames[0] ?? null
+  }, [journey, routeComplete, neededCodenames])
 
   useEffect(() => {
     if (journeyLocked) return
@@ -273,16 +277,6 @@ export function ModsStation({
   )
 
   const selectedList = useMemo(() => [...selected], [selected])
-
-  const allRequiredDownloaded = useMemo(() => {
-    if (!journey) return false
-    const required = journey.requiredCodenames
-    if (required.length === 0) return false
-    return required.every((code) => {
-      const mod = mods.find((m) => m.codename === code)
-      return mod && mod.diskStatus !== 'not_present'
-    })
-  }, [journey, mods])
 
   const removeFromDiskDisabled = useMemo(() => {
     if (installFrozen) return true
@@ -558,7 +552,8 @@ export function ModsStation({
                 if (canManageCatalog) setEditor({ mode: 'create', initial: null })
               }}
               canManageCatalog={canManageCatalog}
-              allRequiredDownloaded={allRequiredDownloaded}
+              requiredMods={routeComplete ? requiredMods : null}
+              installPhaseTitle={installPhaseTitle}
               onProceedToInstall={onProceedToInstall}
             />
           </div>

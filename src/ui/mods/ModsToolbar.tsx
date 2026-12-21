@@ -4,7 +4,7 @@ import {
   GAME_FILTER_OPTIONS,
   type ModsTableFilters,
 } from '../../lib/mods/modsTable'
-import type { DiskStatus } from '../../lib/mods/loadMods'
+import type { checkRequiredMods, DiskStatus } from '../../lib/mods/loadMods'
 import { IconTip } from '../IconTip'
 import { OutlinedSelect } from '../OutlinedSelect'
 import {
@@ -55,7 +55,8 @@ interface Props {
   onRemoveFromDisk: () => void
   onDeleteFromCatalog: () => void
   onAddMod: () => void
-  allRequiredDownloaded: boolean
+  requiredMods: ReturnType<typeof checkRequiredMods> | null
+  installPhaseTitle?: string
   onProceedToInstall?: () => void
 }
 
@@ -92,7 +93,8 @@ export function ModsToolbar({
   onRemoveFromDisk,
   onDeleteFromCatalog,
   onAddMod,
-  allRequiredDownloaded,
+  requiredMods,
+  installPhaseTitle,
   onProceedToInstall,
 }: Props) {
   const bulkDisabled = selectedCount === 0
@@ -208,37 +210,11 @@ export function ModsToolbar({
 
   return (
     <div className="mods-toolbar">
-      {journeyLocked ? (
-        <div className="mods-journey-banner" role="status">
-          <div className="mods-journey-banner-text">
-            {allRequiredDownloaded ? (
-              <>
-                <p className="mods-journey-banner-title">All mods are ready</p>
-                <p className="mods-journey-banner-body">
-                  Every required mod has been downloaded. You can proceed to
-                  installation or continue browsing.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="mods-journey-banner-title">Needed for your route</p>
-                <p className="mods-journey-banner-body">
-                  These mods are required by your selected components.
-                  Please make sure they are all downloaded. You can also
-                  update the selected mods if needed.
-                </p>
-              </>
-            )}
-          </div>
-          <div className="mods-journey-banner-actions">
-            {allRequiredDownloaded && onProceedToInstall ? (
-              <button type="button" className="btn" onClick={onProceedToInstall}>
-                Proceed to installation
-              </button>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
+      <ModsJourneyBanner
+        requiredMods={requiredMods}
+        installPhaseTitle={installPhaseTitle}
+        onProceedToInstall={onProceedToInstall}
+      />
 
       <div className="mods-toolbar-row">
         <div className="mods-toolbar-actions">
@@ -423,6 +399,53 @@ export function ModsToolbar({
               </span>
             </button>
           ) : null}
+      </div>
+    </div>
+  )
+}
+
+export function ModsJourneyBanner({
+  requiredMods,
+  installPhaseTitle,
+  onProceedToInstall,
+}: Pick<Props, 'requiredMods' | 'installPhaseTitle' | 'onProceedToInstall'>) {
+  if (!requiredMods) return null
+  const ready = requiredMods.ready && !installPhaseTitle
+  return (
+    <div className="mods-journey-banner" role="status">
+      <div className="mods-journey-banner-text">
+        {ready ? (
+          <>
+            <p className="mods-journey-banner-title">All mods are ready</p>
+            <p className="mods-journey-banner-body">
+              Every required mod has been downloaded. You can proceed to
+              installation or continue browsing.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="mods-journey-banner-title">Installation blocked</p>
+            {requiredMods.ready && <p className="mods-journey-banner-body">{installPhaseTitle}</p>}
+            {!!requiredMods.missing.length && (
+              <p className="mods-journey-banner-body">
+                <strong>Missing from catalog ({requiredMods.missing.length})</strong> — {requiredMods.missing.join(', ')}.
+                {' '}Restore the catalog entries or deselect the affected components.
+              </p>
+            )}
+            {!!requiredMods.downloads.length && (
+              <p className="mods-journey-banner-body">
+                <strong>Download required ({requiredMods.downloads.length})</strong> — {requiredMods.downloads.join(', ')}
+              </p>
+            )}
+          </>
+        )}
+      </div>
+      <div className="mods-journey-banner-actions">
+        {ready && onProceedToInstall ? (
+          <button type="button" className="btn" onClick={onProceedToInstall}>
+            Proceed to installation
+          </button>
+        ) : null}
       </div>
     </div>
   )

@@ -1582,10 +1582,10 @@
 		</alternatives>
 		<group label="Mod NPC Portraits" displayIfNot="IE_focus_dedicated_campaigns">
 			<alternatives label="HPS Portraits Project">
-				<component id="HPSPP-ModNpcsAll-option1" name="Add missing portraits for all mods installed and also replace original mods NPCs portraits and Party NPCs portraits" label="Replace all portraits" complexity="moderate" />
-				<component id="HPSPP-ModNpcsAll-option2" name="Add missing portraits for all mods installed and also replace Party NPCs portraits but do not replace original mods NPCs portraits" label="Do not replace original mods NPCs portraits" complexity="moderate" />
-				<component id="HPSPP-ModNpcsAll-option3" name="Add missing portraits for all mods installed and also replace original mods NPCs portraits but do not replace Party NPCs portraits" label="Do not replace Party NPCs portraits" complexity="moderate" recommended="gfx" />
-				<component id="HPSPP-ModNpcsAll-option4" name="Add missing portraits for all mods installed but do not replace original mods NPCs portraits or Party NPCs portraits" label="Do not replace original mods NPCs portraits or Party NPCs portraits" complexity="moderate" />
+				<component id="HPSPP-ModNpcsAll-option1" modId="HPS-Portraits-Project-1.0" name="Add missing portraits for all mods installed and also replace original mods NPCs portraits and Party NPCs portraits" label="Replace all portraits" complexity="moderate" />
+				<component id="HPSPP-ModNpcsAll-option2" modId="HPS-Portraits-Project-1.0" name="Add missing portraits for all mods installed and also replace Party NPCs portraits but do not replace original mods NPCs portraits" label="Do not replace original mods NPCs portraits" complexity="moderate" />
+				<component id="HPSPP-ModNpcsAll-option3" modId="HPS-Portraits-Project-1.0" name="Add missing portraits for all mods installed and also replace original mods NPCs portraits but do not replace Party NPCs portraits" label="Do not replace Party NPCs portraits" complexity="moderate" recommended="gfx" />
+				<component id="HPSPP-ModNpcsAll-option4" modId="HPS-Portraits-Project-1.0" name="Add missing portraits for all mods installed but do not replace original mods NPCs portraits or Party NPCs portraits" label="Do not replace original mods NPCs portraits or Party NPCs portraits" complexity="moderate" />
 			</alternatives>
 			<mod id="BG1-Style-Portraits" label="BG1 Style Portraits">
 				<component id="sha_BG1StylePortraits_BG1Mods" name="Mods: BG1 NPC Portraits" label="BG1 Style Portraits" complexity="minor" recommended="gfx" />

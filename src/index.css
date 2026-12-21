@@ -5436,6 +5436,10 @@ body.is-resizing-detail * {
 }
 
 .mods-journey-banner-text {
+  max-height: 8rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  user-select: text;
   flex: 1;
   min-width: 0;
 }

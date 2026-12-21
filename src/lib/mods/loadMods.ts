@@ -280,10 +280,22 @@ export function listSelectedModCodenames(
   const keys = new Set<string>()
   for (const id of selectedIds) {
     const node = model.componentsById.get(id)
-    if (!node) continue
+    if (!node || node.attrs.noExport) continue
     keys.add(resolveModLookupKey(model, node) ?? node.componentId)
   }
   return [...keys].sort((a, b) => a.localeCompare(b))
+}
+
+export function checkRequiredMods(needed: string[], mods: WorkingMod[]) {
+  const catalog = new Map(mods.map(mod => [mod.codename.toLowerCase(), mod]))
+  const missing: string[] = []
+  const downloads: string[] = []
+  for (const code of needed) {
+    const mod = catalog.get(code.toLowerCase())
+    if (!mod) missing.push(code)
+    else if (mod.diskStatus === 'not_present') downloads.push(mod.codename)
+  }
+  return { missing, downloads, ready: !missing.length && !downloads.length }
 }
 
 export interface ModComponentCatalogStats {

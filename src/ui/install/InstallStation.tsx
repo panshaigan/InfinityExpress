@@ -22,7 +22,7 @@ import {
   type BackupProgress,
 } from '../../lib/desktop/weiduInstall'
 import { isDesktopApp } from '../../lib/desktop/fsDialogs'
-import type { WorkingMod } from '../../lib/mods/loadMods'
+import { checkRequiredMods, type WorkingMod } from '../../lib/mods/loadMods'
 import { readAppDirPaths } from '../../lib/ui/appDirPrefs'
 import {
   gameFolderKeyForPhase,
@@ -124,14 +124,6 @@ interface Props {
   onWeiduLogImportChange?: (result: WeiduLogImportResult) => void
   /** True when the Install phase is the visible app phase. */
   active?: boolean
-}
-
-function allModsPresent(needed: string[], mods: WorkingMod[]): boolean {
-  const map = new Map(mods.map((m) => [m.codename.toLowerCase(), m]))
-  return needed.every((c) => {
-    const m = map.get(c.toLowerCase())
-    return m != null && m.diskStatus !== 'not_present'
-  })
 }
 
 export function InstallStation({
@@ -447,7 +439,7 @@ export function InstallStation({
     return () => window.removeEventListener(PATHS_CHANGED_EVENT, onPathsChanged)
   }, [game, gameFolders, onOpenSettingsForMissing])
 
-  const modsReady = allModsPresent(neededCodenames, mods)
+  const modsReady = checkRequiredMods(neededCodenames, mods).ready
   const canRun = isDesktopApp() && !!game && modsReady && !!weiduPath && !!appDirs.backupDir
   const canSnapshot = !!game && !!appDirs.backupDir
   const vanillaRegistry = readVanillaRegistry()
