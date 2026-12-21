@@ -10,6 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { InstallCostBar } from './InstallCostBar'
 import { canMoveCursorImmediately, canSetBreakpoint, isStepDone } from '../../lib/install/cursor'
 import { isStepDurationLive, stepDurationMs } from '../../lib/install/formatDuration'
 import type {
@@ -441,40 +442,6 @@ function DurationCell({
 
 const DurationCellMemo = memo(DurationCell)
 
-function CostCell({
-  effectiveCost,
-  planMaxCost,
-}: {
-  effectiveCost: number | null
-  planMaxCost: number
-}) {
-  if (effectiveCost == null || planMaxCost <= 0) {
-    return <span className="mods-cell-clip">—</span>
-  }
-  const pct = Math.min(100, Math.max(0, (effectiveCost / planMaxCost) * 100))
-  return (
-    <div
-      className="install-cost-bar has-icon-tip"
-      role="progressbar"
-      aria-valuemin={0}
-      aria-valuemax={planMaxCost}
-      aria-valuenow={effectiveCost}
-      aria-label={`Relative install weight ${effectiveCost} of ${planMaxCost}`}
-    >
-      <div className="backup-progress-track install-cost-track">
-        <div
-          className="backup-progress-fill"
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-      <IconTip>
-        Relative install time vs heaviest step in this plan
-      </IconTip>
-    </div>
-  )
-}
-
-const CostCellMemo = memo(CostCell)
 
 interface InstallTableRowProps {
   row: InstallRowViewModel
@@ -533,9 +500,10 @@ function InstallTableRow({
         <span className="mods-cell-clip">{row.category || '—'}</span>
       </td>
       <td className="install-col-cost">
-        <CostCellMemo
-          effectiveCost={row.effectiveCost}
-          planMaxCost={row.planMaxCost}
+        <InstallCostBar
+          cost={row.effectiveCost}
+          maxCost={row.planMaxCost}
+          description="Relative install time vs heaviest step in this plan"
         />
       </td>
       <td className="install-col-duration">

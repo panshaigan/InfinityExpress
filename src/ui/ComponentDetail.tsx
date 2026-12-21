@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import {
   isComponentNode,
   type ComponentNode,
@@ -25,10 +25,12 @@ import {
 } from '../lib/mods/loadMods'
 import { modTypeBadgeClass, modTypeBadgeLabel } from '../lib/mods/modTypeBadge'
 import { resolveComponentComplexity } from '../lib/xml/componentComplexity'
+import { parseComponentCost } from '../lib/install/componentCost'
 import { statusBadgeClass } from '../lib/badges/statusBadge'
 import { isHttpUrl } from '../lib/url'
 import { IconTip } from './IconTip'
 import { JumpIcon } from './JumpIcon'
+import { InstallCostBar } from './install/InstallCostBar'
 
 export type DetailSelectionState = 'checked' | 'unchecked' | 'indeterminate'
 
@@ -204,6 +206,14 @@ export function ComponentDetail({
   selectionState = null,
   onNavigateToComponent,
 }: Props) {
+  const maxCatalogCost = useMemo(() => {
+    let maxCost = 0
+    for (const component of model.componentsInOrder) {
+      maxCost = Math.max(maxCost, parseComponentCost(component.attrs)?.cost ?? 0)
+    }
+    return maxCost
+  }, [model])
+
   if (!display) {
     return (
       <div className="detail-empty-state">
@@ -235,8 +245,9 @@ export function ComponentDetail({
   const stabilityLabel = stabilityBadgeLabel(stability)
   const stabilityClass = stabilityBadgeClass(stability)
   const mod = codename ? modsByCodename.get(codename) : undefined
-  const complexityComponent = collapsedComponent ?? (isComponentNode(node) ? node : undefined)
-  const complexity = resolveComponentComplexity(complexityComponent)
+  const component = isComponentNode(source) ? source : undefined
+  const complexity = resolveComponentComplexity(component)
+  const installCost = parseComponentCost(component?.attrs)?.cost
   const componentReadme = attrs.readme
   const modReadme = mod?.readme
 
@@ -262,7 +273,7 @@ export function ComponentDetail({
   if (modHasReadme) modLinks.push({ href: modReadme, label: 'Readme' })
 
   const hasModSection = Boolean(codename)
-  const hasComponentMeta = Boolean(componentId || attrs.name || complexity)
+  const hasComponentMeta = Boolean(componentId || attrs.name || complexity || installCost)
 
   const aboutSummary =
     kind === 'Component'
@@ -349,6 +360,18 @@ export function ComponentDetail({
                   <div className="outlined-field">
                     <dt>Complexity</dt>
                     <dd>{complexity}</dd>
+                  </div>
+                )}
+                {installCost !== undefined && (
+                  <div className="outlined-field">
+                    <dt>Install cost</dt>
+                    <dd>
+                      <InstallCostBar
+                        cost={installCost}
+                        maxCost={maxCatalogCost}
+                        description={`Base install weight ${installCost} relative to the heaviest component in the catalog`}
+                      />
+                    </dd>
                   </div>
                 )}
               </dl>

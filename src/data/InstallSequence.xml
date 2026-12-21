@@ -1312,7 +1312,6 @@
 				</mod>
 			</mage>
 			<sorcerer label="Sorcerer">
-				<component id="SkillsAndAbilitiesSorcererCore" name="Sorcerer Dual-Class and Multiclass Support (EEex Required)" label="Sorcerer Dual-Class and Multiclass Support" modId="skills-and-abilities" recommended="blendWell" complexity="minor" displayIf="EEex:1" />
 				<component id="A7-CHAOSSORCERER-MAIN" name="&quot;Chaos Sorcerer&quot; kit" label="Add kit: Chaos Sorcerer - Wild Magic sorcerer" modId="A7-ChaosSorcerer" recommended="mechanics" complexity="minor" cost="165" />
 				<component id="Morpheus562sKitpackEldritchScionNoXan" name="[Install Eldritch Scion Kit] Do NOT assign kit to an existing NPC" label="Add kit: Eldritch Scion - Warrior sorcerer" modId="morpheus562s-kitpack" complexity="minor" cost="6" recommended="mechanics" />
 				<component id="cd_tweaks_sorc_spell_progression" name="Un-Nerfed Sorcerer Spell Progression Table" label="Un-nerfed sorcerer spell progression table" modId="Tweaks-Anthology" recommended="lowerDifficulty" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2250" complexity="minor" cost="5" />
@@ -1460,7 +1459,7 @@
 	<npcChoices engine="bg,eet" displayIfNot="IE_focus_dedicated_campaigns">
 		<group label="Class/kit">
 			<component id="ajantisbg2:5" name="Ajantis kit choice: make Ajantis Cavalier" label="Make Ajantis a Cavalier in BG2" modId="Ajantis_BG2" displayIf="ajantisbg2:0" complexity="minor" />
-			<component id="SkillsAndAbilitiesAerieSorcererOptimized" name="Optimize ability scores (INT 13, CHA 17; keep other scores)" label="Make Aerie Sorcerer/Cleric" modId="skills-and-abilities" package="npcChoices" complexity="minor" />
+			<component id="SkillsAndAbilitiesAerieFavoredSoulSorcererOptimized" name="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" label="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" modId="skills-and-abilities" recommended="npc" package="npcChoices" complexity="minor" />
 			<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_BARD" name="Bard" label="Make Clara a bard" modId="A7-NoEENPCs" recommended="npc" package="npcChoices" complexity="minor" cost="7" />
 			<alternatives label="Make Hexxat a...">
 				<component id="A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_ASSASSIN" name="Assassin" label="Assassin" modId="A7-NoEENPCs" complexity="minor" />
@@ -1512,6 +1511,7 @@
 		</group>
 		<component id="cd_tweaks_mp_kickout_dialogue" name="Improved Multi-Player Kick-Out Dialogues" label="Improved multi-player kick-out dialogues" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_1070" complexity="minor" />
 		<component id="SubtleD_Item_Tweaks:1093" name="Only +1 Bonus Slots AND Limited to 7th Level Spells" label="Nerf Edwin's Amulet" modId="SubtleD_Item_Tweaks" default="1" recommended="npc" package="npcChoices" complexity="minor" />
+		<component id="MorpheusTweaks-SarevokExperience" name="Have Sarevok (ToB) XP Match Parties" label="Have Sarevok (ToB) XP Match Parties" modId="morpheus562s-tweaks" recommended="npc" package="npcChoices" complexity="minor" />
 		<component id="Continuous_NPC_for_EET" name="Continuous NPC for EET (Install after NPC mods)" label="Continuous NPC for EET" modId="Continuous_End" complexity="moderate" recommended="npc" />
 	</npcChoices>
 
@@ -1908,6 +1908,7 @@
 			<monk label="Monk">
 				<component id="SkillsAndAbilitiesMonk" name="Update Skills for Monks" label="Add Open Locks, Find/Disarm Traps and Detect Illusion" modId="skills-and-abilities" displayIf="EEex:1" desc="1 level - Flurry of Blows (extra APR). New HLA - become immune to Time Stop" complexity="minor" cost="2" recommended="lowerDifficulty" />
 			</monk>
+			<component id="SkillsAndAbilitiesBarbarian" name="Barbarian Class (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Barbarian Class" modId="skills-and-abilities" complexity="minor" recommended="extended" />
 		</warriors>
 		<rogues label="Rogues" desc="Thief/bard">
 			<thief label="Thief">
@@ -1925,18 +1926,23 @@
 					<component id="SkillsAndAbilitiesBard2" name="[Add skills] Add Lockpicking and Find/Disarm Traps" label="Open Locks and Find/Disarm Traps" displayIf="EEex:1" modId="skills-and-abilities" complexity="minor" recommended="lowerDifficulty" />
 				</alternatives>
 			</bard>
+			<component id="SkillsAndAbilitiesWarlock" name="Warlock (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Warlock class" modId="skills-and-abilities" complexity="minor" recommended="extended" />
 		</rogues>
 		<spellcasters label="Spellcasters" desc="Druid/cleric/mage/sorcerer/shaman">
 			<cleric label="Cleric">
+				<component id="SkillsAndAbilitiesFavoredSoul" name="Favored Soul (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Favored Soul Class" modId="skills-and-abilities" complexity="minor" recommended="extended" />
+				<component id="SkillsAndAbilitiesDivineDomains" name="3.5 Edition Divine Domains for Clerics" label="3.5 Edition Divine Domains for Clerics" modId="skills-and-abilities" />
 			</cleric>
 			<druid label="Druid">
 			</druid>
 			<mage label="Mage" noBranches="1">
 			</mage>
 			<sorcerer label="Sorcerer">
+				<component id="SkillsAndAbilitiesSorcererCore" name="Sorcerer Dual-Class and Multiclass Support (EEex Required)" label="Sorcerer Dual-Class and Multiclass Support" modId="skills-and-abilities" recommended="blendWell" complexity="minor" displayIf="EEex:1" />
 			</sorcerer>
 			<shaman label="Shaman">
 			</shaman>
+
 			<component id="SkillsAndAbilitiesConcentration" name="Add Concentration Check to Resist Spell Disruption" label="Add Concentration Check to resist Spell Disruption" modId="skills-and-abilities" displayIf="EEex:1" complexity="minor" cost="2" recommended="extended" />
 		</spellcasters>
 		<multi label="Multi-class / dual-class">
@@ -1954,6 +1960,7 @@
 				<component id="ac-miscellaneous-bgarchery" name="BG-style archery for SoA/ToB" label="BG-style archery" modId="AC-Miscellaneous-Tweaks" engine="bg,eet" recommended="lowerDifficulty" complexity="minor" cost="2" />
 				<component id="SkillsAndAbilitiesSTR" name="2H Weapon Additional Strength Bonus" label="2H weapon additional STR bonus" modId="skills-and-abilities" recommended="lowerDifficulty" complexity="minor" cost="5" />
 				<component id="MorpheusTweaks-Katanas" name="Make all katanas two-handed (with two-handed animations; 1d10 becomes 1d12)" label="Make all katanas two-handed" modId="morpheus562s-tweaks" engine="bg,eet,iwd" recommended="extended" complexity="minor" />
+				<component id="ForgottenArmament-BucklersWithTwoHandedMelee" name="Use Bucklers with Two-Handed Weapons" label="Use Bucklers with Two-Handed Weapons" modId="forgotten-armament" recommended="extended" complexity="minor" />
 			</weapons>
 			<group label="HLAs">
 				<component id="SkillsAndAbilitiesNewHLA" name="Add New HLAs for ALL Classes and Kits" label="Add new HLAs for all classes and kits" modId="skills-and-abilities" complexity="minor" cost="31" recommended="extended" />
@@ -2008,6 +2015,13 @@
 			</alternatives>
 		</proficiencies>
 	</mechanics>
+
+	<npcChoices engine="bg,eet" displayIfNot="IE_focus_dedicated_campaigns">
+		<group label="Class/kit">
+			<component id="SkillsAndAbilitiesAerieFavoredSoulSorcererOptimized" name="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" label="Favored Soul / Sorcerer - optimized (INT 13, CHA 17)" modId="skills-and-abilities" recommended="npc" package="npcChoices" complexity="minor" />
+			<component id="SkillsAndAbilitiesXanSorcererOptimized" name="Optimize ability scores (STR 17, DEX 19, CON 16, INT 11, WIS 10, CHA 17)" label="Make Xan a Fighter/Sorcerer" recommended="npc" package="npcChoices" modId="skills-and-abilities" complexity="minor" />
+		</group>
+	</npcChoices>
 
 	<adjustments engine="bg,eet,iwd">
 		<group label="XP Economy" unfolded="1">
