@@ -283,9 +283,7 @@ with every game/mod.
 
 ## Releases
 
-Bump the app version with `npm version patch --no-git-tag-version` (or use `minor`, `major`, or an explicit version).
-Commit `package.json` and the generated `package-lock.json` together. The UI and Tauri both read
-`package.json`. Push a matching `v<version>` tag on the release commit.
+Follow the [README release steps](../README.md#releasing-a-new-version) to bump the version, commit, tag, and push.
 
 Saved-data compatibility and the required previous-version upgrade check:
 [Updates and saved data](update-safety.md). Keep the desktop identity and WebView

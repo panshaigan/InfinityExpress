@@ -132,6 +132,20 @@ For GitHub and public GitLab.com project links, use **Track** in the mod editor 
 
 Open **Install**, review the plan table, then run. Watch the console for WeiDU output. Pause or stop if needed. Use vanilla restore and named snapshots from the backup tools when you want a known-good baseline again.
 
+## Releasing a new version
+
+The UI and Tauri both read the app version from `package.json`. Start with a clean working tree on the branch you want to release.
+
+```bash
+npm version patch
+git push --follow-tags
+```
+
+1. `npm version patch` updates `package.json` and `package-lock.json`, commits the changes, and creates a local annotated tag such as `v0.12.5`. Use `minor` or `major` for a larger bump. Omit `--no-git-tag-version` because it disables both the commit and the tag.
+2. `git push --follow-tags` pushes the branch and any missing annotated tags reachable from it. Pushing the new tag triggers the Windows build and creates a draft GitHub release if the workflow succeeds.
+
+See the [release checklist](docs/development.md#releases) for upgrade checks and signing setup.
+
 ## Further reading
 
 - [Keyboard reference](docs/keyboard.md) — tree and chrome shortcuts
