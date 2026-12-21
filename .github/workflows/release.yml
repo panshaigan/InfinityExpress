@@ -19,6 +19,14 @@ jobs:
           node-version: lts/*
           cache: npm
 
+      - name: Check release tag against package.json
+        shell: pwsh
+        run: |
+          $expected = "v$((Get-Content -Raw package.json | ConvertFrom-Json).version)"
+          if ($env:GITHUB_REF_NAME -cne $expected) {
+            throw "Expected tag $expected from package.json, got $env:GITHUB_REF_NAME"
+          }
+
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
 
@@ -48,8 +56,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         with:
-          tagName: v__VERSION__
-          releaseName: iNfinity eXpress v__VERSION__
+          tagName: ${{ github.ref_name }}
+          releaseName: iNfinity eXpress ${{ github.ref_name }}
           releaseBody: See the assets to download and install this version.
           releaseDraft: true
           prerelease: false

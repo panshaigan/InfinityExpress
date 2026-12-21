@@ -1,4 +1,5 @@
 fn main() {
+    println!("cargo:rerun-if-changed=../package.json");
     // Git checkouts made on Windows do not retain the executable bit. Set it
     // before Tauri copies this resource into Linux packages (including AppImage).
     #[cfg(target_os = "linux")]

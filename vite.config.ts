@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitest/config'
 import { devCatalog } from './devCatalog.ts'
 import react from '@vitejs/plugin-react'
@@ -6,16 +5,10 @@ import react from '@vitejs/plugin-react'
 const host = process.env.TAURI_DEV_HOST
 const disableNodeWebStorage = ['--no-webstorage', '--no-experimental-webstorage']
   .find((flag) => process.allowedNodeEnvironmentFlags.has(flag))
-const pkg = JSON.parse(
-  readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
-) as { version: string }
 
 export default defineConfig(({ mode }) => ({
   base: mode === 'demo' ? '/InfinityExpress/' : '/',
   plugins: [react(), mode === 'development' && devCatalog()],
-  define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
-  },
   // Prevent Vite from clearing the terminal so Rust errors stay visible.
   clearScreen: false,
   server: {
