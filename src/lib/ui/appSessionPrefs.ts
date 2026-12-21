@@ -290,6 +290,7 @@ function installRunFrom(value: unknown): InstallRun | null {
     steps,
     cursor: Math.min(cursor, Math.max(0, steps.length - 1)),
     runState,
+    plannedSkipStepIds: Array.isArray(o.plannedSkipStepIds) ? stringArray(o.plannedSkipStepIds) : undefined,
     breakpointStepIds: stringArray(o.breakpointStepIds),
     plannedSnapshots: plannedSnapshotsFrom(o.plannedSnapshots),
     logDir: o.logDir,

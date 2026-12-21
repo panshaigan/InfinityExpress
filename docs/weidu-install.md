@@ -55,6 +55,8 @@ Hook: `useInstallRun` exposes `cursorStepId` (`steps[cursor]?.stepId`, or the fi
 
 ## Controls
 
+Right-click an Install row to **Skip component** or **Skip all components from this mod**. The latter covers all remaining matching mod IDs across filters and phases. **Will skip** rows appear under the Skipped filter and stay selected in Components. Play omits them from compatibility checks and skips them before snapshots, breakpoints, or staging. During installation only future rows can be marked. Pause before undoing a mark so resume can check compatibility again.
+
 Toolbar in `InstallStation.tsx`; state machine in `useInstallRun.ts`.
 
 | Control | Enabled | Behavior |

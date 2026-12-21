@@ -83,6 +83,7 @@ export interface InstallRun {
   runState: InstallRunState
   /** Step ids that pause the run before staging (breakpoint mode B). */
   breakpointStepIds: string[]
+  plannedSkipStepIds?: string[]
   /** Named snapshots to take before staging the listed steps (one-shot). */
   plannedSnapshots: PlannedSnapshot[]
   /** Absolute path to run log directory under `{dataRoot}/projects/{folderName}/{runId}/`. */

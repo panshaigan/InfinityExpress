@@ -12,6 +12,7 @@ import {
   readGameFolderVersions,
 } from '../lib/ui/gameFolderPrefs'
 import { readWeiduPath } from '../lib/ui/weiduPrefs'
+import { skipStep, skipAction, type SkipScope } from '../lib/install/plannedSkips'
 import { buildInstallPlan } from '../lib/install/planBuilder'
 import { checkInstallCompatibility } from '../lib/desktop/weiduInstall'
 import { applyInstallCompatibility, pendingCompatibilitySteps } from '../lib/install/compatibility'
@@ -114,6 +115,7 @@ function mergeLiveMarkers(
   if (!live) return base
   return {
     ...base,
+    plannedSkipStepIds: live.plannedSkipStepIds,
     breakpointStepIds: live.breakpointStepIds,
     plannedSnapshots: live.plannedSnapshots,
   }
@@ -1024,6 +1026,14 @@ export function useInstallRun(options: {
             continue
           }
 
+          if (current.plannedSkipStepIds?.includes(step.stepId)) {
+            current = { ...skipStep(current, i), runState: 'running' }
+            runRef.current = current
+            setRun(current)
+            appendCommandLine('Skipped as planned: ' + step.componentId)
+            continue
+          }
+
           const planned = current.plannedSnapshots.find(
             (s) => s.stepId === step.stepId,
           )
@@ -1554,18 +1564,11 @@ export function useInstallRun(options: {
     setSkipping(true)
     try {
       const label = `${step.modId} (${step.componentId})`
-      const steps = current.steps.map((s, idx) =>
-        idx === i
-          ? { ...s, status: 'skipped' as const, progress: null, finishedAt: new Date().toISOString() }
-          : s,
-      )
-      const nextCursor = nextActionableCursor(steps, i + 1)
+      const skipped = skipStep(current, i)
       const keepState: InstallRunState =
         current.runState === 'waitingForInput' ? 'stopped' : current.runState
       const next: InstallRun = withNormalizedCursor({
-        ...current,
-        steps,
-        cursor: nextCursor,
+        ...skipped,
         runState: keepState,
       })
       setRun(next)
@@ -1650,6 +1653,17 @@ export function useInstallRun(options: {
     },
     [appendCommandLine, uninstallStepAtIndex, withNormalizedCursor],
   )
+
+  const togglePlannedSkip = useCallback((stepId: string, scope: SkipScope) => {
+    const current = ensureIdleRun()
+    if (!current) return
+    const action = skipAction(current, stepId, scope)
+    if (!action) return
+    const next = { ...current, plannedSkipStepIds: action.ids }
+    runRef.current = next
+    setRun(next)
+    appendCommandLine((action.undo ? 'Skip removed: ' : 'Skip planned: ') + action.label)
+  }, [appendCommandLine, ensureIdleRun])
 
   const toggleBreakpoint = useCallback((stepId: string) => {
     const current = ensureIdleRun()
@@ -1853,6 +1867,7 @@ export function useInstallRun(options: {
     skipCurrent,
     goToPreviousStep,
     uninstallBackToStep,
+    togglePlannedSkip,
     toggleBreakpoint,
     setPlannedSnapshot,
     clearPlannedSnapshot,

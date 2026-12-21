@@ -10,6 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { skipAction, type SkipScope } from '../../lib/install/plannedSkips'
 import { InstallCostBar } from './InstallCostBar'
 import { canMoveCursorImmediately, canSetBreakpoint, isStepDone } from '../../lib/install/cursor'
 import { isStepDurationLive, stepDurationMs } from '../../lib/install/formatDuration'
@@ -36,6 +37,7 @@ import { IconTip } from '../IconTip'
 import { DurationClock } from './DurationClock'
 import {
   BreakpointIcon,
+  SkipNextIcon,
   MoveCursorIcon,
   RemoveFromPlanIcon,
   SnapshotIcon,
@@ -109,6 +111,9 @@ function StatusCell({
 interface InstallTableActions {
   runState: InstallRunState | null
   cursor: number
+  plannedSkipStepIds?: string[]
+  onTogglePlannedSkip: (stepId: string, scope: SkipScope) => void
+  skipBusy: boolean
   breakpointStepIds: string[]
   plannedSnapshots: PlannedSnapshot[]
   steps: InstallStep[]
@@ -263,6 +268,22 @@ function InstallStepContextMenu({
         <UninstallBackIcon />
         <span>Uninstall back to here</span>
       </button>
+      {(['component', 'mod'] as const).map(scope => {
+        const action = skipAction({ ...actions, runState: actions.runState ?? 'idle' }, step.stepId, scope)
+        return (
+          <button
+            key={scope}
+            type="button"
+            role="menuitem"
+            className="mods-row-context-item"
+            disabled={!action || actions.skipBusy}
+            onClick={() => run(() => actions.onTogglePlannedSkip(step.stepId, scope))}
+          >
+            <SkipNextIcon />
+            <span>{action?.undo ? 'Unskip' : 'Skip'} {scope === 'mod' ? 'all components from this mod' : 'component'}</span>
+          </button>
+        )
+      })}
       <button
         type="button"
         role="menuitem"
@@ -510,7 +531,9 @@ function InstallTableRow({
         <DurationCellMemo step={row.step} runState={runState} />
       </td>
       <td className="install-col-status">
-        <StatusCell status={row.status} progress={row.step?.progress} />
+        {row.status === 'skipped' && row.step && row.step.status !== 'skipped' ? (
+          <span className="install-status install-status-skipped">Will skip</span>
+        ) : <StatusCell status={row.status} progress={row.step?.progress} />}
       </td>
       <td className="install-col-actions">
         {tableActions && row.step && row.stepIndex >= 0 ? (

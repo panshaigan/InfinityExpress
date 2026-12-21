@@ -8,6 +8,7 @@ export interface InstallCompatibilityIssue {
 
 export function pendingCompatibilitySteps(run: InstallRun): InstallStep[] {
   return run.steps.slice(run.cursor).filter((step) =>
+    !run.plannedSkipStepIds?.includes(step.stepId) &&
     !['succeeded', 'succeededWithWarnings', 'alreadyInstalled', 'skipped'].includes(step.status),
   )
 }

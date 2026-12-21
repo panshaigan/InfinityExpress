@@ -1,3 +1,4 @@
+import { skipAction, skipStep } from './plannedSkips'
 import { describe, expect, it } from 'vitest'
 import { applyInstallCompatibility, pendingCompatibilitySteps } from './compatibility'
 import type { InstallRun, InstallStep } from './types'
@@ -37,5 +38,48 @@ describe('install compatibility preflight', () => {
     current.steps[1]!.status = 'alreadyInstalled'
     expect(pendingCompatibilitySteps(current).map((step) => step.stepId)).toEqual(['2'])
     expect(() => applyInstallCompatibility(current, [{ stepId: '1', action: 'block', reason: 'Old step' }])).not.toThrow()
+  })
+})
+
+describe('planned skips', () => {
+  it('omits a marked component from preflight and restores it on undo', () => {
+    const current = run()
+    current.plannedSkipStepIds = skipAction(current, '1', 'component')!.ids
+    expect(pendingCompatibilitySteps(current).map(s => s.stepId)).toEqual(['0', '2'])
+    expect(() => applyInstallCompatibility(current, [{ stepId: '1', action: 'block', reason: 'Blocked' }])).not.toThrow()
+    current.plannedSkipStepIds = skipAction(current, '1', 'component')!.ids
+    expect(pendingCompatibilitySteps(current)).toEqual(current.steps)
+  })
+
+  it('marks matching rows across phases and undoes the whole group', () => {
+    const current = run()
+    current.steps[1]!.modId = 'other'
+    current.steps[2]!.modId = 'DOWNLOAD'
+    current.steps[2]!.phase = 'eet'
+    current.plannedSkipStepIds = ['0']
+    current.plannedSkipStepIds = skipAction(current, '0', 'mod')!.ids
+    expect(current.plannedSkipStepIds).toEqual(['0', '2'])
+    expect(skipAction(current, '2', 'mod')!.ids).toEqual([])
+  })
+
+  it('protects active, past and installed steps and consumes final marks', () => {
+    const current = run()
+    current.runState = 'running'
+    current.steps[1]!.status = 'alreadyInstalled'
+    expect(skipAction(current, '0', 'component')).toBeNull()
+    current.plannedSkipStepIds = skipAction(current, '0', 'mod')!.ids
+    expect(current.plannedSkipStepIds).toEqual(['2'])
+    expect(skipAction(current, '2', 'component')).toBeNull()
+    current.cursor = 2
+    current.runState = 'paused'
+    expect(skipAction(current, '0', 'component')).toBeNull()
+    current.breakpointStepIds = ['2']
+    current.plannedSnapshots = [{ stepId: '2', name: 'before' }]
+    const next = skipStep(current, 2)
+    expect(next.steps[2]!.status).toBe('skipped')
+    expect(next.cursor).toBe(3)
+    expect(next.plannedSkipStepIds).toEqual([])
+    expect(next.breakpointStepIds).toEqual([])
+    expect(next.plannedSnapshots).toEqual([])
   })
 })

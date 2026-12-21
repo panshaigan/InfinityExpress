@@ -185,6 +185,7 @@ export function InstallStation({
     skipCurrent,
     goToPreviousStep,
     uninstallBackToStep,
+    togglePlannedSkip,
     toggleBreakpoint,
     setPlannedSnapshot,
     clearPlannedSnapshot,
@@ -282,8 +283,8 @@ export function InstallStation({
   const durationLive = steps.some((s) => isStepDurationLive(s, runState))
   const runElapsedMs = sumStepDurationsMs(steps, nowMs, runState)
   const filterRows = useMemo(
-    () => buildInstallFilterRows(steps, mods, model, Date.now(), runState),
-    [steps, mods, model, runState],
+    () => buildInstallFilterRows(steps, mods, model, Date.now(), runState, run?.plannedSkipStepIds),
+    [steps, mods, model, runState, run?.plannedSkipStepIds],
   )
   const visibleCount = useMemo(
     () => filterInstallRows(filterRows, filters, hideInstalled).length,
@@ -559,6 +560,9 @@ export function InstallStation({
     return {
       runState: tableRunState,
       cursor: tableCursor,
+      plannedSkipStepIds: tableRun?.plannedSkipStepIds,
+      onTogglePlannedSkip: togglePlannedSkip,
+      skipBusy: snapshotActionBusy,
       breakpointStepIds: tableBreakpoints,
       plannedSnapshots: tableSnapshots,
       steps: tableSteps,
@@ -640,6 +644,8 @@ export function InstallStation({
     installLock,
     onDeselectComponent,
     uninstallBackToStep,
+    togglePlannedSkip,
+    snapshotActionBusy,
     toggleBreakpoint,
     clearPlannedSnapshot,
     moveCursorToStep,

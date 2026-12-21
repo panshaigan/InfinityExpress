@@ -44,6 +44,7 @@ export function refreshCatalogSession(
       artifactsCleaned: samePlan ? run.artifactsCleaned : false,
       steps,
       cursor: samePlan ? run.cursor : nextActionableCursor(steps, 0),
+      plannedSkipStepIds: run.plannedSkipStepIds?.flatMap(id => remap.get(id) ?? []),
       breakpointStepIds: run.breakpointStepIds.flatMap(id => remap.get(id) ? [remap.get(id)!] : []),
       plannedSnapshots: run.plannedSnapshots.flatMap(snapshot => {
         const stepId = remap.get(snapshot.stepId)

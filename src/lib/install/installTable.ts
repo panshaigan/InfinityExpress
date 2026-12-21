@@ -1,3 +1,4 @@
+import { isStepDone } from './cursor'
 import { stepDurationMs } from './formatDuration'
 import { planEffectiveCosts } from './componentCost'
 import type { ComponentRunStatus, InstallRunState, InstallStep } from './types'
@@ -78,7 +79,9 @@ export function buildInstallFilterRows(
   model: InstallSequenceModel,
   nowMs = Date.now(),
   runState: InstallRunState | null = null,
+  plannedSkipStepIds?: string[],
 ): InstallFilterRow[] {
+  const skips = new Set(plannedSkipStepIds)
   const modsByCodename = new Map<string, WorkingMod>()
   for (const m of mods) modsByCodename.set(m.codename.toLowerCase(), m)
 
@@ -101,7 +104,7 @@ export function buildInstallFilterRows(
       weiduLabel: component?.attrs.name?.trim() ?? '',
       xmlLabel: component?.attrs.label?.trim() ?? '',
       category: eff?.category?.trim() || '',
-      status: step.status,
+      status: !isStepDone(step.status) && skips.has(step.stepId) ? 'skipped' : step.status,
       effectiveCost: effectiveCosts[stepIndex] ?? null,
       planMaxCost: planMax,
       durationMs: stepDurationMs(step, nowMs, runState),

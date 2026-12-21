@@ -189,6 +189,10 @@ export function syncRunWithPlan(run: InstallRun, planSteps: PlanStep[]): Install
   return {
     ...run,
     steps: newSteps,
+    plannedSkipStepIds: newSteps.filter(step => {
+      const old = oldByComponentId.get(step.componentId)
+      return old && old.phase === step.phase && old.modId === step.modId && run.plannedSkipStepIds?.includes(old.stepId)
+    }).map(step => step.stepId),
     cursor: newCursor,
     breakpointStepIds,
     plannedSnapshots,
