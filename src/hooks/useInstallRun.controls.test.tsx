@@ -74,7 +74,7 @@ describe('install controller lifecycle', () => {
     localStorage.clear()
   })
 
-  function mount(options: { autoSkipOnErrors?: boolean; pauseOnWarnings?: boolean } = {}) {
+  function mount(options: { autoSkipOnErrors?: boolean; pauseOnWarnings?: boolean; model?: typeof model; selectedIds?: Set<string> } = {}) {
     function Harness() {
       current = useInstallRun({ model, selectedIds: selection, game: 'bg2', gameFolders: folders, ...options })
       return null
@@ -224,6 +224,31 @@ describe('install controller lifecycle', () => {
     expect(current.run?.runState).toBe('failed')
     expect(stageModIntoGameDir).not.toHaveBeenCalled()
     expect(runWeiduStep).not.toHaveBeenCalled()
+  })
+
+  it('answers only the Vienxay:0 portrait menu, even across output batches', async () => {
+    const vienxay = parseInstallSequence(`<installSequence><base><mod id="Download">
+      <component id="Vienxay:0" label="Vienxay" />
+    </mod></base></installSequence>`)
+    mount({ model: vienxay.model, selectedIds: new Set(['Vienxay:0']) })
+    const first = holdNextStep()
+    await launch(() => current.start())
+    await waitFor(() => expect(runWeiduStep).toHaveBeenCalledTimes(1))
+    const prompt = 'Please choose one of the following:'
+    await act(async () => {
+      emit({ kind: 'outputBatch', stream: 'stdout', lines: [
+        'Choose a portrait for Vienxay (check mod folder for portraits):', '',
+      ] })
+      emit({ kind: 'outputBatch', stream: 'stdout', lines: [prompt] })
+      emit({ kind: 'inputRequired', prompt })
+    })
+    expect(sendWeiduStdin).toHaveBeenCalledExactlyOnceWith('1')
+    expect(current.run?.runState).toBe('running')
+    expect(current.inputPrompt).toBeNull()
+    act(() => emit({ kind: 'inputRequired', prompt }))
+    expect(current.run?.runState).toBe('waitingForInput')
+    expect(sendWeiduStdin).toHaveBeenCalledTimes(1)
+    await act(async () => { await current.sendInput('2'); first.resolve(success); await tasks[0] })
   })
 
   it('handles an input prompt and resumes the same native process after sending input', async () => {

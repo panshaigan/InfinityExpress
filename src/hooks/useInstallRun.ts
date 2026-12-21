@@ -462,9 +462,25 @@ export function useInstallRun(options: {
   useEffect(() => {
     let cancelled = false
     let unlisten: { current?: () => void } = {}
+    const choicePrompt = /^Please choose one of the following:$/i
+    let portraitHeading = false
+    const showPrompt = (prompt: string) => {
+      setInputPrompt(prompt)
+      setRun((r) => (r ? { ...r, runState: 'waitingForInput' } : r))
+    }
     void listenWeiduInstallEvents((ev: WeiduInstallEvent) => {
       if (ev.kind === 'output' || ev.kind === 'outputBatch') {
         const texts = ev.kind === 'outputBatch' ? ev.lines : [ev.text]
+        // WeiDU can split the heading and the generic choice prompt across batches.
+        const run = runRef.current
+        if (run?.steps[run.cursor]?.componentId.toLowerCase() === 'vienxay:0') {
+          for (const text of texts) {
+            const line = text.trim()
+            if (line && !choicePrompt.test(line)) {
+              portraitHeading = /^Choose a portrait for Vienxay\b/i.test(line)
+            }
+          }
+        }
         const stamped = texts.map(stampLine)
         appendConsoleLines(stamped)
         const highlights = stamped.filter((_, i) => consoleLineTone(texts[i]) != null)
@@ -477,8 +493,21 @@ export function useInstallRun(options: {
         appendCommandLines([stamped])
         persistCommandLine(stamped)
       } else if (ev.kind === 'inputRequired') {
-        setInputPrompt(ev.prompt)
-        setRun((r) => (r ? { ...r, runState: 'waitingForInput' } : r))
+        const answerPortrait = portraitHeading && choicePrompt.test(ev.prompt.trim())
+        portraitHeading = false
+        if (answerPortrait) {
+          const stepId = activeStepIdRef.current
+          void sendWeiduStdin('1').then(
+            () => pushConsoleLine('[info] Vienxay:0 — selected default portrait (1).'),
+            () => {
+              if (activeStepIdRef.current === stepId && runRef.current?.runState === 'running') {
+                showPrompt(ev.prompt)
+              }
+            },
+          )
+        } else {
+          showPrompt(ev.prompt)
+        }
       } else if (ev.kind === 'classified') {
         // App-synthesized lines → Commands only (never WeiDU tab).
         const text = `[${ev.level}] ${ev.message}`
@@ -490,6 +519,7 @@ export function useInstallRun(options: {
           persistResultLine(stamped)
         }
       } else if (ev.kind === 'stepStarted') {
+        portraitHeading = false
         setActiveStepId(ev.stepId)
         setRun((r) => {
           if (!r) return r
@@ -545,7 +575,7 @@ export function useInstallRun(options: {
       cancelled = true
       unlisten.current?.()
     }
-  }, [appendConsoleLines, appendCommandLines, appendResultLines, persistCommandLine, persistResultLine])
+  }, [appendConsoleLines, appendCommandLines, appendResultLines, persistCommandLine, persistResultLine, pushConsoleLine])
 
   useEffect(() => {
     let cancelled = false
