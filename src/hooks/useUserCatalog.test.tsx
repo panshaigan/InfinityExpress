@@ -2,11 +2,18 @@ import { act } from 'react'
 import { expect, it, vi } from 'vitest'
 import { mountReact } from '../test/react'
 import { modsCsv, replaceModsCsv } from '../lib/catalogSources'
+import { removeModDir } from '../lib/desktop/modFs'
 import { USER_CATALOG_STORAGE_KEY } from '../lib/mods/userCatalog'
 import { DeveloperModeProvider, useDeveloperMode } from '../ui/developerModeContext'
 import { useUserCatalog } from './useUserCatalog'
 
 vi.mock('../lib/runtime', () => ({ editsSourceCatalog: true }))
+vi.mock('../lib/desktop/fsDialogs', () => ({ isDesktopApp: () => true }))
+vi.mock('../lib/ui/appDirPrefs', () => ({ readAppDirPaths: () => ({ modsDownloadDir: 'mods' }) }))
+vi.mock('../lib/desktop/modFs', () => ({
+  listSubdirNames: async () => [],
+  removeModDir: vi.fn().mockResolvedValue(undefined),
+}))
 
 it('uses the dev CSV for live edits and leaves the saved profile alone', async () => {
   const ui = mountReact()
@@ -43,7 +50,17 @@ it('uses the dev CSV for live edits and leaves the saved profile alone', async (
     save.mockResolvedValueOnce({ ok: false, text: async () => 'Conflict' })
     await expect(catalog.deleteMods(['first'])).rejects.toThrow('Conflict')
     expect(ui.container.textContent).toBe('External,Edited')
-    await act(async () => { await catalog.deleteMods(['first', 'second']) })
+    // ModsStation captures both callbacks before the CSV save removes the row.
+    const cleanup = catalog.removeFromDisk
+    await act(async () => { await catalog.deleteMods(['second']) })
+    await act(async () => { await cleanup(['second']) })
+    expect(removeModDir).toHaveBeenCalledWith('mods', 'second')
+    act(() => {
+      catalog.setDiskStatus('second', 'present')
+      catalog.applyAcquireSuccess('second', { version: '1', release: '', sizeBytes: null })
+    })
+    expect(ui.container.textContent).toBe('External')
+    await act(async () => { await catalog.deleteMods(['first']) })
     expect(catalog.mods).toHaveLength(0)
     expect(localStorage.getItem(USER_CATALOG_STORAGE_KEY)).toBe('untouched')
   } finally {

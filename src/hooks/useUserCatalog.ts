@@ -135,10 +135,11 @@ export function useUserCatalog() {
     ) => {
       setStore((prev) => {
         const mod = prev.mods.find((m) => m.codename === codename)
+        if (!mod) return prev
         const release = remote?.release.trim()
         const next = patchWorkingMod(prev, codename, {
           diskStatus,
-          ...(mod && release && remote?.version === (mod.overlays.version ?? mod.version)
+          ...(release && remote?.version === (mod.overlays.version ?? mod.version)
             ? { overlays: { release } }
             : {}),
         })
@@ -161,8 +162,9 @@ export function useUserCatalog() {
     ) => {
       setStore((prev) => {
         const mod = prev.mods.find((m) => m.codename === codename)
+        if (!mod) return prev
         const merged: ModFieldOverlays = {
-          ...(mod?.overlays ?? {}),
+          ...mod.overlays,
           version: overlays.version,
           release: overlays.release,
           sizeBytes: overlays.sizeBytes,
@@ -171,7 +173,7 @@ export function useUserCatalog() {
         const next = patchWorkingMod(prev, codename, {
           diskStatus: 'present',
           overlays: merged,
-          ...(mod && !mod.author.trim() && authorHint
+          ...(!mod.author.trim() && authorHint
             ? { author: authorHint }
             : {}),
         })
@@ -213,9 +215,12 @@ export function useUserCatalog() {
       }
       if (removed.length > 0) {
         setStore(previous => {
-          const next = removed.reduce((current, code) =>
-            replaceOverlays(current, code, {}, 'not_present'), previous)
-          writeUserCatalogStore(next)
+          // A source catalog deletion can remove the row before disk cleanup finishes.
+          const next = removed.reduce((current, code) => {
+            if (!current.mods.some(mod => mod.codename === code)) return current
+            return replaceOverlays(current, code, {}, 'not_present')
+          }, previous)
+          if (next !== previous) writeUserCatalogStore(next)
           return next
         })
       }
