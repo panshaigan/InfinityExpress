@@ -31,12 +31,12 @@ it('deletes catalog rows and their components from the current XML without a cli
       server: { middlewareMode: true, watch: null, ws: false },
     })
     try {
-      const remove = (expected: string) => new Promise<{ status: number; body: string }>((resolve, reject) => {
+      const save = (method: 'PUT' | 'DELETE', expected: string, updatedCsv = next) => new Promise<{ status: number; body: string }>((resolve, reject) => {
         const request = new IncomingMessage(new Socket())
-        request.method = 'PUT'
+        request.method = method
         request.url = '/__catalog/mods'
         request.headers = { host: 'localhost', origin: 'http://localhost', 'content-type': 'application/json' }
-        request.push(JSON.stringify({ expected, next, removeComponents: true }))
+        request.push(JSON.stringify({ expected, next: updatedCsv }))
         request.push(null)
 
         const response = new ServerResponse(request)
@@ -49,15 +49,26 @@ it('deletes catalog rows and their components from the current XML without a cli
         })
       })
 
-      const conflict = await remove(csv.replace('Second', 'Stale name'))
+      const conflict = await save('DELETE', csv.replace('Second', 'Stale name'))
       expect(conflict.status).toBe(409)
       expect(conflict.body).toContain('mods.csv changed on disk')
       expect(await readFile(csvPath, 'utf8')).toBe(csv)
       expect(await readFile(xmlPath, 'utf8')).toBe(xml)
 
-      const response = await remove(csv)
+      const outdatedRequest = await save('PUT', csv)
+      expect(outdatedRequest.status).toBe(400)
+      expect(await readFile(csvPath, 'utf8')).toBe(csv)
+      expect(await readFile(xmlPath, 'utf8')).toBe(xml)
+
+      const response = await save('DELETE', csv)
       expect(response.status, response.body).toBe(204)
       expect(await readFile(csvPath, 'utf8')).toBe(next)
+      expect(await readFile(xmlPath, 'utf8')).toBe(xml.replace(component, ''))
+
+      const renamed = next.replace('second,Second', 'new-id,Second')
+      const edit = await save('PUT', next, renamed)
+      expect(edit.status, edit.body).toBe(204)
+      expect(await readFile(csvPath, 'utf8')).toBe(renamed)
       expect(await readFile(xmlPath, 'utf8')).toBe(xml.replace(component, ''))
     } finally {
       await server.close()

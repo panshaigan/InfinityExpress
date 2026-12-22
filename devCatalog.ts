@@ -14,7 +14,7 @@ export function devCatalog(): Plugin {
       const xmlFile = resolve(server.config.root, 'src/data/InstallSequence.xml')
       server.middlewares.use('/__catalog/mods', async (req, res) => {
         const { host, origin } = req.headers
-        if (req.method !== 'PUT' || !host || !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)
+        if ((req.method !== 'PUT' && req.method !== 'DELETE') || !host || !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)
           || origin !== 'http://' + host || req.headers['content-type'] !== 'application/json') {
           res.writeHead(403).end('Catalog writes require the local dev server.')
           return
@@ -29,7 +29,7 @@ export function devCatalog(): Plugin {
               return
             }
           }
-          const { expected, next, removeComponents } = JSON.parse(body)
+          const { expected, next } = JSON.parse(body)
           if (typeof expected !== 'string' || typeof next !== 'string' || !/^\uFEFF?Codename,Name,/.test(next)) {
             res.writeHead(400).end('Invalid mods.csv.')
             return
@@ -41,12 +41,19 @@ export function devCatalog(): Plugin {
             return
           }
           const csv = (current.startsWith('\uFEFF') ? '\uFEFF' : '') + next.replace(/^\uFEFF/, '')
+          const currentMods = parseModsCsv(current)
+          const nextMods = parseModsCsv(csv)
+          const deleting = req.method === 'DELETE'
+          if (deleting !== (nextMods.size < currentMods.size)) {
+            res.writeHead(400).end('Catalog deletions require a DELETE request. Reload the app and retry.')
+            return
+          }
           const changes = [{ file, before: current, after: csv }]
-          if (removeComponents === true) {
+          if (deleting) {
             // Apply the deletion to the current XML, even if the app's copy is stale.
             const xml = readFileSync(xmlFile, 'utf8')
-            const remaining = new Set([...parseModsCsv(csv).keys()].map(code => code.toLowerCase()))
-            const deleted = [...parseModsCsv(current).keys()].filter(code => !remaining.has(code.toLowerCase()))
+            const remaining = new Set([...nextMods.keys()].map(code => code.toLowerCase()))
+            const deleted = [...currentMods.keys()].filter(code => !remaining.has(code.toLowerCase()))
             const updatedXml = removeModComponents(xml, deleted)
             if (xml !== updatedXml) changes.push({ file: xmlFile, before: xml, after: updatedXml })
           }

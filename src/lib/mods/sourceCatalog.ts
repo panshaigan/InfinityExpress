@@ -38,9 +38,9 @@ export function patchModsCsv(source: string, remove: readonly string[], mod?: Mo
 export async function saveModsCsv(expected: string, remove: readonly string[], mod?: ModInfo) {
   const next = patchModsCsv(expected, remove, mod)
   const response = await fetch('/__catalog/mods', {
-    method: 'PUT',
+    method: !mod && remove.length > 0 ? 'DELETE' : 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ expected, next, removeComponents: !mod && remove.length > 0 }),
+    body: JSON.stringify({ expected, next }),
   })
   if (!response.ok) throw new Error(await response.text())
   if (modsCsv === expected) replaceModsCsv(next)
