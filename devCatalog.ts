@@ -29,7 +29,7 @@ export function devCatalog(): Plugin {
               return
             }
           }
-          const { expected, next, expectedXml } = JSON.parse(body)
+          const { expected, next, removeComponents } = JSON.parse(body)
           if (typeof expected !== 'string' || typeof next !== 'string' || !/^\uFEFF?Codename,Name,/.test(next)) {
             res.writeHead(400).end('Invalid mods.csv.')
             return
@@ -42,12 +42,9 @@ export function devCatalog(): Plugin {
           }
           const csv = (current.startsWith('\uFEFF') ? '\uFEFF' : '') + next.replace(/^\uFEFF/, '')
           const changes = [{ file, before: current, after: csv }]
-          if (typeof expectedXml === 'string') {
+          if (removeComponents === true) {
+            // Apply the deletion to the current XML, even if the app's copy is stale.
             const xml = readFileSync(xmlFile, 'utf8')
-            if (xml.replace(/^\uFEFF/, '') !== expectedXml.replace(/^\uFEFF/, '')) {
-              res.writeHead(409).end('InstallSequence.xml changed on disk. Review the latest data and retry.')
-              return
-            }
             const remaining = new Set([...parseModsCsv(csv).keys()].map(code => code.toLowerCase()))
             const deleted = [...parseModsCsv(current).keys()].filter(code => !remaining.has(code.toLowerCase()))
             const updatedXml = removeModComponents(xml, deleted)

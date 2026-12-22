@@ -53,6 +53,11 @@ it('uses the dev CSV for live edits and leaves the saved profile alone', async (
     // ModsStation captures both callbacks before the CSV save removes the row.
     const cleanup = catalog.removeFromDisk
     await act(async () => { await catalog.deleteMods(['second']) })
+    expect(JSON.parse(save.mock.lastCall![1].body)).toEqual({
+      expected: expect.stringContaining('second,Edited'),
+      next: modsCsv,
+      removeComponents: true,
+    })
     await act(async () => { await cleanup(['second']) })
     expect(removeModDir).toHaveBeenCalledWith('mods', 'second')
     act(() => {
