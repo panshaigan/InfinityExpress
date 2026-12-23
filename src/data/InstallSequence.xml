@@ -18,10 +18,10 @@
 				<component id="EEex:5" name="Enable scale module: Customizable UI scaling factor" label="Enable scale module: Customizable UI scaling factor" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="7" />
 				<component id="EEex:6" name="Enable time step module: Advance 1 game tick on keypress" label="Enable time step module: Advance 1 game tick on keypress" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="7" />
 				<component id="EEex:7" name="Enable timer module: Visual indicators for modal actions, contingencies, and spell/item cooldowns" label="Enable timer module: Visual indicators for modal actions, contingencies, and spell/item cooldowns" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="8" />
-				<component id="EEex:8" name="Experimental - Use LuaJIT: Can help stuttering" label="Use LuaJIT" complexity="minor" />
+				<component id="EEex:8" name="Experimental - Use LuaJIT: Can help stuttering" label="Use LuaJIT" complexity="minor" alwaysIf="EEex:1" noDisplay="1" />
 			</mod>
 			<mod id="IEX-releases" label="IEX" engine="bg,eet,iwd">
-				<component id="IEX-Core" name="IEX core (EEex-compatible engine extender)" label="IEX core" core="1" complexity="major" package="IEX" cost="15" />
+				<component id="IEX-Core" name="IEX core (EEex-compatible engine extender)" label="IEX core" core="1" complexity="major" cost="15" />
 				<component id="IEX-LuaLibraries" name="Lua io, os and bit libraries for mods (EEex LuaJIT mode)" label="Lua io, os and bit libraries for mods (EEex LuaJIT mode)" alwaysIf="IEX-Core" noDisplay="1" complexity="minor" cost="5" />
 				<component id="IEX-Multiclass" name="Multiclasses (2 or 3 base classes, one kit per class)" label="Multiclasses (2 or 3 base classes, one kit per class)" alwaysIf="IEX-Core" noDisplay="1" complexity="minor" cost="23" />
 				<component id="IEX-LoaderDb" name="Empty InfinityLoader.db for mods that append EEex patterns (Skills and Abilities)" label="Empty InfinityLoader.db for mods that append EEex patterns (Skills and Abilities)" alwaysIf="IEX-Core" noDisplay="1" complexity="minor" cost="5" />
@@ -480,7 +480,6 @@
 		</sod>
 		<bg2 label="BG2" engine="bg2,eet">
 			<restructure label="Restructure">
-				<component id="Reflections_of_Destiny:320" name="Reflections of Destiny BG2: Imoen Can die, by Jastey" label="Imoen can die" modId="Reflections-of-Destiny" displayIfNot="Imoen4Ever-BGII-ImoenReturnsChapter2" complexity="minor" recommended="blendWell" />
 				<component id="Reflections_of_Destiny:330" name="Reflections of Destiny BG2: Wherever You Go There You Are" label="Wherever You Go, There You Are" modId="Reflections-of-Destiny" displayIf="Reflections_of_Destiny:100" complexity="minor" cost="22" />
 				<mod id="Imoen4Ever" label="Imoen 4 Ever" desc="Modify the story to allow Imoen staying in the party"  recommended="restructure" package="i4e">
 					<component id="Imoen4Ever-BGII-ImoenReturnsChapter2" name="Imoen 4 Ever in BGII: Imoen Returns after Talking to Gaelan in Chapter 2" label="Imoen 4 ever - modify the story to allow Imoen staying in the party" complexity="minor" cost="13" />
@@ -505,11 +504,11 @@
 					<component id="Ascension-SlightlyImprovedCutscenes" name="Slightly improved cutscenes, by DavidW" label="Slightly improved cutscenes, by DavidW" alwaysIf="Ascension-RewrittenFinalChapterOfToB" noDisplay="1" complexity="minor" cost="9" />
 				</mod>
 				<component id="SoAExtended:1" name="Shadows of Amn Extended: Book 1 - Quiet Before the Storm" label="Shadows of Amn extended: Book 1 - Quiet Before The Storm" desc="Allows to staying in SoA after resolving the plot" modId="SoAExtended" recommended="blendWell" complexity="moderate" cost="15" />
-				<component id="FightHeaven-Main" name="Main Component" label="Fight the Heavens" modId="fight-the-heavens" complexity="minor" cost="10" recommended="blendWell" />
 				<component id="cd_tweaks_reveal_ch6_wilderness" name="Reveal Wilderness Areas Before Chapter Six" label="Reveal wilderness areas before chapter six" recommended="extended" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_1030" complexity="minor" cost="19" />
 				<component id="cd_tweaks_faster_ch1_cutscenes_nonsilly" name="Non-silly version" label="Faster chapter one and two cutscenes and dreams" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3141" complexity="minor" cost="17" package="chateau" />
-                <component id="lfgp:0" name="Lunia for Good Parties" label="Lunia for Good Parties" modId="Lunia-For-Good-Parties" recommended="blendWell" complexity="minor" />
 				<component id="TPoJ:0" name="The Pursuit of Justice" label="The Pursuit of Justice" modId="the-pursuit-of-justice" recommended="blendWell" complexity="minor" cost="15" />
+				<component id="lfgp:0" name="Lunia for Good Parties" label="Lunia for Good Parties" modId="Lunia-For-Good-Parties" recommended="blendWell" complexity="minor" />
+				<component id="FightHeaven-Main" name="Main Component" label="Fight the Heavens" modId="fight-the-heavens" complexity="minor" cost="10" recommended="blendWell" />
 			</restructure>
 			<restorations label="Restorations" recommended="restoration">
 				<mod id="UnfinishedBusiness" label="Unfinished Business">
@@ -707,7 +706,6 @@
                     </mod>
                     <component id="Gahesh:0" name="Gahesh NPC" label="Gahesh - half-orc LG sorcerer" modId="gahesh" complexity="minor"  package="customNpcs" cost="37" />
                     <component id="isra_npc_for_bg2" name="Isra for BGII" label="Isra - human LG Cavalier" core="1" modId="Isra-NPC-BG2" package="customNpcs" complexity="minor" cost="49" />
-                    <component id="kelsey:0" name="Kelsey" label="Kelsey - human NG sorcerer" core="1" modId="Kelsey" package="customNpcs" complexity="minor" cost="81" />
                     <component id="keto:0" name="Keto-SOA NPC" label="Keto - human NG bard" core="1" modId="Keto" package="customNpcs" complexity="minor" cost="81" />
 					<component id="TheBeaurinLegacy:1000" name="The Beaurin Legacy for BG2:SoA &amp; ToB &amp; BGII:EE" label="Minyae - elven NE Enchanter/thief" desc="Also a hidden Archer NPC" modId="BaldursGateMods" complexity="minor" cost="54" package="customNpcs" />
                     <component id="ninde_npc_for_bg2" name="Ninde NPC Mod for BGII" label="Ninde - elven NE necromancer" modId="Ninde-NPC" package="customNpcs" complexity="minor" cost="38" />
@@ -720,6 +718,7 @@
 					<mod id="Solaufeins_Rescue_NPC" label="Solaufein - drow LN fighter">
 						<component id="JasteysSolaufeinRescue-Main" name="Solaufein's Rescue: Jastey's Solaufein NPC for BGII" label="Solaufein - drow LN fighter" complexity="minor" cost="58" package="customNpcs" />
 					</mod>
+					<component id="kelsey:0" name="Kelsey" label="Kelsey - human NG sorcerer" core="1" modId="Kelsey" package="customNpcs" complexity="minor" cost="81" />
 				</custom>
 				<banters label="Banters and Crossmods" recommended="npc" package="npcExpansions">
                     <component id="mkhiinbg2:20" name="Crossmod with Baeloth for BG2" label="M'Khiin crossmod with baeloth" modId="mkhiinbg2" displayIf="mkhiinbg2:0" tags="Beamdog" complexity="minor" />
@@ -1068,7 +1067,7 @@
                     </mod>
                     <mod id="Ascalons_Breagar">
                         <component id="Ascalons_Breagar-main" name="Breagar: Contents" label="Breagar - dwarven LG Smith (fighter)" core="1" complexity="minor" packages="" cost="184" />
-                        <component id="Ascalons_Breagar-crossmod" name="Breagar: Crossmods and PID" label="Breagar: Crossmods and PID" complexity="minor" onlyIf="Ascalons_Breagar-main" noDisplay="1" cost="14" />
+                        <component id="Ascalons_Breagar-crossmod" name="Breagar: Crossmods and PID" label="Breagar: Crossmods and PID" complexity="minor" displayIf="Ascalons_Breagar-main" noDisplay="1" cost="14" />
                     </mod>
                     <mod id="Husam_NPC">
                         <component id="c#husam-main" name="Husam NPC for SoD, BGT, BGII:EE, BGII:ToB, and EET" label="Husam - human NE thief" core="1" complexity="minor" cost="44" />
@@ -1082,7 +1081,6 @@
 				<banters label="Banters">
 					<component id="CotSCCrossmod:0" modId="Chronicles-of-the-Sword-Coast-Crossmod-Pack" name="CotSC crossmod: Skitia NPCs (Emily, Helga, Kale, Recorder, Vienxay)" label="Skitia's NPCs" engine="bg,eet" recommended="npc" package="customNpcs" complexity="minor" cost="31" />
 					<component id="CotSCCrossmod:1" modId="Chronicles-of-the-Sword-Coast-Crossmod-Pack" name="CotSC crossmod: Isra" label="CotSC crossmod: Isra" engine="bg,eet" recommended="npc" package="customNpcs" complexity="minor" cost="16" />
-					<component id="CotSCCrossmod:2" modId="Chronicles-of-the-Sword-Coast-Crossmod-Pack" name="CotSC x Indira: companion interjections" label="CotSC x Indira: companion interjections" engine="bg,eet" recommended="npc" package="customNpcs" complexity="minor" />
 				</banters>
 				<tweaks label="Tweaks" noBranches="1" unfolded="1">
 					<component id="reflection:0" name="Reflection" label="Reflection (new dialogue options)" modId="Reflection" complexity="minor" />
@@ -1132,17 +1130,11 @@
 							<component id="ZSTweaks:1641" name="Make the item creation abilities of vanilla NPCs slightly better" label="Make the item creation abilities of vanilla NPCs slightly better" complexity="minor" cost="69" />
 						</mod>
 						<component id="SubtleD_Item_Tweaks:1010" name="Add Backstab Immunity to the Ring of Danger Sense" label="Add Backstab Immunity to the Ring of Danger Sense" modId="SubtleD_Item_Tweaks" recommended="blendWell" complexity="minor" cost="20" />
-						<component id="SubtleD_Spell_Tweaks:1351" name="Add Faerie Fire and Slow On Hit to Moonblade" label="Add Faerie Fire and Slow on Hit to Moonblade" modId="SubtleD_Spell_Tweaks" recommended="blendWell" complexity="minor" />
 					</group>
 					<component id="stratagems:3010" name="Replace +1 arrows and other projectiles with nonmagical &quot;fine&quot; ones" label="Replace +1 arrows and other projectiles with nonmagical &quot;fine&quot; ones" modId="SwordCoastStratagems" recommended="blendWell" complexity="minor" cost="41" />
 					<component id="stratagems:2900" name="Move or modify some overpowered magic items" label="Move or modify some overpowered magic items" displayIfNot="randomiser:1100|randomiser:1300" modId="SwordCoastStratagems" recommended="blendWell" complexity="minor" cost="117" />
 					<component id="cd_tweaks_removable_npc_items" name="Removable NPC Items" label="Removable NPC items" modId="Tweaks-Anthology" recommended="vanillaPlus" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_4180" complexity="minor" cost="54" />
 					<component id="A7_MISCTWEAKS_ENCHANT_BOWS_DAMAGE_BONUS_ALL_FULL" name="Full bonus to all weapons in the game" label="Add BG1 bonus to hit to all ranged weapons in the game" modId="A7-MiscTweaks" recommended="extended" cost="27" />
-					<mod id="AutoDescription" label="Standardize descriptions across the games" recommended="ui" package="standardizeDescs">
-						<component id="AutoDescription:10" name="Standardize item descriptions" label="Standardize item descriptions" complexity="moderate" cost="1627" />
-						<component id="AutoDescription:15" name="Standardize spell descriptions" label="Standardize spell descriptions" complexity="moderate" cost="2197" />
-						<component id="AutoDescription:20" name="Standardize item descriptions of a mod" label="Standardize item descriptions of a mod" complexity="moderate" cost="220" />
-					</mod>
 				</update>
 				<delete label="Remove" noBranches="1">
 					<mod id="SwordCoastStratagems" recommended="higherDifficulty">
@@ -1154,7 +1146,6 @@
 			<tweaks label="Tweaks" noBranches="1">
 				<mod id="DialogueChoiceAdditions" label="Dialogue Choice Additions">
 					<component id="DialogueChoiceAdditions-Core" name="Dialogue Choice Additions: Core" label="Dialogue choice additions" complexity="minor" recommended="blendWell" cost="37" />
-					<component id="DialogueChoiceAdditions-VVECompatibilityPatch" name="Dialogue Choice Additions: VVE Compatibility Patch" label="VVE compatibility patch" alwaysIf="DialogueChoiceAdditions-Core,vveBG:0" noDisplay="1" complexity="minor" />
 				</mod>
 				<mod id="themed_tweaks" label="Themed Tweaks" recommended="blendWell">
 					<component id="#L-BG2-SNARK" name="SoD/BG2EE - Add a little snark to dialogues" label="Add a little snark to dialogues (SoD/BG2EE)" complexity="minor" cost="23" />
@@ -1163,7 +1154,6 @@
 				<component id="stratagems:4051" name="Reputation increases at about 1/2 the normal rate" label="Reputation increases at about 1/2 the normal rate" modId="SwordCoastStratagems" recommended="blendWell" complexity="minor" cost="321" />
 				<component id="randomiser:10100" name="All scrolls from all stores" label="Remove Protection from Undead scrolls from all stores" recommended="higherDifficulty" engine="bg,eet" modId="randomiser" complexity="minor" cost="23" />
 				<component id="stratagems:3041" name="Stores sell a maximum of 5 Arrows of Dispelling" label="Stores sell a maximum of 5 Arrows of Dispelling" modId="SwordCoastStratagems" recommended="blendWell" complexity="minor" cost="105" />
-				<component id="cd_tweaks_death_cam" name="Death Cam" label="Death cam" recommended="vanillaPlus" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3300" complexity="minor" cost="68" />
 				<component id="atweaks:202" name="Enhance the Bhaalpowers and standardize their casting time" label="Enhance the Bhaalpowers and standardize their casting time" modId="aTweaks" complexity="minor" cost="23" />
 				<component id="A7_MISCTWEAKS_SAFE_CHEST_ACROSS_GAME" name="Several linked chests across the game" label="Add several linked PC chests across the game" modId="A7-MiscTweaks" recommended="blendWell" cost="1754" />
 			</tweaks>
@@ -1201,7 +1191,6 @@
 							<component id="ZSTweaks:1547" name="Make Protection from Undead more balanced" label="Make Protection from Undead more balanced" recommended="higherDifficulty" complexity="minor" cost="51" />
 							<component id="ZSTweaks:1203" name="Make Girdle of Fortitude set Constitution to 18 on equip" label="Make Girdle of Fortitude set CON to 18 on equip" recommended="blendWell" complexity="minor" cost="78" />
 							<component id="ZSTweaks:1216" name="Make Ankheg's Plate grant 20% acid resistance" label="Make Ankheg's Plate grant 20% acid resistance" recommended="blendWell" complexity="minor" cost="80" />
-							<component id="ZSTweaks:1317" name="Make the basic arcane robes more remarkable" label="Make the basic Arcane Robes more remarkable" recommended="blendWell" complexity="minor" cost="91" />
 							<component id="ZSTweaks:1344" name="Make Arrows of Biting apply poison faster and improve the misleading description" label="Arrows of Biting apply poison faster and improve the misleading description" recommended="blendWell" complexity="minor" cost="78" />
 							<component id="ZSTweaks:1345" name="Make Arrows of Fire cause fire damage always, same as Arrows of Ice" label="Make Arrows of Fire cause fire damage always, same as Arrows of Ice" recommended="blendWell" complexity="minor" cost="73" />
 							<component id="ZSTweaks:1346" name="Make Arrows of Piercing always cause at least half of the extra piercing damage" label="Make Arrows of Piercing always cause at least half of the extra piercing damage" recommended="blendWell" complexity="minor" cost="75" />
@@ -1243,7 +1232,7 @@
 			<ranger label="Ranger">
 				<beastMaster label="Beast Master" recommended="mechanics">
 					<component id="ArtisansKitpack:2012" name="Artisan's Kitpack: Beast Master Overhaul" label="Overhaul" modId="The-Artisan-s-Kitpack" complexity="minor" cost="49" />
-					<component id="cd_tweaks_nwn_animal_companion" name="Animal Companion Class Feat for Beastmasters [Luke]" label="Animal Companion class feat" modId="Tweaks-Anthology" displayIf="EEex:1|IEX-Core" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_6340" complexity="minor" cost="47" />
+					<component id="cd_tweaks_nwn_animal_companion" name="Animal Companion Class Feat for Beastmasters [Luke]" label="Animal Companion class feat" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_6340" complexity="minor" cost="47" displayIf="EEex:8|IEX-LuaLibraries" />
 				</beastMaster>
 				<archer label="Improve Archer">
 				</archer>
@@ -1562,6 +1551,7 @@
             <component id="VVEBG2:1" name="Add Common NPC voiceovers" label="Add Common NPC voiceovers" alwaysIf="VVEBG2:0" noDisplay="1" cost="12" />
             <component id="VVEBG2:2" name="Add Minor NPC voiceovers" label="Add Minor NPC voiceovers" alwaysIf="VVEBG2:0" noDisplay="1" cost="12" />
         </mod>
+		<component id="DialogueChoiceAdditions-VVECompatibilityPatch" name="Dialogue Choice Additions: VVE Compatibility Patch" label="VVE compatibility patch" alwaysIf="DialogueChoiceAdditions-Core,vveBG:0" noDisplay="1" complexity="minor" />
 		<mod id="JaheiraRecast" label="Jaheira Recast. Unmute Jaheira in SoD" engine="bg1,eet" recommended="restoration" displayIfNot="IE_focus_dedicated_campaigns">
 			<alternatives label="Choose how she should be recast">
 				<component id="jaheirarecast:0" name="[Choose how she should be recast] Use new SoD Character Sounds" label="Use new SoD character sounds" default="1" complexity="minor" cost="12" />
@@ -1755,11 +1745,11 @@
 			<mod id="SwordCoastStratagems" label="AI Enhancements Initialization" engine="bg,eet">
 				<component id="stratagems:5900" name="Initialise AI components (required for all tactical and AI components)" label="Initialise AI components (required for all tactical and AI components)" complexity="major" cost="1506" />
 				<component id="stratagems:6000" name="Smarter general AI" label="Smarter general AI" complexity="major" cost="3077" />
-				<component id="DaxTweaks:50" name="Add Cowled Menace spellcasters to the list of SCS spellcasters that receive HLA's (unlock their HLA's)" label="Unlock Cowled Menace spellcasters' HLA's for SCS" modId="Dax-Tweaks" alwaysIf="cowledmenace:1000,stratagems:6000" noDisplay="1" complexity="minor" />
 				<component id="stratagems:6010" name="Better calls for help" label="Better calls for help" complexity="major" cost="270" />
 			</mod>
 			<mod id="SwordCoastStratagems" label="Creatures AI Enhancements" engine="bg,eet,iwd">
 				<component id="stratagems:6030" name="Smarter Mages" label="Smarter mages" complexity="major" cost="10000" />
+				<component id="DaxTweaks:50" name="Add Cowled Menace spellcasters to the list of SCS spellcasters that receive HLA's (unlock their HLA's)" label="Unlock Cowled Menace spellcasters' HLA's for SCS" modId="Dax-Tweaks" alwaysIf="cowledmenace:1000,stratagems:6000" noDisplay="1" complexity="minor" />
 				<component id="stratagems:6040" name="Smarter Priests" label="Smarter priests" complexity="major" cost="5396" />
 				<component id="stratagems:6100" name="Potions for NPCs" label="Potions for NPCs" complexity="moderate" cost="2104" />
 				<component id="stratagems:6200" name="Improved Spiders" label="Improved spiders" engine="bg,eet" complexity="minor" cost="104" />
@@ -1888,7 +1878,6 @@
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_FOG" name="Add in-game option &quot;Enable Fog&quot;" label="Enable fog" modId="A7-HiddenGameplayOptions" complexity="minor" cost="17" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_AOE_RADIUS" name="Add in-game option &quot;Show Area of Effect Range&quot;" label="Show Area of Effect range" modId="A7-HiddenGameplayOptions" complexity="minor" cost="15" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_CREATE_INTERVAL_SAVES" name="Add in-game options for Tweak Anthology's &quot;Create Interval Saves&quot;" label="Add in-game options for Tweaks Anthology's Create Interval Saves" modId="A7-HiddenGameplayOptions" complexity="minor" cost="17" />
-			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_RESTORED_LOADING_HINTS" name="Add in-game options for Tweaks Anthology's &quot;Restored Loading Hints&quot;" label="Add in-game options for Tweaks Anthology's Restored Loading Hints" modId="A7-HiddenGameplayOptions" complexity="minor" cost="12" />
 		</mod>
 		<mod id="A7-MiscTweaks" label="Tweaks" unfolded="1">
 			<component id="A7_MISCTWEAKS_DUALCLASS_BACK_BUTTON" name="Reactivate &quot;Back&quot; button in the Dual-Class menu" label="Reactivate 'back' button in the dual-class menu" modId="A7-MiscTweaks" recommended="fixes" complexity="minor" cost="12" />
