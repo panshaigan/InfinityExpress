@@ -40,9 +40,8 @@ import { HubCardMenu } from './HubCardMenu'
 import { IconTip } from './IconTip'
 import { OutlinedTextField } from './OutlinedTextField'
 import {
-  appendDestinationLeaf,
+  resolvePickedDestination,
   copyVanillaToFolder,
-  destinationLeafName,
   readVanillaRegistry,
   registerExternalVanilla,
   syncManagedVanillasFromDisk,
@@ -564,15 +563,7 @@ export function SettingsDialog({
                         browseTitle={`Select ${GAME_LABELS[key]} destination`}
                         mapPickedPath={
                           projectEngine
-                            ? (picked) =>
-                                appendDestinationLeaf(
-                                  picked,
-                                  destinationLeafName(
-                                    projectName,
-                                    key,
-                                    projectEngine,
-                                  ),
-                                )
+                            ? (picked) => resolvePickedDestination(picked, projectName, key, projectEngine)
                             : undefined
                         }
                         error={destErrors[key] ?? destMissing}

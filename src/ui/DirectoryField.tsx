@@ -22,7 +22,7 @@ interface Props {
   tip?: ReactNode
   tipAriaLabel?: string
   /** Transform a path from Browse only (typing is unchanged). */
-  mapPickedPath?: (picked: string) => string
+  mapPickedPath?: (picked: string) => string | Promise<string>
 }
 
 export function DirectoryField({
@@ -48,7 +48,7 @@ export function DirectoryField({
     if (!canBrowse) return
     const picked = await pickDirectory(browseTitle)
     if (picked) {
-      const path = mapPickedPath ? mapPickedPath(picked) : picked
+      const path = mapPickedPath ? await mapPickedPath(picked) : picked
       onChange(path)
       onValidate?.(path)
     }

@@ -7,7 +7,13 @@ import {
   setVanillaBinding, validateDestinationFolder,
 } from '../../lib/projects'
 import { writeAppDirPaths } from '../../lib/ui/appDirPrefs'
-import { cancelProjectDestinationCopy } from '../../lib/desktop/weiduInstall'
+import { cancelProjectDestinationCopy, listenBackupProgress, readGameExeVersion } from '../../lib/desktop/weiduInstall'
+import { isDesktopApp, pickDirectory } from '../../lib/desktop/fsDialogs'
+import { applyWeiduLogToSteps, importInstalledFromDestinations } from '../../lib/install/weiduLogMap'
+import { selectionFromInstalledIds } from '../../lib/selection/selectionEngine'
+import { buildInstallPlan } from '../../lib/install/planBuilder'
+import { parseInstallSequence } from '../../lib/xml/parseInstallSequence'
+import { installSequenceXml } from '../../lib/catalogSources'
 
 vi.mock('../../lib/projects', async (original) => ({
   ...await original<typeof import('../../lib/projects')>(),
@@ -18,6 +24,13 @@ vi.mock('../../lib/projects', async (original) => ({
 vi.mock('../../lib/desktop/weiduInstall', async (original) => ({
   ...await original<typeof import('../../lib/desktop/weiduInstall')>(),
   cancelProjectDestinationCopy: vi.fn(),
+  listenBackupProgress: vi.fn(),
+  readGameExeVersion: vi.fn(),
+}))
+vi.mock('../../lib/desktop/fsDialogs', async (original) => ({
+  ...await original<typeof import('../../lib/desktop/fsDialogs')>(),
+  isDesktopApp: vi.fn(),
+  pickDirectory: vi.fn(),
 }))
 vi.mock('../toasts/toastContext', () => ({ useToast: () => ({ pushToast: vi.fn() }) }))
 
@@ -29,6 +42,8 @@ describe('project creation through the wizard', () => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
     localStorage.clear()
     vi.resetAllMocks()
+    vi.mocked(isDesktopApp).mockReturnValue(true)
+    vi.mocked(listenBackupProgress).mockResolvedValue(() => {})
     vi.mocked(validateDestinationFolder).mockResolvedValue('/games/bg2')
     vi.mocked(prepareDestinationsForProject).mockResolvedValue({ status: 'prepared' })
     vi.mocked(ensureProjectDir).mockResolvedValue(undefined)
@@ -119,6 +134,35 @@ describe('project creation through the wizard', () => {
     await ui.click(ui.button('Create project'))
     await act(async () => { await vi.waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1)) })
     expect(listProjects()).toHaveLength(1)
+  })
+
+  it('imports a browsed BG1 install into Pre-EET and uses a new subfolder for a BG2 parent', async () => {
+    await selectEngine('EET')
+    vi.mocked(pickDirectory).mockResolvedValueOnce('/existing/bg1').mockResolvedValueOnce('/games')
+    vi.mocked(readGameExeVersion).mockResolvedValueOnce('2.6').mockRejectedValueOnce('Missing executable')
+    const browse = ui.container.querySelectorAll<HTMLButtonElement>('.outlined-text-field-action')
+    await ui.click(browse[0]!)
+    await ui.click(browse[1]!)
+    await ui.click(ui.button('Create project'))
+    const destinations = getProject(onCreated.mock.calls[0]![0])!.meta.destinations
+    expect(destinations).toMatchObject({ bg1: '/existing/bg1', bg2: '/games/My project' })
+
+    const { model } = parseInstallSequence(installSequenceXml)
+    const componentId = 'cd_eefp_core_fixes'
+    const imported = await importInstalledFromDestinations(model, 'eet', destinations, {
+      weiduPath: '/tools/weidu',
+      readLog: async dir => dir === '/existing/bg1' ? '~EEFP/EEFP.TP2~ #0 #0' : '',
+      listComponents: async () => [{ index: 0, number: 0, name: 'Core Fixes', label: [componentId] }],
+    })
+    const selected = selectionFromInstalledIds(model, 'eet', imported.componentIds)
+    expect(selected.has(componentId)).toBe(true)
+    const steps = buildInstallPlan(model, selected, 'eet')
+      .filter(step => step.componentId === componentId)
+      .map(step => ({ ...step, tp2Path: '', stagedFolderName: '', weiduNumber: null, languageIndex: null }))
+    expect(applyWeiduLogToSteps(steps, imported)).toMatchObject([
+      { phase: 'eet1', status: 'alreadyInstalled' },
+      { phase: 'eet', status: 'queued' },
+    ])
   })
 
   it('requires two distinct EET destinations and prepares them in phase order', async () => {

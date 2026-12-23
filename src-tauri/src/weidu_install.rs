@@ -670,7 +670,7 @@ fn verify_weidu_log(game_dir: &Path, tp2: &Path, lang: i32, number: i32) -> bool
     let Some(log_path) = find_named_file_ci(game_dir, "weidu.log") else {
         return false;
     };
-    let Ok(text) = fs::read_to_string(&log_path) else {
+    let Ok(text) = read_weidu_log_text(&log_path) else {
         return false;
     };
     let tp2_norm = tp2
@@ -1868,7 +1868,13 @@ fn read_game_weidu_log_blocking(game_dir: String) -> Result<String, String> {
     let Some(path) = find_named_file_ci(Path::new(game_dir.trim()), "weidu.log") else {
         return Ok(String::new());
     };
-    fs::read_to_string(&path).map_err(|e| e.to_string())
+    read_weidu_log_text(&path).map_err(|e| e.to_string())
+}
+
+fn read_weidu_log_text(path: &Path) -> std::io::Result<String> {
+    // Localized comments can contain legacy bytes alongside ASCII TP2 paths and numbers.
+    let bytes = fs::read(path)?;
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
 }
 
 #[cfg(test)]
@@ -1919,7 +1925,7 @@ mod tests {
         let game = tempfile::tempdir().unwrap();
         fs::write(
             game.path().join("WeiDU.LOG"),
-            "~CDTWEAKS/SETUP-CDTWEAKS.TP2~ #0 #4000\n",
+            b"~CDTWEAKS/SETUP-CDTWEAKS.TP2~ #0 #4000 // Caf\xe9\n",
         )
         .unwrap();
         assert!(

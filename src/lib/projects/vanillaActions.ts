@@ -19,7 +19,8 @@ import {
   upsertProject,
   type ProjectId,
 } from './projectStore'
-import { modsRoot, projectDir, projectsRoot } from './projectPaths'
+import { appendDestinationLeaf, destinationLeafName, modsRoot, projectDir, projectsRoot } from './projectPaths'
+import type { SelectedGame } from '../xml/schema'
 import {
   managedVanillaPath,
   readVanillaRegistry,
@@ -142,6 +143,17 @@ export async function renameProject(
     },
     { setLast: false },
   )
+}
+
+export async function resolvePickedDestination(
+  picked: string,
+  projectName: string,
+  key: GameFolderKey,
+  engine: SelectedGame,
+): Promise<string> {
+  const game = await probeGameFolder(key, picked, { rejectWeiduLog: false })
+  if (game.ok) return picked
+  return appendDestinationLeaf(picked, destinationLeafName(projectName, key, engine))
 }
 
 /**

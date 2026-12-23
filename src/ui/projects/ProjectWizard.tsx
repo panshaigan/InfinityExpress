@@ -6,10 +6,9 @@ import { gameFolderKeysForEngine } from '../../lib/ui/installPathValidation'
 import type { GameFolderKey, GameFolderPaths } from '../../lib/ui/gameFolderPrefs'
 import { GAME_LABELS, type SelectedGame } from '../../lib/xml/schema'
 import {
-  appendDestinationLeaf,
+  resolvePickedDestination,
   createManagedVanillaFromFolder,
   defaultProjectName,
-  destinationLeafName,
   destinationsForEngine,
   emptyDestinations,
   ensureMainDataFolder,
@@ -697,12 +696,7 @@ export function ProjectWizard({
               onValidate={(value) => void validateDestDir(key, value)}
               placeholder="Select or type the path…"
               browseTitle={`Select ${GAME_LABELS[key]} destination`}
-              mapPickedPath={(picked) =>
-                appendDestinationLeaf(
-                  picked,
-                  destinationLeafName(name, key, engine),
-                )
-              }
+              mapPickedPath={(picked) => resolvePickedDestination(picked, name, key, engine)}
               error={destErrors[key] ?? null}
               required
             />
