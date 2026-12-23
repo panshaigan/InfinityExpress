@@ -107,6 +107,8 @@ commands.allow = [
   "create_named_backup",
   "delete_backup",
   "prepare_project_destination",
+  "prepare_project_destinations",
+  "cancel_project_destination_copy",
 ]
 
 [[permission]]

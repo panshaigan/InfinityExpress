@@ -43,6 +43,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .manage(mod_acquire::AcquireCancelFlag::new())
         .manage(weidu_install::RunningWeidu::new())
+        .manage(weidu_backup::ProjectCopyState::default())
         .invoke_handler(tauri::generate_handler![
             profile_safety::save_catalog_snapshot,
             profile_safety::read_catalog_snapshot,
@@ -89,6 +90,8 @@ pub fn run() {
             weidu_backup::create_named_backup,
             weidu_backup::delete_backup,
             weidu_backup::prepare_project_destination,
+            weidu_backup::prepare_project_destinations,
+            weidu_backup::cancel_project_destination_copy,
         ])
         .setup(|app| {
             let icon = tauri::image::Image::from_bytes(include_bytes!("../icons/32x32.png"))

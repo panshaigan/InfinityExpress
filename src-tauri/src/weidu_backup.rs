@@ -2,11 +2,12 @@
 
 use serde::{Deserialize, Serialize};
 use std::fs;
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use tauri::{AppHandle, Emitter};
+use tauri::{ipc::Channel, AppHandle, Emitter, Manager, State};
 
 const BACKUP_PROGRESS_EVENT: &str = "weidu-backup-progress";
 
@@ -232,7 +233,7 @@ fn should_exclude(name: &str, exclude_safe: bool) -> bool {
 fn measure_filtered(from: &Path, exclude_safe: bool) -> Result<(u64, u64), String> {
     let mut files = 0u64;
     let mut bytes = 0u64;
-    measure_filtered_into(from, exclude_safe, &mut files, &mut bytes)?;
+    measure_filtered_into(from, exclude_safe, &mut files, &mut bytes, None)?;
     Ok((files, bytes))
 }
 
@@ -241,8 +242,12 @@ fn measure_filtered_into(
     exclude_safe: bool,
     files: &mut u64,
     bytes: &mut u64,
+    project_copy: Option<&ProjectCopy>,
 ) -> Result<(), String> {
     for entry in fs::read_dir(from).map_err(|e| e.to_string())? {
+        if let Some(copy) = project_copy {
+            copy.check_cancelled()?;
+        }
         let entry = entry.map_err(|e| e.to_string())?;
         let name_str = entry.file_name().to_string_lossy().to_string();
         if should_exclude(&name_str, exclude_safe) {
@@ -250,7 +255,7 @@ fn measure_filtered_into(
         }
         let src = entry.path();
         if src.is_dir() {
-            measure_filtered_into(&src, exclude_safe, files, bytes)?;
+            measure_filtered_into(&src, exclude_safe, files, bytes, project_copy)?;
         } else {
             let meta = src.metadata().map_err(|e| e.to_string())?;
             *files += 1;
@@ -270,9 +275,15 @@ fn copy_filtered(
     files_total: u64,
     bytes_total: u64,
     last_progress: &mut Instant,
+    mut project_copy: Option<&mut ProjectCopy>,
 ) -> Result<(), String> {
-    fs::create_dir_all(to).map_err(|e| e.to_string())?;
+    if project_copy.is_none() {
+        fs::create_dir_all(to).map_err(|e| e.to_string())?;
+    }
     for entry in fs::read_dir(from).map_err(|e| e.to_string())? {
+        if let Some(copy) = project_copy.as_ref() {
+            copy.check_cancelled()?;
+        }
         let entry = entry.map_err(|e| e.to_string())?;
         let name_str = entry.file_name().to_string_lossy().to_string();
         if should_exclude(&name_str, exclude_safe) {
@@ -281,6 +292,9 @@ fn copy_filtered(
         let src = entry.path();
         let dst = to.join(entry.file_name());
         if src.is_dir() {
+            if let Some(copy) = project_copy.as_mut() {
+                copy.create_dir(&dst)?;
+            }
             copy_filtered(
                 app,
                 &src,
@@ -291,18 +305,21 @@ fn copy_filtered(
                 files_total,
                 bytes_total,
                 last_progress,
+                project_copy.as_deref_mut(),
             )?;
         } else {
             let meta = src.metadata().map_err(|e| e.to_string())?;
-            fs::copy(&src, &dst).map_err(|e| e.to_string())?;
+            if let Some(copy) = project_copy.as_mut() {
+                copy.copy_file(&src, &dst)?;
+            } else {
+                fs::copy(&src, &dst).map_err(|e| e.to_string())?;
+            }
             let fd = files.fetch_add(1, Ordering::SeqCst) + 1;
             let bd = bytes.fetch_add(meta.len(), Ordering::SeqCst) + meta.len();
             if last_progress.elapsed() >= Duration::from_millis(100) {
                 *last_progress = Instant::now();
-                emit_progress(
-                    app,
-                    progress("copy", name_str, fd, bd, files_total, bytes_total),
-                );
+                let update = progress("copy", name_str, fd, bd, files_total, bytes_total);
+                emit_destination_progress(app, project_copy.as_deref(), update);
             }
         }
     }
@@ -505,6 +522,7 @@ pub async fn backup_game_dir(
             files_total,
             bytes_total,
             &mut Instant::now(),
+            None,
         )
     })
     .await
@@ -618,6 +636,7 @@ pub async fn restore_game_dir(
             files_total,
             bytes_total,
             &mut Instant::now(),
+            None,
         )
     })
     .await
@@ -715,114 +734,351 @@ pub async fn prepare_project_destination(
     vanilla_source: Option<String>,
     exe_name: String,
 ) -> Result<PrepareDestinationResult, String> {
-    let target = PathBuf::from(target_dir.trim());
+    let destination = ProjectDestination {
+        target_dir,
+        vanilla_source,
+        exe_name,
+    };
+    tauri::async_runtime::spawn_blocking(move || prepare_destination(&app, destination, None))
+        .await
+        .map_err(|e| format!("Vanilla copy task failed: {e}"))?
+}
+
+#[derive(Default)]
+pub struct ProjectCopyState(Mutex<Option<(String, Arc<AtomicBool>)>>);
+
+enum CopiedEntry {
+    File(PathBuf),
+    Directory(PathBuf),
+}
+
+struct ProjectCopy {
+    cancelled: Arc<AtomicBool>,
+    entries: Vec<CopiedEntry>,
+    progress: Channel<BackupProgress>,
+    buffer: Vec<u8>,
+}
+
+impl ProjectCopy {
+    fn check_cancelled(&self) -> Result<(), String> {
+        if self.cancelled.load(Ordering::Relaxed) {
+            return Err("Project creation cancelled".into());
+        }
+        Ok(())
+    }
+
+    fn emit(&self, update: BackupProgress) {
+        let _ = self.progress.send(update);
+    }
+
+    fn create_dir(&mut self, path: &Path) -> Result<(), String> {
+        fs::create_dir(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        self.entries.push(CopiedEntry::Directory(path.to_owned()));
+        Ok(())
+    }
+
+    fn copy_file(&mut self, source: &Path, target: &Path) -> Result<(), String> {
+        let mut copy = || -> io::Result<()> {
+            let mut input = fs::File::open(source)?;
+            let mut output = fs::File::create_new(target)?;
+            self.entries.push(CopiedEntry::File(target.to_owned()));
+            while !self.cancelled.load(Ordering::Relaxed) {
+                let count = input.read(&mut self.buffer)?;
+                if count == 0 {
+                    return output.set_permissions(input.metadata()?.permissions());
+                }
+                output.write_all(&self.buffer[..count])?;
+            }
+            Ok(())
+        };
+        copy().map_err(|e| format!("{}: {e}", target.display()))?;
+        self.check_cancelled()
+    }
+
+    fn rollback(self) -> Result<(), String> {
+        let mut errors = Vec::new();
+        for entry in self.entries.into_iter().rev() {
+            let (path, result) = match entry {
+                CopiedEntry::File(path) => {
+                    let result = remove_copied_file(&path);
+                    (path, result)
+                }
+                CopiedEntry::Directory(path) => {
+                    let result = fs::remove_dir(&path);
+                    (path, result)
+                }
+            };
+            if let Err(err) = result {
+                if err.kind() != io::ErrorKind::NotFound {
+                    errors.push(format!("{}: {err}", path.display()));
+                }
+            }
+        }
+        if errors.is_empty() {
+            Ok(())
+        } else {
+            Err(format!(
+                "Could not remove copied files: {}",
+                errors.join("; ")
+            ))
+        }
+    }
+}
+
+fn remove_copied_file(path: &Path) -> io::Result<()> {
+    #[cfg(windows)]
+    {
+        let metadata = fs::symlink_metadata(path)?;
+        let mut permissions = metadata.permissions();
+        if metadata.is_file() && permissions.readonly() {
+            permissions.set_readonly(false);
+            fs::set_permissions(path, permissions)?;
+        }
+    }
+    fs::remove_file(path)
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectDestination {
+    target_dir: String,
+    vanilla_source: Option<String>,
+    exe_name: String,
+}
+
+#[derive(Serialize)]
+#[serde(tag = "status", rename_all = "camelCase")]
+pub enum ProjectPreparation {
+    Prepared,
+    Cancelled,
+    Failed { index: usize, message: String },
+}
+
+fn emit_destination_progress(app: &AppHandle, copy: Option<&ProjectCopy>, update: BackupProgress) {
+    if let Some(copy) = copy {
+        copy.emit(update);
+    } else {
+        emit_progress(app, update);
+    }
+}
+
+fn prepare_destination(
+    app: &AppHandle,
+    destination: ProjectDestination,
+    mut copy: Option<&mut ProjectCopy>,
+) -> Result<PrepareDestinationResult, String> {
+    if let Some(copy) = copy.as_ref() {
+        copy.check_cancelled()?;
+    }
+    let target = Path::new(destination.target_dir.trim());
     if target.as_os_str().is_empty() {
         return Err("Destination directory is not set".into());
     }
-    fs::create_dir_all(&target).map_err(|e| e.to_string())?;
-
-    let empty = dir_is_empty(&target)?;
-    if empty {
-        let vanilla = vanilla_source
-            .as_ref()
-            .map(|s| s.trim())
-            .filter(|s| !s.is_empty())
-            .map(PathBuf::from);
-        let Some(vanilla) = vanilla else {
-            return Err(
-                "Destination folder is empty — set a vanilla backup first so it can be copied"
-                    .into(),
-            );
-        };
-        if !vanilla.is_dir() {
-            return Err(format!("Vanilla folder not found: {}", vanilla.display()));
+    let path = target.to_string_lossy().into_owned();
+    if !dir_is_empty(target)? {
+        let exe = destination.exe_name.trim();
+        if exe.is_empty() {
+            return Err("Game executable name is required".into());
         }
-
-        emit_progress(
-            &app,
-            progress(
-                "scan",
-                format!("Measuring {}", vanilla.display()),
-                0,
-                0,
-                0,
-                0,
-            ),
-        );
-        let (files_total, bytes_total) = measure_filtered(&vanilla, false)?;
-        emit_progress(
-            &app,
-            progress(
-                "copy",
-                format!("Copying vanilla to {}", target.display()),
-                0,
-                0,
-                files_total,
-                bytes_total,
-            ),
-        );
-
-        let files = Arc::new(AtomicU64::new(0));
-        let bytes = Arc::new(AtomicU64::new(0));
-        let app_copy = app.clone();
-        let vanilla_copy = vanilla.clone();
-        let target_copy = target.clone();
-        let files_c = Arc::clone(&files);
-        let bytes_c = Arc::clone(&bytes);
-        tauri::async_runtime::spawn_blocking(move || {
-            copy_filtered(
-                &app_copy,
-                &vanilla_copy,
-                &target_copy,
-                false,
-                &files_c,
-                &bytes_c,
-                files_total,
-                bytes_total,
-                &mut Instant::now(),
-            )
-        })
-        .await
-        .map_err(|e| format!("Vanilla copy task failed: {e}"))??;
-
-        emit_progress(
-            &app,
-            progress(
-                "done",
-                "Vanilla copied to destination",
-                files.load(Ordering::SeqCst),
-                bytes.load(Ordering::SeqCst),
-                files_total,
-                bytes_total,
-            ),
-        );
-
+        if crate::weidu_install::find_named_game_exe(target, exe).is_none() {
+            return Err(format!(
+                "Destination is not empty and is missing {exe} — pick an empty folder or a valid game install"
+            ));
+        }
         return Ok(PrepareDestinationResult {
-            action: "copied_vanilla".into(),
-            path: target.to_string_lossy().into_owned(),
+            action: "accepted_existing".into(),
+            path,
         });
     }
 
-    let exe = exe_name.trim();
-    if exe.is_empty() {
-        return Err("Game executable name is required".into());
+    let vanilla = destination
+        .vanilla_source
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(Path::new)
+        .ok_or("Destination folder is empty — set a vanilla backup first so it can be copied")?;
+    if !vanilla.is_dir() {
+        return Err(format!("Vanilla folder not found: {}", vanilla.display()));
     }
-    if crate::weidu_install::find_named_game_exe(&target, exe).is_none() {
-        return Err(format!(
-      "Destination is not empty and is missing {exe} — pick an empty folder or a valid game install"
-    ));
+    if !target.exists() {
+        if let Some(copy) = copy.as_mut() {
+            copy.create_dir(target)?;
+        } else {
+            fs::create_dir_all(target).map_err(|e| e.to_string())?;
+        }
+    }
+    let canonical_target = fs::canonicalize(target).map_err(|e| e.to_string())?;
+    if canonical_target.starts_with(fs::canonicalize(vanilla).map_err(|e| e.to_string())?) {
+        return Err("Destination must be outside the vanilla backup folder".into());
     }
 
+    emit_destination_progress(
+        app,
+        copy.as_deref(),
+        progress(
+            "scan",
+            format!("Measuring {}", vanilla.display()),
+            0,
+            0,
+            0,
+            0,
+        ),
+    );
+    let (mut files_total, mut bytes_total) = (0, 0);
+    measure_filtered_into(
+        vanilla,
+        false,
+        &mut files_total,
+        &mut bytes_total,
+        copy.as_deref(),
+    )?;
+    if let Some(copy) = copy.as_ref() {
+        copy.check_cancelled()?;
+    }
+    emit_destination_progress(
+        app,
+        copy.as_deref(),
+        progress(
+            "copy",
+            format!("Copying vanilla to {}", target.display()),
+            0,
+            0,
+            files_total,
+            bytes_total,
+        ),
+    );
+    let files = Arc::new(AtomicU64::new(0));
+    let bytes = Arc::new(AtomicU64::new(0));
+    copy_filtered(
+        app,
+        vanilla,
+        &canonical_target,
+        false,
+        &files,
+        &bytes,
+        files_total,
+        bytes_total,
+        &mut Instant::now(),
+        copy.as_deref_mut(),
+    )?;
+    emit_destination_progress(
+        app,
+        copy.as_deref(),
+        progress(
+            "done",
+            "Vanilla copied to destination",
+            files.load(Ordering::SeqCst),
+            bytes.load(Ordering::SeqCst),
+            files_total,
+            bytes_total,
+        ),
+    );
     Ok(PrepareDestinationResult {
-        action: "accepted_existing".into(),
-        path: target.to_string_lossy().into_owned(),
+        action: "copied_vanilla".into(),
+        path,
     })
+}
+
+#[tauri::command]
+pub async fn prepare_project_destinations(
+    app: AppHandle,
+    operation_id: String,
+    destinations: Vec<ProjectDestination>,
+    on_progress: Channel<BackupProgress>,
+) -> Result<ProjectPreparation, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = app.state::<ProjectCopyState>();
+        let cancelled = Arc::new(AtomicBool::new(false));
+        {
+            let mut active = state.0.lock().unwrap();
+            if active.is_some() {
+                return Err("Project folders are already being prepared".into());
+            }
+            *active = Some((operation_id, Arc::clone(&cancelled)));
+        }
+        let mut copy = ProjectCopy {
+            cancelled,
+            entries: Vec::new(),
+            progress: on_progress,
+            buffer: vec![0; 1024 * 1024],
+        };
+        let mut outcome = ProjectPreparation::Prepared;
+        for (index, destination) in destinations.into_iter().enumerate() {
+            if let Err(message) = prepare_destination(&app, destination, Some(&mut copy)) {
+                outcome = ProjectPreparation::Failed { index, message };
+                break;
+            }
+        }
+        {
+            // Commit and cancel share the lock so an accepted cancellation always rolls back.
+            let mut active = state.0.lock().unwrap();
+            if copy.cancelled.load(Ordering::Relaxed) {
+                outcome = ProjectPreparation::Cancelled;
+            }
+            if matches!(outcome, ProjectPreparation::Prepared) {
+                *active = None;
+                return Ok(outcome);
+            }
+        }
+        let cleanup = copy.rollback();
+        *state.0.lock().unwrap() = None;
+        cleanup?;
+        Ok(outcome)
+    })
+    .await
+    .map_err(|e| format!("Project folder preparation task failed: {e}"))?
+}
+
+#[tauri::command]
+pub fn cancel_project_destination_copy(operation_id: String, state: State<'_, ProjectCopyState>) {
+    if let Some((id, cancelled)) = state.0.lock().unwrap().as_ref() {
+        if id == &operation_id {
+            cancelled.store(true, Ordering::Relaxed);
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use tempfile::tempdir;
+
+    #[test]
+    fn cancelled_project_copy_rolls_back_both_destinations_and_preserves_other_files() {
+        let root = tempdir().unwrap();
+        let source = root.path().join("vanilla.dat");
+        fs::write(&source, "vanilla contents").unwrap();
+        let first = root.path().join("pre-eet");
+        fs::create_dir(&first).unwrap();
+        let second = root.path().join("eet");
+        let mut copy = ProjectCopy {
+            cancelled: Arc::new(AtomicBool::new(false)),
+            entries: Vec::new(),
+            progress: Channel::new(|_| Ok(())),
+            buffer: vec![0; 8],
+        };
+
+        copy.copy_file(&source, &first.join("game.dat")).unwrap();
+        copy.create_dir(&second).unwrap();
+        let nested = second.join("data");
+        copy.create_dir(&nested).unwrap();
+        copy.copy_file(&source, &nested.join("copied.dat")).unwrap();
+        let unrelated = first.join("notes.txt");
+        fs::write(&unrelated, "keep this").unwrap();
+        assert!(copy.copy_file(&source, &unrelated).is_err());
+
+        copy.cancelled.store(true, Ordering::Relaxed);
+        let partial = nested.join("partial.dat");
+        assert!(copy.copy_file(&source, &partial).is_err());
+        assert!(partial.exists());
+        copy.rollback().unwrap();
+
+        assert!(!first.join("game.dat").exists());
+        assert!(!second.exists());
+        assert_eq!(fs::read_to_string(unrelated).unwrap(), "keep this");
+        assert_eq!(fs::read_to_string(source).unwrap(), "vanilla contents");
+    }
 
     #[test]
     fn discovers_backups_without_duplicating_them_on_reload() {

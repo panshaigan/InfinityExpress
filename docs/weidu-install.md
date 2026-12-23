@@ -223,7 +223,7 @@ Settings **main data folder directory** (`appDirs.backupDir`). App-wide **vanill
     component-install-times.jsonl  # append-only per-component install samples
 ```
 
-**Project destinations** (live/modded folders) are per-project, not under this tree. Creating a project: empty destination → `prepare_project_destination` copies vanilla into it; non-empty destination must already contain the game executable (an existing `WeiDU.log` is allowed).
+**Project destinations** (live/modded folders) are per-project, not under this tree. When creating a project, empty destinations are filled from vanilla. Non-empty destinations must already contain the game executable and may include a `WeiDU.log`. **Cancel copy** stops preparation and removes the files and folders it created, including those from an earlier EET destination in the same attempt. The wizard keeps the entered paths so the copy can be retried.
 
 Project disk folders use `meta.folderName` (from the display name); UUID `meta.id` stays in localStorage only. Renaming a project renames the on-disk folder when possible. A run folder is minted on first Play (or after **Reset all**) and reused across Play / Restart until Reset all clears the install session; prior run folders are kept as history.
 

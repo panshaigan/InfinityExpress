@@ -17,7 +17,7 @@ import {
   getProject,
   hasVanillaForKey,
   missingVanillaKeys,
-  prepareDestinationForKey,
+  prepareDestinationsForProject,
   readVanillaRegistry,
   registerExternalVanilla,
   validateDestinationFolder,
@@ -31,6 +31,7 @@ import { OutlinedTextField } from '../OutlinedTextField'
 import { SettingsOpenButton } from '../SettingsOpenButton'
 import { useToast } from '../toasts/toastContext'
 import {
+  cancelProjectDestinationCopy,
   listenBackupProgress,
   type BackupProgress,
 } from '../../lib/desktop/weiduInstall'
@@ -149,6 +150,10 @@ export function ProjectWizard({
   const [openMethodKey, setOpenMethodKey] = useState<GameFolderKey | null>(null)
   const [progress, setProgress] = useState<BackupProgress | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [copyProgress, setCopyProgress] = useState<BackupProgress | null>(null)
+  const [cancellingCopy, setCancellingCopy] = useState(false)
+  const [copyCancelled, setCopyCancelled] = useState(false)
+  const destinationOperation = useRef<string | null>(null)
   const [appDirs, setAppDirs] = useState(readAppDirPaths)
   const [skippedVanillaStep, setSkippedVanillaStep] = useState(false)
 
@@ -176,7 +181,7 @@ export function ProjectWizard({
   }, [destKeys, destinations, destErrors])
 
   const vanillaProgress = formatWizardProgress(progress, vanillaBusy)
-  const destinationProgress = formatDestinationProgress(progress, submitting)
+  const destinationProgress = formatDestinationProgress(copyProgress, submitting)
 
   useEffect(() => {
     if (!isDesktopApp()) return
@@ -478,7 +483,7 @@ export function ProjectWizard({
   }
 
   async function finish() {
-    if (!engine || !name.trim() || destinationContinueBlocked) return
+    if (!engine || !name.trim() || destinationContinueBlocked || destinationOperation.current) return
 
     for (const key of destKeys) {
       const path = destinations[key]?.trim()
@@ -497,26 +502,40 @@ export function ProjectWizard({
       }
     }
 
+    const operationId = crypto.randomUUID()
+    destinationOperation.current = operationId
     setSubmitting(true)
-    setProgress(null)
+    setCopyCancelled(false)
     try {
-      for (const key of destKeys) {
-        const path = destinations[key]!.trim()
+      const requested = destKeys.map((key) => ({ key, path: destinations[key]!.trim() }))
+      for (const { key, path } of requested) {
         try {
           await validateDestinationFolder(key, path)
         } catch (err) {
           setDestFieldError(key, String(err))
-          setSubmitting(false)
           return
         }
-        try {
-          await prepareDestinationForKey(key, path)
-        } catch (err) {
-          setDestFieldError(key, String(err))
-          pushToast({ sound: true, tone: 'error', message: `Game folder preparation failed: ${String(err)}` })
-          setSubmitting(false)
+      }
+
+      try {
+        const result = await prepareDestinationsForProject(operationId, requested, (update) => {
+          if (destinationOperation.current === operationId) setCopyProgress(update)
+        })
+        if (result.status === 'cancelled') {
+          setCopyCancelled(true)
           return
         }
+        if (result.status === 'failed') {
+          const failed = requested[result.index]
+          if (failed) setDestFieldError(failed.key, result.message)
+          pushToast({ sound: true, tone: 'error', message: `Game folder preparation failed: ${result.message}` })
+          return
+        }
+      } catch (err) {
+        pushToast({ sound: true, tone: 'error', message: `Game folder preparation failed: ${String(err)}` })
+        return
+      } finally {
+        setCopyProgress(null)
       }
 
       const id = createProjectFromWizard({
@@ -529,8 +548,22 @@ export function ProjectWizard({
       pushToast({ sound: true, tone: 'success', message: 'Project game folders ready.' })
       onCreated(id)
     } finally {
+      destinationOperation.current = null
       setSubmitting(false)
-      setProgress(null)
+      setCancellingCopy(false)
+    }
+  }
+
+  async function cancelCopy() {
+    const operationId = destinationOperation.current
+    if (!operationId || cancellingCopy) return
+    setCancellingCopy(true)
+    try {
+      await cancelProjectDestinationCopy(operationId)
+    } catch (err) {
+      if (destinationOperation.current !== operationId) return
+      setCancellingCopy(false)
+      pushToast({ sound: true, tone: 'error', message: `Could not cancel the copy: ${String(err)}` })
     }
   }
 
@@ -656,6 +689,7 @@ export function ProjectWizard({
               tip={DESTINATION_FOLDER_TIP}
               tipAriaLabel="About destination folder"
               value={destinations[key]}
+              disabled={submitting}
               onChange={(value) => {
                 setDestinations((prev) => ({ ...prev, [key]: value }))
                 setDestFieldError(key, null)
@@ -673,7 +707,13 @@ export function ProjectWizard({
               required
             />
           ))}
-          {destinationProgress ? (
+          {cancellingCopy || copyCancelled ? (
+            <div className="project-wizard-progress" role="status">
+              <p className="project-wizard-progress-heading">
+                {cancellingCopy ? 'Cancelling and removing copied files…' : 'Project creation cancelled. Copied files removed.'}
+              </p>
+            </div>
+          ) : destinationProgress ? (
             <div className="project-wizard-progress" role="status" aria-live="polite">
               <p className="project-wizard-progress-heading">
                 {destinationProgress.heading}
@@ -685,7 +725,16 @@ export function ProjectWizard({
       ) : null}
 
       <footer className="project-wizard-footer">
-        {canCancel ? (
+        {submitting && (copyProgress || cancellingCopy) ? (
+          <button
+            type="button"
+            className="btn secondary lg"
+            onClick={() => void cancelCopy()}
+            disabled={cancellingCopy}
+          >
+            Cancel copy
+          </button>
+        ) : canCancel ? (
           <button
             type="button"
             className="btn secondary lg"
@@ -703,7 +752,8 @@ export function ProjectWizard({
               type="button"
               className="btn secondary lg"
               disabled={footerBusy}
-              onClick={() =>
+              onClick={() => {
+                setCopyCancelled(false)
                 setStep(
                   step === 'destination'
                     ? skippedVanillaStep
@@ -711,7 +761,7 @@ export function ProjectWizard({
                       : 'vanilla'
                     : 'engine',
                 )
-              }
+              }}
             >
               Back
             </button>

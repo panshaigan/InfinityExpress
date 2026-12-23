@@ -17,6 +17,7 @@ interface Props {
   /** Validation message when the folder is not a valid game dir. */
   error?: string | null
   required?: boolean
+  disabled?: boolean
   /** Help tip shown via a trailing ? control. */
   tip?: ReactNode
   tipAriaLabel?: string
@@ -35,6 +36,7 @@ export function DirectoryField({
   hint,
   error = null,
   required = false,
+  disabled = false,
   tip,
   tipAriaLabel = 'About this field',
   mapPickedPath,
@@ -64,6 +66,7 @@ export function DirectoryField({
       autoComplete="off"
       error={error}
       required={required}
+      disabled={disabled}
       trailing={
         <>
           {tip != null ? (
@@ -82,7 +85,7 @@ export function DirectoryField({
             type="button"
             className="btn secondary outlined-text-field-action has-icon-tip"
             onClick={() => void browse()}
-            disabled={!canBrowse}
+            disabled={disabled || !canBrowse}
           >
             Browse
             <span className="icon-tip" role="tooltip">

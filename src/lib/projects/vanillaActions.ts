@@ -1,4 +1,7 @@
-import { backupGameDir, listBackups, prepareProjectDestination } from '../desktop/weiduInstall'
+import {
+  backupGameDir, listBackups, prepareProjectDestination, prepareProjectDestinations,
+  type BackupProgress, type ProjectPreparation,
+} from '../desktop/weiduInstall'
 import { GAME_FOLDER_EXE, probeGameFolder } from '../desktop/gameExe'
 import {
   ensureDir,
@@ -17,7 +20,6 @@ import {
   type ProjectId,
 } from './projectStore'
 import { modsRoot, projectDir, projectsRoot } from './projectPaths'
-import type { PrepareDestinationResult } from './types'
 import {
   managedVanillaPath,
   readVanillaRegistry,
@@ -297,25 +299,17 @@ export async function copyVanillaToFolder(
   return registerExternalVanilla(key, trimmed)
 }
 
-export async function prepareDestinationForKey(
-  key: GameFolderKey,
-  targetDir: string,
-): Promise<PrepareDestinationResult> {
-  const trimmed = targetDir.trim()
-  if (!trimmed) throw new Error('Destination path is required')
-
-  const vanilla = vanillaPath(readVanillaRegistry()[key])
-  const exeName = GAME_FOLDER_EXE[key]
-
-  if (!isDesktopApp()) {
-    // Browser preview: accept path without copy/probe.
-    return { action: 'accepted_existing', path: trimmed }
-  }
-
-  return prepareProjectDestination({
-    targetDir: trimmed,
-    vanillaSource: vanilla || null,
-    exeName,
-  })
+export async function prepareDestinationsForProject(
+  operationId: string,
+  destinations: { key: GameFolderKey; path: string }[],
+  onProgress: (progress: BackupProgress) => void,
+): Promise<ProjectPreparation> {
+  if (!isDesktopApp()) return { status: 'prepared' }
+  const registry = readVanillaRegistry()
+  return prepareProjectDestinations(operationId, destinations.map(({ key, path }) => ({
+    targetDir: path,
+    vanillaSource: vanillaPath(registry[key]) || null,
+    exeName: GAME_FOLDER_EXE[key],
+  })), onProgress)
 }
 

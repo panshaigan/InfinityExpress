@@ -1,4 +1,4 @@
-import { invoke } from '@tauri-apps/api/core'
+import { Channel, invoke } from '@tauri-apps/api/core'
 import { listen, type UnlistenFn } from '@tauri-apps/api/event'
 import { isDesktopApp } from './fsDialogs'
 import type { InstallCompatibilityIssue } from '../install/compatibility'
@@ -308,17 +308,44 @@ export async function deleteBackup(
   await invoke('delete_backup', { backupRoot, gameKey, backupPath })
 }
 
-export async function prepareProjectDestination(input: {
+interface ProjectDestinationInput {
   targetDir: string
   vanillaSource?: string | null
   exeName: string
-}): Promise<import('../projects/types').PrepareDestinationResult> {
+}
+
+export async function prepareProjectDestination(
+  input: ProjectDestinationInput,
+): Promise<import('../projects/types').PrepareDestinationResult> {
   requireDesktop()
   return invoke('prepare_project_destination', {
     targetDir: input.targetDir,
     vanillaSource: input.vanillaSource ?? null,
     exeName: input.exeName,
   })
+}
+
+export type ProjectPreparation =
+  | { status: 'prepared' }
+  | { status: 'cancelled' }
+  | { status: 'failed'; index: number; message: string }
+
+export async function prepareProjectDestinations(
+  operationId: string,
+  destinations: ProjectDestinationInput[],
+  onProgress: (progress: BackupProgress) => void,
+): Promise<ProjectPreparation> {
+  requireDesktop()
+  return invoke('prepare_project_destinations', {
+    operationId,
+    destinations,
+    onProgress: new Channel<BackupProgress>(onProgress),
+  })
+}
+
+export async function cancelProjectDestinationCopy(operationId: string): Promise<void> {
+  requireDesktop()
+  await invoke('cancel_project_destination_copy', { operationId })
 }
 
 export async function listenWeiduInstallEvents(
