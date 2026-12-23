@@ -256,6 +256,8 @@ function installStepFrom(value: unknown): InstallStep | null {
         : null,
     status: o.status,
     progress,
+    inputWaitMs: typeof o.inputWaitMs === 'number' ? o.inputWaitMs : undefined,
+    waitingSinceMs: typeof o.waitingSinceMs === 'number' ? o.waitingSinceMs : undefined,
     startedAt: typeof o.startedAt === 'string' ? o.startedAt : undefined,
     finishedAt: typeof o.finishedAt === 'string' ? o.finishedAt : undefined,
     warnings: stringArray(o.warnings),

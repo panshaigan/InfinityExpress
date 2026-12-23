@@ -18,7 +18,8 @@ vi.mock('../lib/desktop/weiduInstall', async (original) => ({
   sendWeiduStdin: vi.fn(), listenWeiduInstallEvents: vi.fn(),
   listenStageProgress: async () => () => {},
 }))
-vi.mock('../ui/toasts/toastContext', () => ({ useToast: () => ({ pushToast: vi.fn() }) }))
+const pushToast = vi.hoisted(() => vi.fn())
+vi.mock('../ui/toasts/toastContext', () => ({ useToast: () => ({ pushToast }) }))
 
 const { model } = parseInstallSequence(`<installSequence><base><mod id="Download">
   <component id="fixture:0" label="First" /><component id="fixture:1" label="Second" />
@@ -62,6 +63,7 @@ describe('install controller lifecycle', () => {
   })
 
   afterEach(async () => {
+    vi.useRealTimers()
     await act(async () => {
       if (current?.run && ['running', 'paused', 'waitingForInput'].includes(current.run.runState)) {
         await current.stop()
@@ -182,6 +184,38 @@ describe('install controller lifecycle', () => {
     expect(vi.mocked(runWeiduStep).mock.calls.map(([step]) => step.componentNumber)).toEqual([0, 0, 1])
   })
 
+  it('cancels a live input wait before skipping and stays halted', async () => {
+    mount()
+    const first = holdNextStep()
+    await launch(() => current.start())
+    await waitFor(() => expect(runWeiduStep).toHaveBeenCalledTimes(1))
+    act(() => emit({ kind: 'inputRequired', prompt: 'Choose an option:' }))
+    const frozenAt = current.run!.steps[0]!.waitingSinceMs!
+    await act(async () => current.skipCurrent())
+    expect(cancelWeiduStep).toHaveBeenCalledTimes(1)
+    await act(async () => { first.resolve({ ...success, cancelled: true }); await tasks[0] })
+    expect(current.run).toMatchObject({ runState: 'stopped', cursor: 1 })
+    expect(current.run!.steps[0]).toMatchObject({ status: 'skipped', finishedAt: new Date(frozenAt).toISOString() })
+    expect(runWeiduStep).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([true, false])('reminds once after a manual skip unless resumed (resume=%s)', async (resume) => {
+    mount()
+    vi.mocked(runWeiduStep).mockResolvedValueOnce({ ...success, exitCode: 1, logVerified: false })
+    await act(async () => current.start())
+    const finishedAt = current.run!.steps[0]!.finishedAt
+    vi.useFakeTimers()
+    vi.advanceTimersByTime(10_000)
+    act(() => current.skipCurrent())
+    expect(current.run!.steps[0]!.finishedAt).toBe(finishedAt)
+    act(() => vi.advanceTimersByTime(59_999))
+    expect(pushToast).not.toHaveBeenCalled()
+    if (resume) await act(async () => current.continueRun())
+    act(() => vi.advanceTimersByTime(120_000))
+    expect(pushToast).toHaveBeenCalledTimes(resume ? 0 : 1)
+    if (!resume) expect(pushToast).toHaveBeenCalledWith(expect.objectContaining({ sound: true, message: expect.stringContaining('Play') }))
+  })
+
   it('continues after an error only when auto-skip is enabled, retaining the failed outcome', async () => {
     mount({ autoSkipOnErrors: true })
     vi.mocked(runWeiduStep).mockResolvedValueOnce({ ...success, exitCode: 1, logVerified: false })
@@ -256,10 +290,15 @@ describe('install controller lifecycle', () => {
     const first = holdNextStep()
     await launch(() => current.start())
     await waitFor(() => expect(runWeiduStep).toHaveBeenCalledTimes(1))
+    vi.useFakeTimers()
     act(() => emit({ kind: 'inputRequired', prompt: 'Choose an option' }))
+    act(() => emit({ kind: 'inputRequired', prompt: 'Choose an option' }))
+    expect(pushToast).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ sound: true }))
+    vi.advanceTimersByTime(65_000)
     expect(current.run?.runState).toBe('waitingForInput')
     expect(current.inputPrompt).toBe('Choose an option')
     await act(async () => current.sendInput('1'))
+    expect(current.run!.steps[0]!.inputWaitMs).toBe(65_000)
     expect(sendWeiduStdin).toHaveBeenCalledWith('1')
     expect(runWeiduStep).toHaveBeenCalledTimes(1)
     await act(async () => { first.resolve(success); await tasks[0] })

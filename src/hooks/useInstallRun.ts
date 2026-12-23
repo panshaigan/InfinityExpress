@@ -215,6 +215,16 @@ export function useInstallRun(options: {
   const [commandLines, setCommandLines, appendCommandLines] = useBufferedConsoleLines()
   const [resultLines, setResultLines, appendResultLines] = useBufferedConsoleLines()
   const [inputPrompt, setInputPrompt] = useState<string | null>(null)
+  // The async runner holds its own step snapshot across the WeiDU await.
+  const inputClock = useRef<{ waitingSinceMs?: number; inputWaitMs: number }>({ inputWaitMs: 0 })
+  const endInputWait = useCallback(() => {
+    const { waitingSinceMs, inputWaitMs } = inputClock.current
+    if (waitingSinceMs == null) return
+    setInputPrompt(null)
+    inputClock.current = { inputWaitMs: inputWaitMs + Math.max(0, Date.now() - waitingSinceMs) }
+    return inputClock.current.inputWaitMs
+  }, [])
+  const [skipReminder, setSkipReminder] = useState<Pick<InstallRun, 'runId' | 'cursor' | 'runState'> | null>(null)
   const [paused, setPaused] = useState(
     () => initialInstallState?.installSession.transport.paused ?? false,
   )
@@ -224,6 +234,20 @@ export function useInstallRun(options: {
   const [goingPrevious, setGoingPrevious] = useState(false)
   const [plannedSnapshotBusy, setPlannedSnapshotBusy] = useState(false)
   const { pushToast } = useToast()
+
+  useEffect(() => {
+    if (!skipReminder) return
+    if (run?.runId !== skipReminder.runId || run.cursor !== skipReminder.cursor ||
+        run.runState !== skipReminder.runState || run.cursor >= run.steps.length) {
+      setSkipReminder(null)
+      return
+    }
+    const timer = window.setTimeout(() => {
+      setSkipReminder(null)
+      pushToast({ sound: true, tone: 'success', message: 'Installation is still paused after Skip. Press Play to continue.' })
+    }, 60_000)
+    return () => window.clearTimeout(timer)
+  }, [skipReminder, run?.runId, run?.cursor, run?.runState, run?.steps.length, pushToast])
   const [activeStepId, setActiveStepId] = useState<string | null>(() => {
     const session = initialInstallState?.installSession
     if (!session) return null
@@ -234,6 +258,8 @@ export function useInstallRun(options: {
   const runningRef = useRef(false)
   const pausedRef = useRef(false)
   const pausePendingRef = useRef(false)
+  const skipAfterStop = useRef(false)
+  const stoppedStep = useRef<InstallStep | null>(null)
   const stopRequestedRef = useRef(false)
   const activeStepIdRef = useRef<string | null>(null)
   const runRef = useRef<InstallRun | null>(null)
@@ -465,8 +491,17 @@ export function useInstallRun(options: {
     const choicePrompt = /^Please choose one of the following:$/i
     let portraitHeading = false
     const showPrompt = (prompt: string) => {
+      if (stopRequestedRef.current || !runningRef.current) return
       setInputPrompt(prompt)
-      setRun((r) => (r ? { ...r, runState: 'waitingForInput' } : r))
+      if (inputClock.current.waitingSinceMs != null) return
+      const waitingSinceMs = Date.now()
+      inputClock.current.waitingSinceMs = waitingSinceMs
+      pushToast({ sound: true, tone: 'success', message: 'WeiDU needs your input. Reply in the install console.' })
+      setRun((r) => r && ({
+        ...r,
+        runState: 'waitingForInput',
+        steps: r.steps.map((step, i) => i === r.cursor ? { ...step, waitingSinceMs } : step),
+      }))
     }
     void listenWeiduInstallEvents((ev: WeiduInstallEvent) => {
       if (ev.kind === 'output' || ev.kind === 'outputBatch') {
@@ -575,7 +610,7 @@ export function useInstallRun(options: {
       cancelled = true
       unlisten.current?.()
     }
-  }, [appendConsoleLines, appendCommandLines, appendResultLines, persistCommandLine, persistResultLine, pushConsoleLine])
+  }, [appendConsoleLines, appendCommandLines, appendResultLines, persistCommandLine, persistResultLine, pushConsoleLine, pushToast])
 
   useEffect(() => {
     let cancelled = false
@@ -733,6 +768,31 @@ export function useInstallRun(options: {
     ],
   )
 
+  const applyManualSkip = useCallback((current: InstallRun) => {
+    const i = current.cursor
+    const step = current.steps[i]
+    if (!step) return
+
+    setSkipping(true)
+    try {
+      const label = `${step.modId} (${step.componentId})`
+      const skipped = skipStep(current, i)
+      const keepState: InstallRunState =
+        current.runState === 'waitingForInput' ? 'stopped' : current.runState
+      const next: InstallRun = withNormalizedCursor({
+        ...skipped,
+        runState: keepState,
+      })
+      setRun(next)
+      setActiveStepId(next.steps[next.cursor]?.stepId ?? null)
+      setInputPrompt(null)
+      setSkipReminder({ runId: next.runId, cursor: next.cursor, runState: next.runState })
+      appendCommandLine(`Step skipped: ${label}`)
+    } finally {
+      setSkipping(false)
+    }
+  }, [appendCommandLine, withNormalizedCursor])
+
   const applyStoppedAtCursor = useCallback(
     async (
       current: InstallRun,
@@ -778,13 +838,17 @@ export function useInstallRun(options: {
         }
       }
 
+      const frozen = stoppedStep.current
+      stoppedStep.current = null
       const reset: InstallStep = {
         ...step,
         status: 'queued',
         progress: null,
         errors: [],
-        startedAt: undefined,
-        finishedAt: undefined,
+        startedAt: frozen?.startedAt,
+        finishedAt: frozen?.finishedAt,
+        inputWaitMs: frozen?.inputWaitMs,
+        waitingSinceMs: undefined,
       }
       const next: InstallRun = {
         ...current,
@@ -801,9 +865,14 @@ export function useInstallRun(options: {
       stopRequestedRef.current = false
       setStopping(false)
       appendCommandLine('Installation stopped')
+      if (skipAfterStop.current) {
+        skipAfterStop.current = false
+        applyManualSkip(next)
+      }
       return next
     },
     [
+      applyManualSkip,
       appendCommandLine,
       pushConsoleLine,
     ],
@@ -1106,8 +1175,12 @@ export function useInstallRun(options: {
           try {
             const gameDir = gameDirForPhase(current.game, step.phase, gameFolders)
             setActiveStepId(step.stepId)
+            inputClock.current = { inputWaitMs: 0 }
             step = {
               ...step,
+              finishedAt: undefined,
+              waitingSinceMs: undefined,
+              inputWaitMs: 0,
               status: 'copying',
               startedAt: new Date().toISOString(),
               progress: {
@@ -1201,6 +1274,7 @@ export function useInstallRun(options: {
                 weiduNumber,
                 languageIndex: resolved.languageIndex,
                 status: 'needsInput',
+                finishedAt: new Date().toISOString(),
                 progress: null,
                 errors: [...step.errors, ...errors],
                 resultLines: [],
@@ -1221,6 +1295,7 @@ export function useInstallRun(options: {
                 },
                 runRef.current,
               )
+              pushToast({ sound: true, tone: 'error', message: 'Could not resolve the component. Check the install console.' })
               setRun({ ...current, runState: 'waitingForInput' })
               runningRef.current = false
               return
@@ -1298,7 +1373,7 @@ export function useInstallRun(options: {
               stepId: step.stepId,
               logDir: current.logDir,
               stepFolder,
-            })
+            }).finally(endInputWait)
             activeResultsPathRef.current = null
             current = mergeLiveMarkers(current, runRef.current)
 
@@ -1376,6 +1451,7 @@ export function useInstallRun(options: {
             step = {
               ...step,
               status,
+              inputWaitMs: inputClock.current.inputWaitMs,
               progress: null,
               stdoutLogPath: result.stdoutPath || streamPaths?.modPath,
               stderrLogPath: result.stderrPath || streamPaths?.componentPath,
@@ -1446,6 +1522,7 @@ export function useInstallRun(options: {
             step = {
               ...step,
               status: 'failed',
+              inputWaitMs: inputClock.current.inputWaitMs,
               progress: null,
               errors: [...step.errors, message],
               resultLines: [],
@@ -1492,6 +1569,7 @@ export function useInstallRun(options: {
     },
     [
       applyStoppedAtCursor,
+      endInputWait,
       gameFolders,
       model.componentsById,
       pushConsoleLine,
@@ -1552,6 +1630,18 @@ export function useInstallRun(options: {
 
   const stop = useCallback(async () => {
     stopRequestedRef.current = true
+    const live = runRef.current
+    const step = live?.steps[live.cursor]
+    if (live && step?.startedAt) {
+      const frozen = {
+        ...step,
+        finishedAt: step.finishedAt ?? new Date(step.waitingSinceMs ?? Date.now()).toISOString(),
+        waitingSinceMs: undefined,
+      }
+      stoppedStep.current = frozen
+      setRun({ ...live, steps: live.steps.map((s, i) => i === live.cursor ? frozen : s) })
+    }
+    setInputPrompt(null)
     pausePendingRef.current = false
     setPausePending(false)
     pausedRef.current = true
@@ -1584,31 +1674,15 @@ export function useInstallRun(options: {
 
   const skipCurrent = useCallback(() => {
     const current = runRef.current ?? ensureIdleRun()
-    if (!current) return
-    if (!canSkipAt(current.steps, current.cursor, current.runState)) return
-
-    const i = current.cursor
-    const step = current.steps[i]
-    if (!step) return
-
-    setSkipping(true)
-    try {
-      const label = `${step.modId} (${step.componentId})`
-      const skipped = skipStep(current, i)
-      const keepState: InstallRunState =
-        current.runState === 'waitingForInput' ? 'stopped' : current.runState
-      const next: InstallRun = withNormalizedCursor({
-        ...skipped,
-        runState: keepState,
-      })
-      setRun(next)
-      setActiveStepId(next.steps[next.cursor]?.stepId ?? null)
-      setInputPrompt(null)
-      appendCommandLine(`Step skipped: ${label}`)
-    } finally {
-      setSkipping(false)
+    if (!current || !canSkipAt(current.steps, current.cursor, current.runState)) return
+    if (current.runState === 'waitingForInput' && runningRef.current) {
+      // Let the active process exit before advancing the cursor.
+      skipAfterStop.current = true
+      void stop()
+      return
     }
-  }, [appendCommandLine, ensureIdleRun, withNormalizedCursor])
+    applyManualSkip(current)
+  }, [applyManualSkip, ensureIdleRun, stop])
 
   const goToPreviousStep = useCallback(async () => {
     const current = runRef.current ?? ensureIdleRun()
@@ -1857,11 +1931,16 @@ export function useInstallRun(options: {
 
   const sendInput = useCallback(async (text: string) => {
     await sendWeiduStdin(text)
-    setInputPrompt(null)
-    setRun((r) =>
-      r && r.runState === 'waitingForInput' ? { ...r, runState: 'running' } : r,
-    )
-  }, [])
+    const inputWaitMs = endInputWait()
+    if (inputWaitMs == null) return
+    setRun((r) => r?.runState === 'waitingForInput' ? {
+      ...r,
+      runState: 'running',
+      steps: r.steps.map((step, i) => i === r.cursor
+        ? { ...step, waitingSinceMs: undefined, inputWaitMs }
+        : step),
+    } : r)
+  }, [endInputWait])
 
   const effectiveSteps = run?.steps ?? planSteps
   const effectiveCursor = run?.cursor ?? nextActionableCursor(planSteps, 0)

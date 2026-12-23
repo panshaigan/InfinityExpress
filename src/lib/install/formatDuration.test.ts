@@ -29,13 +29,13 @@ function step(
 }
 
 describe('isStepDurationLive', () => {
-  it('is true while copying/installing and run is running or waiting for input', () => {
+  it('is true while copying/installing and run is running', () => {
     const active = step({
       status: 'installing',
       startedAt: '2026-01-01T10:00:00.000Z',
     })
     expect(isStepDurationLive(active, 'running')).toBe(true)
-    expect(isStepDurationLive(active, 'waitingForInput')).toBe(true)
+    expect(isStepDurationLive(active, 'waitingForInput')).toBe(false)
     expect(isStepDurationLive(active, 'paused')).toBe(false)
     expect(isStepDurationLive(active, 'stopped')).toBe(false)
   })
@@ -73,21 +73,22 @@ describe('stepDurationLabel', () => {
       '0:00:05',
     )
     expect(
-      stepDurationLabel(active, Date.parse('2026-01-01T10:00:05.000Z'), 'waitingForInput'),
+      stepDurationLabel({ ...active, waitingSinceMs: Date.parse(active.startedAt!) + 5000 },
+        Date.parse('2026-01-01T10:01:05.000Z'), 'waitingForInput'),
     ).toBe('0:00:05')
     expect(stepDurationLabel(active, Date.parse('2026-01-01T10:00:05.000Z'), 'paused')).toBe(
       '0:00:00',
     )
   })
 
-  it('hides duration for failed steps', () => {
+  it('freezes duration for failed steps', () => {
     const failed = step({
       status: 'failed',
       startedAt: '2026-01-01T10:00:00.000Z',
       finishedAt: '2026-01-01T10:00:12.000Z',
     })
     expect(stepDurationLabel(failed, Date.parse('2026-01-01T10:00:12.000Z'), 'failed')).toBe(
-      null,
+      '0:00:12',
     )
   })
 })
@@ -112,7 +113,7 @@ describe('sumStepDurationsMs', () => {
         finishedAt: '2026-01-01T09:00:30.000Z',
       }),
     ]
-    expect(sumStepDurationsMs(steps, now, 'running')).toBe(3000 + 5000)
+    expect(sumStepDurationsMs(steps, now, 'running')).toBe(3000 + 5000 + 30000)
     expect(stepDurationMs(steps[1]!, now, 'running')).toBe(5000)
   })
 })

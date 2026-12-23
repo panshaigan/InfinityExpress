@@ -42,6 +42,10 @@ For checked rows, **Copy grouped** emits one `<mod id="download-id">` wrapper wh
 
 ## Cursor
 
+**Follow install cursor** centers the current row below the sticky header where scroll limits allow. Manual Skip leaves installation halted and sends one reminder after 60 seconds if the cursor and run state are unchanged. During a live input prompt, Skip waits for Stop and rollback before advancing.
+
+The install clocks count active work, including failed attempts until retried. Waiting for console input freezes the clocks and triggers a notification. Answering resumes timing without counting the wait. Prompts and reminders use the standard toast, sound preference, and Windows taskbar badge when unfocused.
+
 `InstallRun.cursor` is the **install cursor**: index of the current package in `steps`.
 
 - Table rows for that step use class `install-cursor` (CSS `--install-cursor`), distinct from selection / keyboard `focused` / row hover.

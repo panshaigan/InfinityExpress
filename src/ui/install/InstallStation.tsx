@@ -385,8 +385,6 @@ export function InstallStation({
     if (prev == null) return
     if (next === 'failed') {
       pushToast({ sound: true, tone: 'error', message: 'Install failed.' })
-    } else if (next === 'waitingForInput') {
-      pushToast({ sound: true, tone: 'success', message: 'Install needs your input.' })
     } else if (next === 'completed') {
       const hasErrors = run?.steps.some((step) => step.status === 'failed')
       pushToast({ sound: true, tone: hasErrors ? 'error' : 'success', message: hasErrors ? 'Installation finished with errors.' : 'Installation finished.' })

@@ -37,38 +37,41 @@ export function formatPlayerDurationMs(ms: number): string {
   return `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 }
 
+type TimedStep = Pick<InstallStep,
+  'status' | 'startedAt' | 'finishedAt' | 'waitingSinceMs' | 'inputWaitMs'
+>
+
 /** True while WeiDU is actively working this step (table/detail tick). */
 export function isStepDurationLive(
-  step: Pick<InstallStep, 'status' | 'startedAt' | 'finishedAt'>,
+  step: TimedStep,
   runState: InstallRunState | null | undefined,
 ): boolean {
   if (!step.startedAt || step.finishedAt) return false
   if (!ACTIVE_STEP_STATUSES.has(step.status)) return false
-  return runState === 'running' || runState === 'waitingForInput'
+  return runState === 'running' && step.waitingSinceMs == null
 }
 
 /**
- * Elapsed ms for an install step; null when not started or failed.
+ * Elapsed ms for an install step; null when not started.
  * Matches {@link stepDurationLabel} so toolbar total equals the sum of row clocks.
  */
 export function stepDurationMs(
-  step: Pick<InstallStep, 'status' | 'startedAt' | 'finishedAt'>,
+  step: TimedStep,
   nowMs: number,
   runState?: InstallRunState | null,
 ): number | null {
-  if (step.status === 'failed') return null
   if (!step.startedAt) return null
   const start = Date.parse(step.startedAt)
   if (!Number.isFinite(start)) return null
   const live = isStepDurationLive(step, runState)
-  const end = step.finishedAt ? Date.parse(step.finishedAt) : live ? nowMs : start
+  const end = step.waitingSinceMs ?? (step.finishedAt ? Date.parse(step.finishedAt) : live ? nowMs : start)
   if (!Number.isFinite(end)) return null
-  return Math.max(0, end - start)
+  return Math.max(0, end - start - (step.inputWaitMs ?? 0))
 }
 
-/** Elapsed label for an install step; null when not started or failed. */
+/** Elapsed label for an install step; null when not started. */
 export function stepDurationLabel(
-  step: Pick<InstallStep, 'status' | 'startedAt' | 'finishedAt'>,
+  step: TimedStep,
   nowMs: number,
   runState?: InstallRunState | null,
 ): string | null {
@@ -77,9 +80,9 @@ export function stepDurationLabel(
   return formatPlayerDurationMs(ms)
 }
 
-/** Sum of step clocks (failed / not-started count as 0). */
+/** Sum of step clocks (not-started count as 0). */
 export function sumStepDurationsMs(
-  steps: readonly Pick<InstallStep, 'status' | 'startedAt' | 'finishedAt'>[],
+  steps: readonly TimedStep[],
   nowMs: number,
   runState?: InstallRunState | null,
 ): number {

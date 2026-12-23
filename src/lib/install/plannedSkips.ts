@@ -29,7 +29,7 @@ export function skipStep(run: InstallRun, index: number): InstallRun {
   const step = run.steps[index]
   if (!step) return run
   const steps = run.steps.slice()
-  steps[index] = { ...step, status: 'skipped', progress: null, finishedAt: new Date().toISOString() }
+  steps[index] = { ...step, status: 'skipped', progress: null, finishedAt: step.finishedAt ?? new Date(step.waitingSinceMs ?? Date.now()).toISOString() }
   return {
     ...run, steps, cursor: index + 1,
     plannedSkipStepIds: run.plannedSkipStepIds?.filter(id => id !== step.stepId),

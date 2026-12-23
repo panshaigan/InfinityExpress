@@ -729,7 +729,7 @@ export function InstallTable({
   }, [applyRange, updateRangeForScroll, visibleRows.length])
 
   const scrollToIndex = useCallback(
-    (index: number) => {
+    (index: number, center = false) => {
       const clamped = Math.max(0, Math.min(index, Math.max(0, visibleRows.length - 1)))
       const container = scrollWrapRef.current
       if (!container) return
@@ -737,7 +737,10 @@ export function InstallTable({
       const rowBottom = rowTop + rowHeight
       const viewTop = container.scrollTop
       const viewBottom = viewTop + container.clientHeight
-      if (rowTop < viewTop) {
+      if (center) {
+        const header = container.querySelector('thead')?.getBoundingClientRect().height ?? 0
+        container.scrollTop = Math.max(0, rowTop - (container.clientHeight - header - rowHeight) / 2)
+      } else if (rowTop < viewTop) {
         container.scrollTop = rowTop
       } else if (rowBottom > viewBottom) {
         container.scrollTop = Math.max(0, rowBottom - container.clientHeight)
@@ -764,19 +767,22 @@ export function InstallTable({
     [],
   )
 
-  useEffect(() => {
-    updateRangeFromContainer()
-  }, [updateRangeFromContainer])
+  const followedIndex = followCursor && cursorStepId && selectedStepId === cursorStepId && selectedComponentId
+    ? visibleIndexByRowKey.get(rowKey(cursorStepId, selectedComponentId))
+    : undefined
 
   useEffect(() => {
+    const refreshViewport = () => {
+      if (followedIndex != null) scrollToIndex(followedIndex, true)
+      else updateRangeFromContainer()
+    }
+    refreshViewport()
     const container = scrollWrapRef.current
     if (!container || typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(() => {
-      updateRangeFromContainer()
-    })
+    const observer = new ResizeObserver(refreshViewport)
     observer.observe(container)
     return () => observer.disconnect()
-  }, [updateRangeFromContainer])
+  }, [followedIndex, scrollToIndex, updateRangeFromContainer])
 
   useEffect(() => {
     if (followCursor) return
@@ -827,9 +833,10 @@ export function InstallTable({
     const selectedIndex = visibleIndexByRowKey.get(key)
     if (selectedIndex == null) return
     pendingFocusKeyRef.current = key
-    scrollToIndex(selectedIndex)
+    if (selectedStepId !== cursorStepId) scrollToIndex(selectedIndex)
     requestAnimationFrame(() => focusPendingRow())
   }, [
+    cursorStepId,
     focusPendingRow,
     followCursor,
     rowKey,
@@ -849,7 +856,7 @@ export function InstallTable({
     const key = rowKey(row.stepId, row.componentId)
     syncedSelectionKeyRef.current = key
     pendingFocusKeyRef.current = key
-    scrollToIndex(idx)
+    scrollToIndex(idx, true)
     requestAnimationFrame(() => focusPendingRow())
   }, [
     cursorStepId,

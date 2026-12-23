@@ -592,6 +592,16 @@ fn classify_line(line: &str) -> Option<&'static str> {
             return Some("inputRequired");
         }
     }
+    // Some mods print a bare choice prompt without a preceding "please".
+    if (lower.starts_with("choose ")
+        || lower.starts_with("select ")
+        || lower.starts_with("enter ")
+        || lower.starts_with("your choice")
+        || lower.starts_with("choice:"))
+        && (lower.contains('?') || lower.contains(':'))
+    {
+        return Some("inputRequired");
+    }
     const ERROR_PHRASES: &[&str] = &[
         "not installed due to errors",
         "stopping installation because of error",
@@ -1880,6 +1890,22 @@ fn read_weidu_log_text(path: &Path) -> std::io::Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn recognizes_component_choices_without_flagging_install_status() {
+        for prompt in [
+            "Choose an option:",
+            "Your choice: ",
+            "Enter a number:",
+            "Select a portrait?",
+        ] {
+            assert_eq!(classify_line(prompt), Some("inputRequired"));
+        }
+        assert_ne!(
+            classify_line("Installing [Choice: Alternative]"),
+            Some("inputRequired")
+        );
+    }
 
     #[test]
     fn output_bursts_are_batched_without_losing_or_reordering_lines() {

@@ -54,6 +54,8 @@ export interface InstallStep {
   status: ComponentRunStatus
   progress?: StepProgress | null
   startedAt?: string
+  inputWaitMs?: number
+  waitingSinceMs?: number
   finishedAt?: string
   warnings: string[]
   errors: string[]
