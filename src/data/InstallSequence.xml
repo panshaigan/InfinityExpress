@@ -1544,7 +1544,7 @@
             <component id="VVEBG2:1" name="Add Common NPC voiceovers" label="Add Common NPC voiceovers" alwaysIf="VVEBG2:0" noDisplay="1" cost="12" />
             <component id="VVEBG2:2" name="Add Minor NPC voiceovers" label="Add Minor NPC voiceovers" alwaysIf="VVEBG2:0" noDisplay="1" cost="12" />
         </mod>
-		<component id="DialogueChoiceAdditions-VVECompatibilityPatch" name="Dialogue Choice Additions: VVE Compatibility Patch" label="VVE compatibility patch" alwaysIf="DialogueChoiceAdditions-Core,vveBG:0" noDisplay="1" complexity="minor" />
+		<component id="DialogueChoiceAdditions-VVECompatibilityPatch" name="Dialogue Choice Additions: VVE Compatibility Patch" label="VVE compatibility patch" alwaysIf="DialogueChoiceAdditions-Core,vveBG:0" noDisplay="1" complexity="minor" modId="DialogueChoiceAdditions" />
 		<mod id="JaheiraRecast" label="Jaheira Recast. Unmute Jaheira in SoD" engine="bg1,eet" recommended="restoration" displayIfNot="IE_focus_dedicated_campaigns">
 			<alternatives label="Choose how she should be recast">
 				<component id="jaheirarecast:0" name="[Choose how she should be recast] Use new SoD Character Sounds" label="Use new SoD character sounds" default="1" complexity="minor" cost="12" />
