@@ -1702,26 +1702,6 @@
 	</base>
 
 	<combat recommended="higherDifficulty">
-		<alternatives label="Remove Backstabbing limits" desc="Makes thiefs more useful at late-game" modId="ZS_CanIStabYou-Mod" recommended="lowerDifficulty">
-			<component id="ZS_CanIStabYou:99" name="Everything can be backstabbed" label="Everything can be backstabbed" modId="ZS_CanIStabYou-Mod" engine="bg,eet,iwd" complexity="moderate" />
-			<component id="ZS_CanIStabYou:106" name="All humanoids can be backstabbed, except humanoid ToB bosses" label="Keep reasonable Backstabbing limits" desc="Humanoids, beholders, minotaurs, dragons and most of the ToB bosses can be backstabbed" modId="ZS_CanIStabYou-Mod" default="1" engine="bg,eet,iwd" recommended="combat" complexity="moderate" cost="62" />
-		</alternatives>
-		<mod id="ZS_CanIStabYou-Mod" label="ZS_CanIStabYou" engine="bg,eet">
-			<component id="ZS_CanIStabYou:102" name="Humanoid ToB bosses can be backstabbed" label="Humanoid ToB bosses can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="13" />
-			<component id="ZS_CanIStabYou:103" name="Yaga-Shura can be backstabbed" label="Yaga-Shura can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
-			<component id="ZS_CanIStabYou:113" name="Abazigal can be backstabbed (human form)" label="Abazigal can be backstabbed (human form)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="13" />
-			<component id="ZS_CanIStabYou:114" name="Abazigal can be backstabbed (dragon form)" label="Abazigal can be backstabbed (dragon form)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
-			<component id="ZS_CanIStabYou:100" name="Beholders can be backstabbed" label="Beholders can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="33" />
-			<component id="ZS_CanIStabYou:104" name="Minotaurs can be backstabbed" label="Minotaurs can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="32" />
-			<component id="ZS_CanIStabYou:201" name="All spectral creatures are immune to backstab" label="All spectral creatures are immune to Backstab" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="44" />
-			<component id="ZS_CanIStabYou:205" name="All golems are immune to backstab" label="All golems are immune to Backstab" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="39" />
-			<component id="ZS_CanIStabYou:300" name="Every creature marked as able to see through invisibility is automatically immune to backstabs (version 2.6+)" label="Every creature marked as able to see through Invisibility is automatically immune to Backstabs (version 2.6+)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="323" />
-			<component id="ZS_CanIStabYou:302" name="Dragons cannot see through invisibility, except Abazigal" label="Dragons cannot see through Invisibility, except Abazigal" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="32" />
-			<component id="ZS_CanIStabYou:308" name="Sendai cannot see through invisibility" label="Sendai cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="13" />
-			<component id="ZS_CanIStabYou:309" name="Balthazar cannot see through invisibility" label="Balthazar cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
-			<component id="ZS_CanIStabYou:310" name="Yaga-Shura cannot see through invisibility" label="Yaga-Shura cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
-			<component id="ZS_CanIStabYou:311" name="Amelyssan cannot see through invisibility" label="Amelyssan cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
-		</mod>
 		<tweaks label="Creature Tweaks" noBranches="1">
 			<component id="HouseTweaks:20" name="House Tweaks: Faster Troll Unconsciousness" label="Faster troll unconsciousness" modId="House-Rule-Tweaks" recommended="combat" engine="bg,iwd,eet" complexity="minor" cost="12" />
 			<component id="METweaks:3150" name="Give Belhifet more reasonable immunities" label="Give belhifet more reasonable immunities" recommended="combat" modId="Olvyn-Tweaks" engine="bg,iwd,eet" complexity="minor" cost="11" />
@@ -1818,6 +1798,26 @@
 				<component id="stratagems:8190" name="Improved Minor Encounters" label="Improved minor encounters" complexity="minor" cost="147" />
 			</mod>
 		</ai>
+		<alternatives label="Remove Backstabbing limits" desc="Makes thiefs more useful at late-game" modId="ZS_CanIStabYou-Mod" recommended="lowerDifficulty">
+			<component id="ZS_CanIStabYou:99" name="Everything can be backstabbed" label="Everything can be backstabbed" modId="ZS_CanIStabYou-Mod" engine="bg,eet,iwd" complexity="moderate" />
+			<component id="ZS_CanIStabYou:106" name="All humanoids can be backstabbed, except humanoid ToB bosses" label="Keep reasonable Backstabbing limits" desc="Humanoids, beholders, minotaurs, dragons and most of the ToB bosses can be backstabbed" modId="ZS_CanIStabYou-Mod" default="1" engine="bg,eet,iwd" recommended="combat" complexity="moderate" cost="62" />
+		</alternatives>
+		<mod id="ZS_CanIStabYou-Mod" label="ZS_CanIStabYou" engine="bg,eet">
+			<component id="ZS_CanIStabYou:102" name="Humanoid ToB bosses can be backstabbed" label="Humanoid ToB bosses can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="13" />
+			<component id="ZS_CanIStabYou:103" name="Yaga-Shura can be backstabbed" label="Yaga-Shura can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
+			<component id="ZS_CanIStabYou:113" name="Abazigal can be backstabbed (human form)" label="Abazigal can be backstabbed (human form)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="13" />
+			<component id="ZS_CanIStabYou:114" name="Abazigal can be backstabbed (dragon form)" label="Abazigal can be backstabbed (dragon form)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
+			<component id="ZS_CanIStabYou:100" name="Beholders can be backstabbed" label="Beholders can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="33" />
+			<component id="ZS_CanIStabYou:104" name="Minotaurs can be backstabbed" label="Minotaurs can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="32" />
+			<component id="ZS_CanIStabYou:201" name="All spectral creatures are immune to backstab" label="All spectral creatures are immune to Backstab" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="44" />
+			<component id="ZS_CanIStabYou:205" name="All golems are immune to backstab" label="All golems are immune to Backstab" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="39" />
+			<component id="ZS_CanIStabYou:300" name="Every creature marked as able to see through invisibility is automatically immune to backstabs (version 2.6+)" label="Every creature marked as able to see through Invisibility is automatically immune to Backstabs (version 2.6+)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="323" />
+			<component id="ZS_CanIStabYou:302" name="Dragons cannot see through invisibility, except Abazigal" label="Dragons cannot see through Invisibility, except Abazigal" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="32" />
+			<component id="ZS_CanIStabYou:308" name="Sendai cannot see through invisibility" label="Sendai cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="13" />
+			<component id="ZS_CanIStabYou:309" name="Balthazar cannot see through invisibility" label="Balthazar cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
+			<component id="ZS_CanIStabYou:310" name="Yaga-Shura cannot see through invisibility" label="Yaga-Shura cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
+			<component id="ZS_CanIStabYou:311" name="Amelyssan cannot see through invisibility" label="Amelyssan cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="12" />
+		</mod>
 		<alternatives label="Move critical hit immunity from helmets to shields">
 			<component id="ForgottenArmament-CritImmunity1" name="Remove Critical Hit Immunity from Difficult Enemies" label="Remove Critical Hit Immunity from Difficult Enemies" modId="forgotten-armament" complexity="minor" recommended="lowerDifficulty" />
 			<component id="ForgottenArmament-CritImmunity2" name="Allow Difficult Enemies to Remain Immune to Critical Hits" label="Allow difficult enemies to remain immune to critical hits" modId="forgotten-armament" complexity="minor" cost="29" recommended="higherDifficulty" />

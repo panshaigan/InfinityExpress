@@ -503,7 +503,7 @@ export const PRESET_GROUPS: PresetGroup[] = [
   {
     id: 'npc',
     label: 'NPC',
-    include: [{ token: 'npc', packages: 'only' }],
+    include: [{ token: 'npc', packages: true }],
   },
   {
     id: 'lowerDifficulty',

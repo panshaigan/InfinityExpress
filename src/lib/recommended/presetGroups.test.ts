@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { PresetGroup } from '../../data/presetCatalog'
+import { PRESET_GROUPS, type PresetGroup } from '../../data/presetCatalog'
 import { parseInstallSequence } from '../xml/parseInstallSequence'
 import { buildRecommendedCatalog } from './catalog'
 import {
@@ -79,6 +79,16 @@ const GROUPS: PresetGroup[] = [
 describe('resolvePresetGroups', () => {
   const { model } = parseInstallSequence(XML)
   const catalog = buildRecommendedCatalog(model, 'eet')
+
+  it('includes the NPC parent and all nested packages in the shipped NPC preset', () => {
+    const groups = resolvePresetGroups(PRESET_GROUPS, catalog, model, new Set(), new Set())
+    const npc = groups.find((group) => group.id === 'npc')
+    expect(npc?.members.map((m) => `${m.kind}:${m.token}`)).toEqual([
+      'recommended:npc',
+      'package:npcExpansions',
+      'package:romances',
+    ])
+  })
 
   it('expands recommended tiles, nested packages, packages-only, and explicit packages', () => {
     const resolved = resolvePresetGroups(GROUPS, catalog, model, new Set(), new Set())
