@@ -7,7 +7,7 @@ Ajantis_BG2,Ajantis for BG2,,minor,NPC,https://github.com/Gibberlings3/Ajantis_B
 Almateria-Restoration-Project,Almateria's Restoration Project,,compilation,Restoration,https://github.com/Spellhold-Studios/Almateria-Restoration-Project,BG2,,,2024-12-03,v10.1,,1231441,Almateria,https://spellhold-studios.github.io/readmes/almateria-restoration-project/readme-arp-english.html
 Angelo,Angelo NPC,,minor,NPC,https://github.com/Gibberlings3/Angelo,BG2,,,2021-09-28,v9,,19416717,"Sister Vigilante, Kulyok",https://gibberlings3.github.io/Documentation/readmes/readme-angelo.html
 Another_Fine_Hell,Another Fine Hell,,medium,Restructure,https://github.com/Gibberlings3/Another_Fine_Hell,BG1,,,2023-09-19,vAlpha_230919,WIP,3014847,jastey,https://gibberlings3.github.io/Documentation/readmes/readme.anotherfinehell.english.txt
-A7-MiscTweaks,Argent's Miscellaneous Tweaks,A77MT,compilation,Tweaks,https://github.com/Argent77/A7-MiscTweaks,PST,,,2026-10-13,v1.3,,15271790,Argent77,-
+A7-MiscTweaks,Argent's Miscellaneous Tweaks,A77MT,compilation,Tweaks,https://github.com/Argent77/A7-MiscTweaks,PST,,,2026-12-04,v1.4,,15585926,Argent77,-
 Arnel-Nalia-Romance-Revision,Arnel's Nalia Romance Revision,,minor,NPC-Expansion,https://github.com/Spellhold-Studios/Arnel-Nalia-Romance-Revision,BG2,,,2024-12-15,v2.0.0,,3091834,Arnel,https://spellhold-studios.github.io/readmes/arnel-nalia-romance-revision/luvnalia-readme-english.html
 arszyk,Arszyk's Wonderful Decay,,medium,Quest/Content,https://downloads.weaselmods.net/download/arszyk,IWD,,,2025-10-25,BETA1.4,,6899795,Lava,-
 Ascalons_Questpack,Ascalon's Questpack,,compilation,Quest/Content,https://github.com/Gitjas/Ascalons_Questpack,BG1,,,2026-07-25,v7.0,,26963241,Ascalon,-
@@ -43,7 +43,7 @@ blizzard-in-baator,Blizzard in Baator,,major,Quest/Content,https://github.com/Ba
 Brages_Redemption,Brage's Redemption,,minor,NPC,https://github.com/Gitjas/Brages_Redemption,BG,,,2026-01-15,v10.1,,9582751,jastey,-
 Bubbs-Spell-Menu-Extended,Bubb's Spell Menu Extended,,medium,UI,https://github.com/Bubb13/Bubbs-Spell-Menu-Extended,BG-IWD,,,2026-05-11,v5.2,,1432756,Bubb,-
 Call-of-the-Lost-Goddess,Call of the Lost Goddess,,major,Quest/Content,https://github.com/AciferBG/Call-of-the-Lost-Goddess,BG2,,,2026-12-03,v3.4,,338370685,Acifer,-
-ZS_CanIStabYou-Mod,Can I Stab You?,,minor,Mechanics,https://github.com/szaumoor/ZS_CanIStabYou-Mod,BG-IWD,,,2026-03-20,1.0.8,,1257741,Kaelyn,-
+ZS_CanIStabYou-Mod,Can I Stab You?,,minor,Mechanics,https://github.com/szaumoor/ZS_CanIStabYou-Mod,BG-IWD,,,2026-12-21,1.0.9,,1133250,Kaelyn,-
 Candlekeep-Revisited,Candlekeep Revisited,,medium,Restructure,https://github.com/TheArtisanBG/Candlekeep-Revisited,BG1,,,2026-04-07,97bb6d3,,6641736,TheArtisan,https://theartisanbg.github.io/The-Artisans-Corner/candlere
 CassiaNPC,Cassia NPC,,minor,NPC,https://github.com/Arvendor/CassiaNPC,IWD,,,2024-01-20,8f9af4c,,4827405,Arvendor,https://forums.beamdog.com/discussion/87511/mod-cassia-npc-for-iwd-ee
 Cernd-Friendship,Cernd Friendship,,minor,NPC-Expansion,https://github.com/Spellhold-Studios/Cernd-Friendship,BG2,,,2024-12-15,v1.4,,1348848,"Kaeloree, Lava",https://spellhold-studios.github.io/readmes/cernd-friendship/cerndfriendship-readme-english.html
@@ -277,12 +277,12 @@ bg-pathfinding-redux,BG Pathfinding Redux,,minor,Base,https://github.com/zach-ho
 bg2-wildmage,Wild Mage additions,,medium,Mechanics,https://github.com/BGforgeNet/bg2-wildmage?tab=readme-ov-file#ironman,BG-IWD,,,2026-03-07,v2.5,,1057286,"JOG, burner1024",
 Grey_The_Dog,Grey the Dog,,minor,NPC,https://github.com/Gibberlings3/Grey_The_Dog,BG,,,2024-11-03,v10,,3844852,"jastey, Rabain",https://gibberlings3.github.io/Documentation/readmes/readme.greythedog.english.txt
 NPC-Bodies,NPC Bodies,,medium,Mechanics,https://github.com/The-Draiken/NPC-Bodies,BG-IWD,,,2026-11-04,V2.2,,2650151,"Gunman, Enigmajazz, TheDraiken",
-SadoEE,SadoEE,,medium,UI,https://github.com/sad0/SadoEE,BG-IWD,,,2026-12-19,v1.0.23,,26385928,johnsad0,
+SadoEE,SadoEE,,medium,UI,https://github.com/sad0/SadoEE,BG-IWD,,,2026-12-22,v1.0.24,,26389128,johnsad0,
 BG1-Style-Portraits,BG1 Style Portraits,,medium,Graphics,https://github.com/panshaigan/BG1-Style-Portraits,BG,,,2026-11-13,v0.9.0,,310848797,shaigan,
-Chronicles-of-the-Sword-Coast,Chronicles of  the Sword Coast,CotSC,major,Quest/Content,https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast,BG,,asset,2026-12-16,v1.7,,67181959,"Hotaru, Mapek",
-morpheus562s-tweaks,Morpheus562's Tweaks,,major,Tweaks,https://gitlab.com/morpheus562/morpheus-tweaks,BG-IWD,,,2026-11-08,3.1,,2284744,Morpheus562,
+Chronicles-of-the-Sword-Coast,Chronicles of  the Sword Coast,CotSC,major,Quest/Content,https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast,BG,,asset,2026-12-23,v1.8,,67182804,"Hotaru, Mapek",
+morpheus562s-tweaks,Morpheus562's Tweaks,,major,Tweaks,https://gitlab.com/morpheus562/morpheus-tweaks,BG-IWD,,,2026-12-18,4.7,,4464714404,Morpheus562,
 S9BGEENPCTweaks,S9 BGEE NPC Tweaks,,minor,Tweaks,https://github.com/smeagolheart/S9BGEENPCTweaks,BG1,,,2026-11-21,v1.2a,,11020565,smeagolheart,
-Continuous_End,Continuous End,,medium,NPC-Expansion,https://github.com/panshaigan/Continuous_End,BG2,main,,2026-09-13,v1.2,,1293545,"11jo,shaigan",
+Continuous_End,Continuous End,,medium,NPC-Expansion,https://github.com/panshaigan/Continuous_End,BG2,main,,2026-12-21,5703261,,1351990,"11jo,shaigan",
 IWDEE-Tweaks-and-Fixes,IWDEE Tweaks and Fixes,,medium,Tweaks,https://github.com/Sauler89/IWDEE-Tweaks-and-Fixes,IWD,,,2026-08-22,v0.4,,4345851,Sauler,
-Chronicles-of-the-Sword-Coast-Crossmod-Pack,Chronicles of the Sword Coast — Crossmod Pack,,minor,NPC-Expansion,https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast-Crossmod-Pack,BG,,,,,,,"Hotaru, Mapek",
+Chronicles-of-the-Sword-Coast-Crossmod-Pack,Chronicles of the Sword Coast — Crossmod Pack,,minor,NPC-Expansion,https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast-Crossmod-Pack,BG,,,2026-12-14,Crossmod-v1.1,,1379832,"Hotaru, Mapek",
 IEX-releases,IEX (Infinity Extender),,major,Base,https://github.com/sad0/IEX-releases,BG-IWD,,asset,,,WIP,,johnsad0,

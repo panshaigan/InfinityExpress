@@ -102,12 +102,12 @@ export function useModAcquireJob(args: {
     codename: string,
     diskStatus: WorkingMod['diskStatus'],
     remote?: { version: string; release: string },
-  ) => void
+  ) => void | Promise<void>
   applyAcquireSuccess: (
     codename: string,
     overlays: { version: string; release: string; sizeBytes: number | null },
     meta?: { author?: string | null },
-  ) => void
+  ) => void | Promise<void>
   refreshDiskStatus: () => Promise<void>
   clearSelection?: (codename: string) => void
   onMissingDownloadDir?: () => void
@@ -345,7 +345,7 @@ export function useModAcquireJob(args: {
             )
             updated += 1
           } else {
-            patchDiskStatus(mod.codename, 'present', remote)
+            await patchDiskStatus(mod.codename, 'present', remote)
             setEntry(mod.codename, 'up_to_date', `Up to date (${remote.version})`)
             upToDate += 1
           }
@@ -494,6 +494,7 @@ export function useModAcquireJob(args: {
       }))
       setEntry(mod.codename, 'running', 'Starting…')
 
+      let acquired = false
       try {
         let pending = nextPending.get(mod.codename)
         if (!pending) {
@@ -531,15 +532,15 @@ export function useModAcquireJob(args: {
           githubToken: token || null,
         })
 
-        if (cancelRef.current) {
-          // Acquire finished just as cancel was requested — keep success.
-        }
+        // Keep the completed download even if cancelled or the catalog write fails.
+        acquired = true
+        nextPending.delete(mod.codename)
 
         const sizeBytes =
           result.sizeBytes ??
           acquireSize(mod, pending).sizeBytes
 
-        applyAcquireSuccess(
+        await applyAcquireSuccess(
           mod.codename,
           {
             version: pending.version,
@@ -548,7 +549,6 @@ export function useModAcquireJob(args: {
           },
           { author: pending.owner },
         )
-        nextPending.delete(mod.codename)
         clearSelectionRef.current?.(mod.codename)
 
         if (wasUpdate) {
@@ -559,7 +559,7 @@ export function useModAcquireJob(args: {
           setEntry(mod.codename, 'ok', pending.version)
         }
       } catch (err) {
-        if (cancelRef.current || isCancelledError(err)) {
+        if (!acquired && (cancelRef.current || isCancelledError(err))) {
           setEntry(mod.codename, 'skipped', 'Cancelled')
           patchDiskStatus(
             mod.codename,
@@ -569,11 +569,8 @@ export function useModAcquireJob(args: {
         }
         failed += 1
         const message = err instanceof Error ? err.message : String(err)
-        setEntry(mod.codename, 'failed', message)
-        patchDiskStatus(
-          mod.codename,
-          wasUpdate ? 'update_available' : 'not_present',
-        )
+        setEntry(mod.codename, 'failed', acquired ? `Downloaded, but catalog save failed. ${message}` : message)
+        patchDiskStatus(mod.codename, acquired ? 'present' : wasUpdate ? 'update_available' : 'not_present')
       }
 
       setJob((prev) => ({ ...prev, doneCount: prev.doneCount + 1 }))

@@ -1,4 +1,4 @@
-import { modsCsv, replaceModsCsv } from '../catalogSources'
+import { modsByCodename, modsCsv, replaceModsCsv } from '../catalogSources'
 import { MODS_CSV_HEADER, serializeModRow } from './exportModsCsv'
 import { parseCsvLine, type ModInfo } from './loadMods'
 
@@ -33,6 +33,17 @@ export function patchModsCsv(source: string, remove: readonly string[], mod?: Mo
   if (pending.size) throw new Error('Mod no longer exists in mods.csv.')
   if (row && !remove.length) result.splice(result.length - Number(source.endsWith(newline)), 0, row)
   return result.join(newline)
+}
+
+/** A batch can span several CSV revisions. Only merge into an unchanged target row. */
+export async function saveModMetadata(original: ModInfo, changes: Partial<Pick<ModInfo, 'version' | 'release' | 'sizeBytes' | 'author'>>) {
+  const current = modsByCodename.get(original.codename)
+  if (!current || serializeModRow(current) !== serializeModRow(original)) {
+    throw new Error(`mods.csv changed for ${original.codename}. Review the latest data and retry.`)
+  }
+  const updated = { ...current, ...changes }
+  if (serializeModRow(updated) === serializeModRow(current)) return
+  await saveModsCsv(modsCsv, [current.codename], updated)
 }
 
 export async function saveModsCsv(expected: string, remove: readonly string[], mod?: ModInfo) {

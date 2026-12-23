@@ -20,7 +20,7 @@ With `npm run dev` or `npm run tauri:dev` on localhost, saving either data file 
 
 To add or delete catalog rows, enable developer mode by Ctrl/Cmd+clicking **shaigan** in About. The Mods editor adds, edits, renames and deletes rows directly in `src/data/mods.csv`. Review the Git diff before committing. Deleting a mod also removes its components from InstallSequence.xml and requests removal of downloaded files on desktop. Removing files from disk alone keeps the row. Check XML references manually when renaming a mod. The component browser is read-only and project checkboxes only change project state.
 
-Development ignores the old local catalog and keeps download metadata in memory. Release and demo builds retain their existing profile storage. Recovery snapshots are still kept.
+Development ignores the old local catalog. Successful downloads and updates save version, release date, size and any missing author to `src/data/mods.csv`. Checking for updates can refresh the release date for an installed version, but finding a newer version leaves the row unchanged until download succeeds. Release and demo builds retain their existing profile storage. Recovery snapshots are still kept.
 
 ## Requirements
 

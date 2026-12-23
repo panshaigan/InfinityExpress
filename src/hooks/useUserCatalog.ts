@@ -4,7 +4,7 @@ import { isDesktopApp } from '../lib/desktop/fsDialogs'
 import { modsByCodename as initialBase, modsCsv, useModsBase } from '../lib/catalogSources'
 import { useDeveloperMode } from '../ui/developerModeContext'
 import { editsSourceCatalog } from '../lib/runtime'
-import { saveModsCsv } from '../lib/mods/sourceCatalog'
+import { saveModMetadata, saveModsCsv } from '../lib/mods/sourceCatalog'
 import {
   applyDiskPresence,
   clearDiskPresence,
@@ -133,21 +133,25 @@ export function useUserCatalog() {
       diskStatus: DiskStatus,
       remote?: { version: string; release: string },
     ) => {
+      const base = modsByCodename.get(codename)
+      const release = remote?.release.trim()
       setStore((prev) => {
         const mod = prev.mods.find((m) => m.codename === codename)
         if (!mod) return prev
-        const release = remote?.release.trim()
         const next = patchWorkingMod(prev, codename, {
           diskStatus,
-          ...(release && remote?.version === (mod.overlays.version ?? mod.version)
+          ...(!editsSourceCatalog && release && remote?.version === (mod.overlays.version ?? mod.version)
             ? { overlays: { release } }
             : {}),
         })
         writeUserCatalogStore(next)
         return next
       })
+      if (editsSourceCatalog && base && release && remote?.version === base.version) {
+        return saveModMetadata(base, { release })
+      }
     },
-    [],
+    [modsByCodename],
   )
 
   const applyAcquireSuccess = useCallback(
@@ -160,6 +164,18 @@ export function useUserCatalog() {
       },
       meta?: { author?: string | null },
     ) => {
+      const authorHint = meta?.author?.trim() ?? ''
+      if (editsSourceCatalog) {
+        const base = modsByCodename.get(codename)
+        if (!base) return
+        setDiskStatus(codename, 'present')
+        return saveModMetadata(base, {
+          version: overlays.version || base.version,
+          release: overlays.release || base.release,
+          sizeBytes: overlays.sizeBytes ?? base.sizeBytes,
+          author: base.author || authorHint,
+        })
+      }
       setStore((prev) => {
         const mod = prev.mods.find((m) => m.codename === codename)
         if (!mod) return prev
@@ -169,7 +185,6 @@ export function useUserCatalog() {
           release: overlays.release,
           sizeBytes: overlays.sizeBytes,
         }
-        const authorHint = meta?.author?.trim() ?? ''
         const next = patchWorkingMod(prev, codename, {
           diskStatus: 'present',
           overlays: merged,
@@ -181,7 +196,7 @@ export function useUserCatalog() {
         return next
       })
     },
-    [],
+    [modsByCodename, setDiskStatus],
   )
 
   const removeFromDisk = useCallback(

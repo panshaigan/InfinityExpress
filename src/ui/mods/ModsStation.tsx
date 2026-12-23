@@ -68,12 +68,12 @@ interface Props {
     codename: string,
     status: WorkingMod['diskStatus'],
     remote?: { version: string; release: string },
-  ) => void
+  ) => void | Promise<void>
   onApplyAcquireSuccess: (
     codename: string,
     overlays: { version: string; release: string; sizeBytes: number | null },
     meta?: { author?: string | null },
-  ) => void
+  ) => void | Promise<void>
   onRefreshDiskStatus: () => Promise<void>
   onRemoveFromDisk: (
     codenames: string[],
