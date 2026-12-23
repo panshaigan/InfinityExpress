@@ -375,10 +375,6 @@
 					<component id="CotSC:24" name="QC: Coran's Old Flame" label="Coran's Old Flame" cost="16" />
 					<component id="CotSC:25" name="QC: Safana the Pirate" label="Safana the Pirate" cost="13" />
 					<component id="CotSC:26" name="QC: Quentin the Traveler" label="Quentin the Traveler" cost="20" />
-					<component id="CotSC:27" name="QC: Harder Durlag's Tower - READ README!" label="Harder Durlag's Tower" recommended="higherDifficulty" cost="18" />
-					<component id="CotSC:28" name="QC: Richer Wildernesses - READ README!" label="Richer Wildernesses" recommended="higherDifficulty" cost="16" />
-					<component id="CotSC:29" name="QC: Harder Undercity - READ README!" label="Harder Undercity" recommended="higherDifficulty" cost="17" />
-					<component id="CotSC:30" name="QC: Lich in Candlekeep Catacombs - READ README!" label="Lich in Candlekeep Catacombs" recommended="higherDifficulty" cost="17" />
 				</mod>
 			</quest>
 			<items label="Items" unfolded="1">
@@ -439,7 +435,7 @@
 				</mod>
 			</quest>
 			<restructure label="Restructure">
-				<mod id="Another_Fine_Hell" label="Another Fine Hell" recommended="extended" displayIfNot="Reflections_of_Destiny:200|Reflections_of_Destiny:220|Reflections_of_Destiny:230|Reflections_of_Destiny:240"  groupWith="sodRewrite" unfolded="1">
+				<mod id="Another_Fine_Hell" label="Another Fine Hell" displayIfNot="Reflections_of_Destiny:200|Reflections_of_Destiny:220|Reflections_of_Destiny:230|Reflections_of_Destiny:240" groupWith="sodRewrite" unfolded="1">
 					<component id="C#AnotherFineHell-Main" name="Another Fine Hell - Optional Ending for SoD and BGII Closure" label="Another Fine Hell - optional ending for SoD" core="1" complexity="minor" cost="14" />
 					<component id="C#AnotherFineHell-Extended" name="Get the Hells Out - Quest Option with Extended BGII Content" label="Get the Hells Out - Quest Option" complexity="minor" cost="7" />
 					<component id="C#AnotherFineHell-ImoensChest" name="PC's and Imoen's chest in Palace should have their content" label="PC's and Imoen's Chest in the Palace should keep their content" alwaysIf="C#AnotherFineHell-Main" noDisplay="1" complexity="minor" cost="5" />
@@ -1223,9 +1219,6 @@
 	<mechanics engine="bg,eet,iwd">
 		<warriors label="Warriors" desc="Fighter/ranger/paladin/monk">
 			<fighter label="Fighter">
-				<wizardSlayer label="Wizard Slayer">
-					<component id="METweaks:1600" name="Increase Wizard Slayer Magic Resistance" label="Increase Magic Resistance" modId="Olvyn-Tweaks" recommended="lowerDifficulty" desc="Gain 5% Magic Resistance per level rather than 1%" complexity="minor" cost="9" />
-				</wizardSlayer>
 				<component id="Morpheus562sKitpackDeathKnight" name="Install Death Knight Kit" label="Add kit: Death Knight" modId="morpheus562s-kitpack" recommended="mechanics" complexity="minor" cost="25" />
 				<component id="Morpheus562sKitpackShieldBreaker" name="Install Shield Breaker Kit" label="Add kit: Shield Breaker" modId="morpheus562s-kitpack" complexity="minor" cost="33" recommended="mechanics" />
 			</fighter>
@@ -1762,6 +1755,10 @@
 				<component id="stratagems:7230" name="Tougher chapter-five end battle" label="Tougher chapter-five end battle" complexity="minor" cost="53" />
 				<component id="stratagems:7250" name="Improved final battle" label="Improved final battle" complexity="minor" cost="73" />
 				<component id="stratagems:7900" name="Improved minor encounters" label="Improved minor encounters" complexity="minor" cost="106" />
+				<!--component id="CotSC:27" name="QC: Harder Durlag's Tower - READ README!" label="Harder Durlag's Tower" modId="Chronicles-of-the-Sword-Coast" recommended="higherDifficulty" cost="18" />
+				<component id="CotSC:28" name="QC: Richer Wildernesses - READ README!" label="Richer Wildernesses" modId="Chronicles-of-the-Sword-Coast" recommended="higherDifficulty" cost="16" />
+				<component id="CotSC:29" name="QC: Harder Undercity - READ README!" label="Harder Undercity" modId="Chronicles-of-the-Sword-Coast" recommended="higherDifficulty" cost="17" />
+				<component id="CotSC:30" name="QC: Lich in Candlekeep Catacombs - READ README!" label="Lich in Candlekeep Catacombs" modId="Chronicles-of-the-Sword-Coast" recommended="higherDifficulty" cost="17" /-->
 			</mod>
 			<mod id="SwordCoastStratagems" label="BG2 Encounters" engine="bg2,eet" recommended="higherDifficulty" package="encounters" displayIfNot="IE_focus_dedicated_campaigns">
 				<component id="stratagems:6500" name="Improved golems" label="Improved golems" complexity="minor" cost="426" />
@@ -1848,7 +1845,7 @@
 			<items>
 				<update>
 					<component id="ForgottenArmament-AxeDmgType" name="Update Axes to Deal Crushing or Slashing Damage" label="Update axes to deal crushing or slashing damage" modId="forgotten-armament" recommended="lowerDifficulty" complexity="minor" />
-					<component id="ForgottenArmament-SSwordDmgType" name="Update Short Swords to Deal Piercing or Slashing Damage" label="Update short wsords to deal piercing or slashing damage" modId="forgotten-armament" />
+					<component id="ForgottenArmament-SSwordDmgType" name="Update Short Swords to Deal Piercing or Slashing Damage" label="Update short swords to deal piercing or slashing damage" modId="forgotten-armament" />
 					<alternatives label="Update Wands to X Uses Per Day">
 						<component id="ForgottenArmament-Wand1" name="One Use Per Day" label="1" modId="forgotten-armament" complexity="minor" />
 						<component id="ForgottenArmament-Wand2" name="One Use Per Day" label="2" modId="forgotten-armament" complexity="minor" />
@@ -1889,7 +1886,7 @@
 		<warriors label="Warriors" desc="Fighter/ranger/paladin/monk">
 			<fighter label="Fighter">
 				<wizardSlayer label="Wizard Slayer">
-					<component id="SkillsAndAbilitiesDI1" name="Wizard Slayer Kit Enhancements" label="Enhancements" displayIf="EEex:1|IEX-Core" modId="skills-and-abilities" desc="Adds Detect Illusions (Set at 100) to the Wizard Slayer. Additionally, each successful hit the Wizard Slayer inflicts on an enemy will bestow a 10% cumulative chance of spell failure on the target and has a 25% chance of casting dispel magic at level 30 on the target. These strikes will bypass protections such as Protection from Normal Weapons, Protection from Magical Weapons, Mantle, Improved Mantle, and Absolute Immunity." recommended="mechanics" complexity="minor" cost="39" />
+					<component id="SkillsAndAbilitiesDI1" name="Wizard Slayer Kit Enhancements" label="Wizard Slayer Enhancements" displayIf="EEex:1|IEX-Core" modId="skills-and-abilities" desc="Adds Detect Illusions (Set at 100) to the Wizard Slayer. Additionally, each successful hit the Wizard Slayer inflicts on an enemy will bestow a 10% cumulative chance of spell failure on the target and has a 25% chance of casting dispel magic at level 30 on the target. These strikes will bypass protections such as Protection from Normal Weapons, Protection from Magical Weapons, Mantle, Improved Mantle, and Absolute Immunity." recommended="mechanics" complexity="minor" cost="39" />
 				</wizardSlayer>
 				<component id="SkillsAndAbilitiesFighter" name="Add New Fighter Abilities" label="Add new abilities" modId="skills-and-abilities" desc="1st level - Second Wind (Once per day, heal 1d10 + fighter level); 9th level - Indomitable (increase saving throws). HLA: increase thac0 and damage" complexity="minor" cost="259" recommended="extended" />
 				<component id="atweaks:201" name="Instant casting for warrior innates" label="Instant casting for warrior innates" recommended="vanillaPlus" modId="aTweaks" complexity="minor" cost="14" />

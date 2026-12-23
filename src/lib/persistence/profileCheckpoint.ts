@@ -32,9 +32,10 @@ export async function createProfileCheckpoint(reason: 'release' | 'update' | 're
   })
 }
 
-export async function prepareSavedProfile(): Promise<void> {
+export async function prepareSavedProfile(onBackupStart?: () => void): Promise<void> {
   const release = await contentRevision(JSON.stringify([APP_VERSION, xml, csv]))
   if (localStorage.getItem(RELEASE_KEY) !== release) {
+    if (isDesktopApp()) onBackupStart?.()
     await createProfileCheckpoint('release')
     // Commit the marker only after the immutable catalog is safely stored too.
     await prepareCatalogSnapshot(xml)

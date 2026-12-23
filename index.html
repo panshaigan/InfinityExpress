@@ -4,15 +4,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>iNfinity eXpress</title>
+    <style>
+      body { margin: 0; background: #1a1510; }
+      #startup {
+        height: 100vh;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 12px;
+        color: #f3e6d4;
+        font: 16px "Segoe UI", sans-serif;
+      }
+      #startup strong { font: bold 26px "Palatino Linotype", serif; }
+      #startup progress { accent-color: #d4a84e; }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="startup">
+        <strong>iNfinity eXpress</strong>
+        <progress aria-labelledby="startup-status"></progress>
+        <span id="startup-status" role="status">Loading…</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

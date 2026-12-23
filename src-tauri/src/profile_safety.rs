@@ -1,6 +1,6 @@
 //! Immutable component catalogs and pre-migration/pre-update recovery checkpoints.
 use std::fs;
-use std::io::Write;
+use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use tauri::Manager;
 
@@ -92,7 +92,13 @@ fn checkpoint(root: &Path, snapshot: &str) -> Result<String, String> {
         .suffix(".json")
         .tempfile_in(backup_dir)
         .map_err(|e| e.to_string())?;
-    serde_json::to_writer_pretty(&mut file, &value).map_err(|e| e.to_string())?;
+    // Escaping archived XML produces many small writes. Flush before syncing
+    // so a failed final write cannot be mistaken for a complete checkpoint.
+    {
+        let mut writer = BufWriter::with_capacity(256 * 1024, &mut file);
+        serde_json::to_writer_pretty(&mut writer, &value).map_err(|e| e.to_string())?;
+        writer.flush().map_err(|e| e.to_string())?;
+    }
     file.as_file().sync_all().map_err(|e| e.to_string())?;
     let (_, path) = file.keep().map_err(|e| e.to_string())?;
     Ok(path.to_string_lossy().into_owned())
@@ -176,14 +182,15 @@ mod tests {
     fn checkpoints_are_unique_and_include_previous_catalogs_and_raw_entries() {
         let root = tempfile::tempdir().unwrap();
         let revision = "b".repeat(64);
-        save_catalog(root.path(), &revision, "old XML").unwrap();
+        let xml = "<mod name=\"old\" />\n".repeat(20_000);
+        save_catalog(root.path(), &revision, &xml).unwrap();
         let snapshot = r#"{"version":1,"entries":{"infinity-express.projects-v1":"raw bytes"},"modsCsv":"new CSV"}"#;
         let first = checkpoint(root.path(), snapshot).unwrap();
         let second = checkpoint(root.path(), snapshot).unwrap();
         assert_ne!(first, second);
         let value: serde_json::Value =
             serde_json::from_str(&fs::read_to_string(first).unwrap()).unwrap();
-        assert_eq!(value["catalogs"][revision], "old XML");
+        assert_eq!(value["catalogs"][revision], xml);
         assert_eq!(
             value["entries"]["infinity-express.projects-v1"],
             "raw bytes"

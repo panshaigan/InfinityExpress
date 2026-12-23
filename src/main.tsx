@@ -35,7 +35,11 @@ async function seedBundledWeiduPath(): Promise<void> {
 
 void applyFreshInstallEnvFlagIfRequested().then(async (wiped) => {
   if (wiped) return
-  await prepareSavedProfile()
+  const status = document.getElementById('startup-status')
+  await prepareSavedProfile(() => {
+    if (status) status.textContent = 'Backing up your profile…'
+  })
+  if (status) status.textContent = 'Opening the app…'
   // Validate before App's bootstrap migrations or catalog merge can write anything.
   readProjectIndex()
   readSelectionPresetsStore()
