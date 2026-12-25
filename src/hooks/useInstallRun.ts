@@ -1418,6 +1418,9 @@ export function useInstallRun(options: {
               weiduOutputIndicatesSuccessfullyInstalled(highlightLines)
 
             const status = resolveWeiduStepStatus({
+              modId: step.modId,
+              weiduNumber,
+              diagnostics: result.diagnostics,
               timedOut: result.timedOut,
               exitCode: result.exitCode,
               logVerified: result.logVerified,
@@ -1426,10 +1429,9 @@ export function useInstallRun(options: {
             })
 
             const warnings = [...step.warnings]
-            if (status !== 'skipped' && result.exitCode === 3) {
+            if (status === 'succeededWithWarnings' && result.exitCode === 3) {
               warnings.push('Installed with warnings (exit code 3)')
             } else if (
-              status !== 'skipped' &&
               !result.logVerified &&
               status === 'succeededWithWarnings'
             ) {
@@ -1492,8 +1494,7 @@ export function useInstallRun(options: {
               i,
               step,
               haltOnFail,
-              status !== 'failed' &&
-                status !== 'skipped' &&
+              status === 'succeededWithWarnings' &&
                 result.exitCode === 3 &&
                 pauseOnWarningsRef.current
                 ? 'Paused after installed with warnings (exit code 3)'

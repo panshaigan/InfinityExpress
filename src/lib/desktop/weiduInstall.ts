@@ -39,6 +39,8 @@ export interface StepResult {
   stderrPath: string
   debugPath: string | null
   logVerified: boolean
+  /** Current process stdout and stderr. Null if capture was incomplete. */
+  diagnostics?: string[] | null
   timedOut: boolean
   cancelled: boolean
   /** WeiDU child wall time from spawn-wait through process exit. */

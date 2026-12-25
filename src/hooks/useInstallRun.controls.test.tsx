@@ -236,6 +236,20 @@ describe('install controller lifecycle', () => {
     expect(runWeiduStep).toHaveBeenCalledTimes(2)
   })
 
+  it('continues past expected warnings even with pause on warnings enabled', async () => {
+    const cosmetic = parseInstallSequence(`<installSequence><base><mod id="EE_Cosmetic_Item_Enhancement">
+      <component id="fixture:0" label="First" /><component id="fixture:1" label="Second" />
+    </mod></base></installSequence>`)
+    mount({ model: cosmetic.model, pauseOnWarnings: true })
+    vi.mocked(runWeiduStep).mockResolvedValueOnce({
+      ...success, exitCode: 3, diagnostics: ['WARNING: no effects added to sw2h18.itm for '],
+    })
+    await launch(() => current.start())
+    expect(current.run?.runState).toBe('completed')
+    expect(current.run?.steps[0]).toMatchObject({ status: 'succeeded', warnings: [] })
+    expect(runWeiduStep).toHaveBeenCalledTimes(2)
+  })
+
   it('pauses after a warning when requested and resumes at the next component', async () => {
     mount({ pauseOnWarnings: true })
     vi.mocked(runWeiduStep).mockResolvedValueOnce({ ...success, exitCode: 3 })

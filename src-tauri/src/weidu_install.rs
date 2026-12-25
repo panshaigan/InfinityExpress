@@ -111,6 +111,7 @@ pub struct StepResult {
     pub stderr_path: String,
     pub debug_path: Option<String>,
     pub log_verified: bool,
+    pub diagnostics: Option<Vec<String>>,
     pub timed_out: bool,
     pub cancelled: bool,
     pub duration_ms: u64,
@@ -755,6 +756,26 @@ fn dispatch_output(receiver: mpsc::Receiver<String>, mut emit: impl FnMut(Vec<St
     }
 }
 
+// Keep only distinct diagnostic lines from this invocation. An incomplete
+// capture must never allow an exit-3 result to be treated as clean.
+fn capture_diagnostic(diagnostics: &mut Option<Vec<String>>, line: &str) {
+    let Some(lines) = diagnostics.as_mut() else {
+        return;
+    };
+    let line = line.trim();
+    let lower = line.to_ascii_lowercase();
+    if lower.starts_with("installed with warnings") {
+        return;
+    }
+    if lower.contains("warning") || lower.contains("error") || lower.contains("failed to install") {
+        if line.len() > 4096 || lines.len() >= 32 {
+            *diagnostics = None;
+        } else if !lines.iter().any(|existing| existing == line) {
+            lines.push(line.to_owned());
+        }
+    }
+}
+
 fn stream_pipe(
     reader: impl BufRead + Send + 'static,
     stream: &'static str,
@@ -762,7 +783,7 @@ fn stream_pipe(
     run_log: PathBuf,
     cancel: Arc<AtomicBool>,
     app: AppHandle,
-) -> thread::JoinHandle<()> {
+) -> thread::JoinHandle<Option<Vec<String>>> {
     thread::spawn(move || {
         let (sender, receiver) = mpsc::sync_channel(256);
         let dispatcher = thread::spawn(move || {
@@ -794,17 +815,22 @@ fn stream_pipe(
         };
         let mut step_file = open_log(&step_log);
         let mut run_file = open_log(&run_log);
+        let mut diagnostics = Some(Vec::new());
         for line in reader.lines() {
             let line = match line {
                 Ok(line) => line,
                 // Match the existing handling of non-UTF-8 WeiDU lines while
                 // continuing to drain the pipe. Other I/O errors end the reader.
-                Err(error) if error.kind() == std::io::ErrorKind::InvalidData => continue,
-                Err(_) => break,
+                Err(error) if error.kind() == std::io::ErrorKind::InvalidData => {
+                    diagnostics = None;
+                    continue;
+                }
+                Err(_) => return None,
             };
             if cancel.load(Ordering::SeqCst) {
-                break;
+                return None;
             }
+            capture_diagnostic(&mut diagnostics, &line);
             let nl = format!("{line}\n");
             if let Some(file) = step_file.as_mut() {
                 let _ = file.write_all(nl.as_bytes());
@@ -813,11 +839,12 @@ fn stream_pipe(
                 let _ = file.write_all(nl.as_bytes());
             }
             if sender.send(line).is_err() {
-                break;
+                return None;
             }
         }
         drop(sender);
         let _ = dispatcher.join();
+        diagnostics
     })
 }
 
@@ -1009,11 +1036,22 @@ fn run_weidu_step_blocking(
     };
     let duration_ms = start.elapsed().as_millis() as u64;
 
-    if !cancelled && !timed_out {
+    let diagnostics = if !cancelled && !timed_out {
+        let mut lines = Some(Vec::new());
         for pipe in pipes {
-            let _ = pipe.join();
+            match pipe.join() {
+                Ok(Some(batch)) => {
+                    if let Some(all) = &mut lines {
+                        all.extend(batch);
+                    }
+                }
+                _ => lines = None,
+            }
         }
-    }
+        lines
+    } else {
+        None
+    };
 
     let debug_src = find_debug_file(&tp2);
     let debug_path = debug_src.as_ref().map(|src| {
@@ -1047,6 +1085,7 @@ fn run_weidu_step_blocking(
         stderr_path: stderr_path.to_string_lossy().into_owned(),
         debug_path,
         log_verified,
+        diagnostics,
         timed_out,
         cancelled,
         duration_ms,
@@ -1890,6 +1929,29 @@ fn read_weidu_log_text(path: &Path) -> std::io::Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn captures_diagnostics_without_install_summary() {
+        let mut lines = Some(Vec::new());
+        for line in [
+            "Installing [Component]",
+            " WARNING EET_NPC_TRANSITION: missing file ",
+            "WARNING: unexpected",
+            "WARNING: unexpected",
+            "Continuing despite error",
+            "INSTALLED WITH WARNINGS     [Component]",
+        ] {
+            capture_diagnostic(&mut lines, line);
+        }
+        assert_eq!(
+            lines.unwrap(),
+            [
+                "WARNING EET_NPC_TRANSITION: missing file",
+                "WARNING: unexpected",
+                "Continuing despite error",
+            ]
+        );
+    }
 
     #[test]
     fn recognizes_component_choices_without_flagging_install_status() {
