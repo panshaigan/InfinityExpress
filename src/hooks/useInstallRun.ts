@@ -535,10 +535,15 @@ export function useInstallRun(options: {
         if (portraitHeading && portraitPrompt.test(prompt)) return
         const answerPortrait = portraitHeading && choicePrompt.test(prompt)
         portraitHeading = false
-        if (answerPortrait) {
+        const run = runRef.current
+        const keepItems = run?.steps[run.cursor]?.componentId.toLowerCase() === 'randomiser:1300'
+          && prompt.toLowerCase().includes('do you wish to leave these items where they are?')
+        if (answerPortrait || keepItems) {
           const stepId = activeStepIdRef.current
-          void sendWeiduStdin('1').then(
-            () => pushConsoleLine('[info] Vienxay:0 — selected default portrait (1).'),
+          void sendWeiduStdin(keepItems ? 'y' : '1').then(
+            () => pushConsoleLine(keepItems
+              ? '[info] Randomiser:1300 — left items used by other mods in place (y).'
+              : '[info] Vienxay:0 — selected default portrait (1).'),
             () => {
               if (activeStepIdRef.current === stepId && runRef.current?.runState === 'running') {
                 showPrompt(ev.prompt)

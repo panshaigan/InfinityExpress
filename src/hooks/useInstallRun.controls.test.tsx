@@ -274,6 +274,32 @@ describe('install controller lifecycle', () => {
     expect(runWeiduStep).not.toHaveBeenCalled()
   })
 
+  it.each([1300, 1100])('only keeps shared items automatically in Mode 2 (randomiser:%i)', async (number) => {
+    const id = 'randomiser:' + number
+    const { model } = parseInstallSequence(`<installSequence><base><mod id="Download">
+      <component id="${id}" label="Randomise items" />
+    </mod></base></installSequence>`)
+    vi.mocked(listWeiduComponents).mockResolvedValue([{ index: 0, number, name: 'Randomise items', label: [] }])
+    mount({ model, selectedIds: new Set([id]) })
+    const first = holdNextStep()
+    await launch(() => current.start())
+    await waitFor(() => expect(runWeiduStep).toHaveBeenCalledTimes(1))
+    const prompt = 'One or more mods are installed which uses items that are randomised by this mod. '
+      + 'Do you wish to leave these items where they are? Please answer [y]es or [n]o.'
+    await act(async () => { emit({ kind: 'inputRequired', prompt }) })
+    if (number === 1300) {
+      expect(sendWeiduStdin).toHaveBeenCalledExactlyOnceWith('y')
+      expect(current.run?.runState).toBe('running')
+      expect(current.inputPrompt).toBeNull()
+      act(() => emit({ kind: 'inputRequired', prompt: 'Do you want to continue?' }))
+      expect(sendWeiduStdin).toHaveBeenCalledTimes(1)
+    } else {
+      expect(sendWeiduStdin).not.toHaveBeenCalled()
+    }
+    expect(current.run?.runState).toBe('waitingForInput')
+    await act(async () => { await current.sendInput('y'); first.resolve(success); await tasks[0] })
+  })
+
   it('answers only the Vienxay:0 portrait menu, even across output batches', async () => {
     const vienxay = parseInstallSequence(`<installSequence><base><mod id="Download">
       <component id="Vienxay:0" label="Vienxay" />

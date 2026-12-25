@@ -9,7 +9,13 @@ export type OutputClassification =
   | 'finished'
 
 const CHOICE_WORDS = ['choice', 'choose']
-const CHOICE_PHRASES = ['do you want', 'would you like', 'please enter', 'press any key']
+const CHOICE_PHRASES = [
+  'do you want',
+  'do you wish to leave these items where they are?',
+  'would you like',
+  'please enter',
+  'press any key',
+]
 const WARNING_PHRASES = [
   'installed with warnings',
   'warning:',

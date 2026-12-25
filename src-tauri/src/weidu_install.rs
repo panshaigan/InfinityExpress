@@ -579,6 +579,7 @@ fn classify_line(line: &str) -> Option<&'static str> {
     }
     const CHOICE_PHRASES: &[&str] = &[
         "do you want",
+        "do you wish to leave these items where they are?",
         "would you like",
         "please enter",
         "please choose",
@@ -1960,6 +1961,7 @@ mod tests {
             "Your choice: ",
             "Enter a number:",
             "Select a portrait?",
+            "Do you wish to leave these items where they are? Please answer [y]es or [n]o.",
         ] {
             assert_eq!(classify_line(prompt), Some("inputRequired"));
         }
