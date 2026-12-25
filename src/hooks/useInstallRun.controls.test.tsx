@@ -282,14 +282,22 @@ describe('install controller lifecycle', () => {
     const first = holdNextStep()
     await launch(() => current.start())
     await waitFor(() => expect(runWeiduStep).toHaveBeenCalledTimes(1))
+    const heading = 'Choose a portrait for Vienxay (check mod folder for portraits):'
     const prompt = 'Please choose one of the following:'
-    await act(async () => {
-      emit({ kind: 'outputBatch', stream: 'stdout', lines: [
-        'Choose a portrait for Vienxay (check mod folder for portraits):', '',
-      ] })
-      emit({ kind: 'outputBatch', stream: 'stdout', lines: [prompt] })
-      emit({ kind: 'inputRequired', prompt })
+    act(() => {
+      emit({ kind: 'outputBatch', stream: 'stdout', lines: [heading] })
+      emit({ kind: 'inputRequired', prompt: heading })
     })
+    expect(current.inputPrompt).toBeNull()
+    expect(sendWeiduStdin).not.toHaveBeenCalled()
+    await act(async () => {
+      emit({ kind: 'outputBatch', stream: 'stdout', lines: ['', prompt] })
+      emit({ kind: 'inputRequired', prompt })
+      emit({ kind: 'outputBatch', stream: 'stdout', lines: [
+        '[1] Default by Crisshasart', '[2] Alt by Aeries1986', '[3] Old Version (NWN)',
+      ] })
+    })
+    expect(pushToast).not.toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining('needs your input') }))
     expect(sendWeiduStdin).toHaveBeenCalledExactlyOnceWith('1')
     expect(current.run?.runState).toBe('running')
     expect(current.inputPrompt).toBeNull()

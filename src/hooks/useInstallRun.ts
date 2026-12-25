@@ -489,6 +489,7 @@ export function useInstallRun(options: {
     let cancelled = false
     let unlisten: { current?: () => void } = {}
     const choicePrompt = /^Please choose one of the following:$/i
+    const portraitPrompt = /^Choose a portrait for Vienxay\b/i
     let portraitHeading = false
     const showPrompt = (prompt: string) => {
       if (stopRequestedRef.current || !runningRef.current) return
@@ -512,7 +513,7 @@ export function useInstallRun(options: {
           for (const text of texts) {
             const line = text.trim()
             if (line && !choicePrompt.test(line)) {
-              portraitHeading = /^Choose a portrait for Vienxay\b/i.test(line)
+              portraitHeading = portraitPrompt.test(line)
             }
           }
         }
@@ -528,7 +529,11 @@ export function useInstallRun(options: {
         appendCommandLines([stamped])
         persistCommandLine(stamped)
       } else if (ev.kind === 'inputRequired') {
-        const answerPortrait = portraitHeading && choicePrompt.test(ev.prompt.trim())
+        // The native classifier flags both "Choose ...:" and "Please choose ...:".
+        // Keep the heading pending and answer only the second event.
+        const prompt = ev.prompt.trim()
+        if (portraitHeading && portraitPrompt.test(prompt)) return
+        const answerPortrait = portraitHeading && choicePrompt.test(prompt)
         portraitHeading = false
         if (answerPortrait) {
           const stepId = activeStepIdRef.current
