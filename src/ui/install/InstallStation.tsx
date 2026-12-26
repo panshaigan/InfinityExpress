@@ -64,6 +64,7 @@ import {
   StopIcon,
 } from './InstallControlIcons'
 import { DurationClock } from './DurationClock'
+import { InstallEstimate } from './InstallEstimate'
 import { IconTip } from '../IconTip'
 import { useToast } from '../toasts/toastContext'
 import {
@@ -1068,6 +1069,9 @@ export function InstallStation({
               >
                 <DurationClock ms={runElapsedMs} />
               </span>
+              {run && runState !== 'idle' && (
+                <InstallEstimate run={run} rows={filterRows} nowMs={nowMs} elapsedMs={runElapsedMs} />
+              )}
               <button
                 type="button"
                 className={`btn secondary install-control-btn has-icon-tip${previousActive ? ' active' : ''}`}

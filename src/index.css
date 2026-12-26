@@ -7147,6 +7147,14 @@ body.is-resizing-detail * {
   user-select: none;
 }
 
+.install-estimate {
+  min-width: 9.5rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .install-duration {
   font-variant-numeric: tabular-nums;
 }
