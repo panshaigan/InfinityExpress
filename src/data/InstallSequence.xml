@@ -1296,14 +1296,6 @@
 				<component id="ArtisansKitpack:5110" name="Shapeshifter Form Only" label="Change Shapeshifter werewolf sprite" modId="The-Artisan-s-Kitpack" alwaysIf="ArtisansKitpack:5100" noDisplay="1" complexity="minor" cost="8" />
 				<component id="cd_tweaks_shapeshifter_armor" name="Allow Shapeshifters to Wear Armor But Prevent Shapeshifting While Worn" label="Allow Shapeshifters to wear armor but prevent shapeshifting while worn" modId="Tweaks-Anthology" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2740" complexity="minor" cost="9" />
 			</druid>
-			<mage label="Mage" noBranches="1">
-				<mod id="TomeAndBlood" label="Tome and Blood: revised specialists and innate Metamagic">
-					<component id="TomeAndBlood:40" name="Revised Specialists" label="Revised specialists" recommended="mechanics" complexity="moderate" cost="21" />
-					<component id="TomeAndBlood:51" name="Innate metamagic, learned automatically by everyone" label="Innate Metamagic, learned automatically by everyone" recommended="mechanics" complexity="minor" cost="3" />
-					<component id="TomeAndBlood:56" name="Metamagic: fill sequencers for free" label="Metamagic: Fill Sequencers for free" recommended="mechanics" complexity="minor" cost="2" />
-					<component id="TomeAndBlood:66" name="Innate Find Familiar" label="Innate Find Familiar" recommended="mechanics" alwaysIf="TomeAndBlood:51" noDisplay="1" complexity="minor" cost="11" />
-				</mod>
-			</mage>
 			<sorcerer label="Sorcerer">
 				<component id="A7-CHAOSSORCERER-MAIN" name="&quot;Chaos Sorcerer&quot; kit" label="Add kit: Chaos Sorcerer - Wild Magic sorcerer" modId="A7-ChaosSorcerer" recommended="mechanics" complexity="minor" cost="222" />
 				<component id="Morpheus562sKitpackEldritchScionNoXan" name="[Install Eldritch Scion Kit] Do NOT assign kit to an existing NPC" label="Add kit: Eldritch Scion - Warrior sorcerer" modId="morpheus562s-kitpack" complexity="minor" cost="8" recommended="mechanics" />
@@ -1469,6 +1461,19 @@
 			</items>
 		</universalBgIwd>
 	</content>
+
+	<mechanics>
+		<spellcasters>
+			<mage label="Mage" noBranches="1">
+				<mod id="TomeAndBlood" label="Tome and Blood: revised specialists and innate Metamagic">
+					<component id="TomeAndBlood:40" name="Revised Specialists" label="Revised specialists" recommended="mechanics" complexity="moderate" cost="21" />
+					<component id="TomeAndBlood:51" name="Innate metamagic, learned automatically by everyone" label="Innate Metamagic, learned automatically by everyone" recommended="mechanics" complexity="minor" cost="3" />
+					<component id="TomeAndBlood:56" name="Metamagic: fill sequencers for free" label="Metamagic: Fill Sequencers for free" recommended="mechanics" complexity="minor" cost="2" />
+					<component id="TomeAndBlood:66" name="Innate Find Familiar" label="Innate Find Familiar" recommended="mechanics" alwaysIf="TomeAndBlood:51" noDisplay="1" complexity="minor" cost="11" />
+				</mod>
+			</mage>
+		</spellcasters>
+	</mechanics>
 
 	<npcChoices engine="bg,eet" displayIfNot="IE_focus_dedicated_campaigns">
 		<classKit label="Class/Kit">
