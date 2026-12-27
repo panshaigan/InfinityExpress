@@ -866,6 +866,16 @@ fn setup_exe_for_tp2(game_dir: &Path, tp2: &Path) -> Result<(String, PathBuf), S
     Ok((weidu_id, game_dir.join(&setup_name)))
 }
 
+fn is_setup_copy_lock(error: &std::io::Error) -> bool {
+    const ERROR_SHARING_VIOLATION: i32 = 32;
+    const ERROR_USER_MAPPED_FILE: i32 = 1224;
+    cfg!(windows)
+        && matches!(
+            error.raw_os_error(),
+            Some(ERROR_SHARING_VIOLATION | ERROR_USER_MAPPED_FILE)
+        )
+}
+
 fn copy_weidu_setup(
     weidu: &Path,
     setup: &Path,
@@ -877,7 +887,7 @@ fn copy_weidu_setup(
         let Err(error) = fs::copy(weidu, setup) else {
             return Ok(());
         };
-        if cfg!(windows) && error.raw_os_error() == Some(32) {
+        if is_setup_copy_lock(&error) {
             if let Some(ms) = delays.next() {
                 wait(Duration::from_millis(ms));
                 continue;
@@ -2120,6 +2130,15 @@ mod tests {
         assert_eq!(is_setup_exe_name("setup-cdtweaks"), !cfg!(windows));
         assert!(!is_setup_exe_name("setup-cdtweaks.tp2"));
         assert!(!is_setup_exe_name("setup-cdtweaks.sh"));
+    }
+
+    #[test]
+    fn setup_copy_recognizes_windows_sharing_and_mapping_errors() {
+        for code in [32, 1224] {
+            let error = std::io::Error::from_raw_os_error(code);
+            assert_eq!(is_setup_copy_lock(&error), cfg!(windows));
+        }
+        assert!(!is_setup_copy_lock(&std::io::Error::from_raw_os_error(5)));
     }
 
     #[cfg(windows)]

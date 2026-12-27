@@ -152,7 +152,8 @@ desktop shell seeds Settings → App **WeiDU executable** from the bundled path.
 Users can override via Browse. Install copies it to
 `{gameDir}/setup-{weiduId}.exe` on Windows or `{gameDir}/setup-{weiduId}` on Linux.
 On Windows, install and force-uninstall retry the copy up to six times for a sharing
-violation (OS error 32), waiting 2.55 seconds in total. Other copy errors fail immediately.
+violation (OS error 32) or an open file mapping (OS error 1224). The retries share
+a total wait of 2.55 seconds. Other copy errors fail immediately.
 See [Linux support](linux.md) for remaining native mod compatibility limitations.
 
 ## Resolve & run
