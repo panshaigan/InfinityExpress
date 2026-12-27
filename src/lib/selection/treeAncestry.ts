@@ -32,6 +32,20 @@ export function findEnclosingAlternatives(
   return undefined
 }
 
+export function alternativesLabel(
+  model: InstallSequenceModel,
+  node: TreeNode,
+): string {
+  const labels: string[] = []
+  let group = findEnclosingAlternatives(model, node)
+  while (group) {
+    const label = group.attrs.label?.trim()
+    if (label) labels.push(label)
+    group = findEnclosingAlternatives(model, group)
+  }
+  return labels.reverse().join(' › ')
+}
+
 export function passesDisplayGates(
   node: TreeNode,
   selected: ReadonlySet<string>,

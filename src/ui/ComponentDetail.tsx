@@ -6,6 +6,7 @@ import {
   type TreeNode,
 } from '../lib/xml/schema'
 import type { DisplayNode } from '../lib/selection/visibility'
+import { alternativesLabel } from '../lib/selection/treeAncestry'
 import {
   resolveRelations,
   type RelatedRef,
@@ -246,6 +247,7 @@ export function ComponentDetail({
   const stabilityClass = stabilityBadgeClass(stability)
   const mod = codename ? modsByCodename.get(codename) : undefined
   const component = isComponentNode(source) ? source : undefined
+  const alternatives = component && alternativesLabel(model, component)
   const complexity = resolveComponentComplexity(component)
   const installCost = parseComponentCost(component?.attrs)?.cost
   const componentReadme = attrs.readme
@@ -353,6 +355,15 @@ export function ComponentDetail({
                     <dd className="detail-name-value">
                       <span>{attrs.name}</span>
                       <CopyButton value={attrs.name} label="Copy WeiDU label" />
+                    </dd>
+                  </div>
+                )}
+                {alternatives && (
+                  <div className="outlined-field">
+                    <dt>Alternatives</dt>
+                    <dd className="detail-name-value">
+                      <span>{alternatives}</span>
+                      <CopyButton value={alternatives} label="Copy alternatives label" />
                     </dd>
                   </div>
                 )}

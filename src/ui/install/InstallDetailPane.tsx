@@ -14,6 +14,7 @@ import {
 } from '../../lib/mods/loadMods'
 import { withHtmlPreviewIfNeeded } from '../../lib/mods/modFieldParse'
 import type { InstallSequenceModel } from '../../lib/xml/schema'
+import { alternativesLabel } from '../../lib/selection/treeAncestry'
 import { isHttpUrl } from '../../lib/url'
 import { DetailResizeHandle } from '../DetailResizeHandle'
 import { IconTip } from '../IconTip'
@@ -259,6 +260,7 @@ export function InstallDetailPane({
 
   const componentId = selectedComponentId ?? step?.componentId ?? null
   const component = componentId ? model.componentsById.get(componentId) : undefined
+  const alternatives = component && alternativesLabel(model, component)
   const mod = step
     ? mods.find((m) => m.codename.toLowerCase() === step.modId.toLowerCase())
     : undefined
@@ -536,6 +538,14 @@ export function InstallDetailPane({
                             <span className="detail-name-value">
                               <span>{component.attrs.name}</span>
                               <CopyButton value={component.attrs.name} label="Copy WeiDU label" />
+                            </span>
+                          </Field>
+                        ) : null}
+                        {alternatives ? (
+                          <Field label="Alternatives">
+                            <span className="detail-name-value">
+                              <span>{alternatives}</span>
+                              <CopyButton value={alternatives} label="Copy alternatives label" />
                             </span>
                           </Field>
                         ) : null}
