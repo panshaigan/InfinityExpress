@@ -48,6 +48,8 @@ The install clocks count active work, including failed attempts until retried. W
 
 The toolbar estimates remaining active work after **5 successful steps with costs and 30 seconds of measured work**. Hover or focus the estimate for total time, projected finish while running, sample count, remaining cost coverage and speed. Estimates are preliminary until 20 priced successes and 3 minutes of measured work. Pauses, input waits and snapshots are excluded.
 
+Once the overall estimate is available, the active row shows the time left beneath its **Duration** clock. The countdown freezes during input prompts and shows **Over est.** if the step takes longer than expected.
+
 Speed combines 70% of the full run's active time per effective cost point with 30% of the last 20 priced successes' rate. Warnings count as successes. The estimate uses the same plan-order costs as the table, regardless of sorting or filters. For missing costs it uses the median successful duration for the same mod (at least three samples), then the median for unpriced steps, then all successful steps. Remaining work starts at the cursor and excludes planned skips and finished steps. Retries count as pending work. A slow step never reduces the estimate for later steps.
 
 To replay the repository's recorded successes, run `npm test -- scripts/installEstimate.test.ts --reporter=verbose --silent=false` with `SHOW_INSTALL_ESTIMATES=1`. The table shows signed percentage errors in remaining time at each checkpoint. The same records informed catalog costs, so this comparison cannot establish accuracy on new installations.

@@ -13,7 +13,7 @@ import { createPortal } from 'react-dom'
 import { skipAction, type SkipScope } from '../../lib/install/plannedSkips'
 import { InstallCostBar } from './InstallCostBar'
 import { canMoveCursorImmediately, canSetBreakpoint, isStepDone } from '../../lib/install/cursor'
-import { isStepDurationLive, stepDurationMs } from '../../lib/install/formatDuration'
+import { formatPlayerDurationMs, isStepDurationLive, stepDurationMs } from '../../lib/install/formatDuration'
 import type {
   InstallRunState,
   InstallStep,
@@ -437,9 +437,11 @@ function StepActionButtons({
 const StepActionButtonsMemo = memo(StepActionButtons)
 
 function DurationCell({
+  estimateMs,
   step,
   runState,
 }: {
+  estimateMs?: number
   step: InstallStep | undefined
   runState: InstallRunState | null
 }) {
@@ -454,9 +456,20 @@ function DurationCell({
   }, [live])
 
   if (!step) return <span className="mods-cell-clip">-</span>
+  const elapsedMs = stepDurationMs(step, nowMs, runState)
+  const left = estimateMs && elapsedMs != null && (live || runState === 'waitingForInput')
+    ? estimateMs - elapsedMs
+    : null
   return (
     <span className="mods-cell-clip">
-      <DurationClock ms={stepDurationMs(step, nowMs, runState)} />
+      <DurationClock ms={elapsedMs} />
+      {left != null && (
+        <span className="install-component-estimate">
+          {left > 0
+            ? '≈ ' + formatPlayerDurationMs(Math.ceil(left / 1000) * 1000).replace(/^0:/, '') + ' left'
+            : 'Over est.'}
+        </span>
+      )}
     </span>
   )
 }
@@ -469,6 +482,7 @@ interface InstallTableRowProps {
   selectedStepId: string | null
   selectedComponentId: string | null
   cursorStepId: string | null
+  estimateMs?: number
   cursorLive: boolean
   runState: InstallRunState | null
   followCursor: boolean
@@ -483,6 +497,7 @@ function InstallTableRow({
   selectedStepId,
   selectedComponentId,
   cursorStepId,
+  estimateMs,
   cursorLive,
   runState,
   followCursor,
@@ -528,7 +543,7 @@ function InstallTableRow({
         />
       </td>
       <td className="install-col-duration">
-        <DurationCellMemo step={row.step} runState={runState} />
+        <DurationCellMemo estimateMs={estimateMs} step={row.step} runState={runState} />
       </td>
       <td className="install-col-status">
         {row.status === 'skipped' && row.step && row.step.status !== 'skipped' ? (
@@ -563,6 +578,7 @@ interface Props {
   cursorStepId: string | null
   /** Soft pulse while install is actively running. */
   cursorLive?: boolean
+  activeEstimateMs?: number
   runState?: InstallRunState | null
   hideInstalled: boolean
   /** Bump to force scroll/select of the install cursor row. */
@@ -585,6 +601,7 @@ export function InstallTable({
   selectedStepId,
   selectedComponentId,
   cursorStepId,
+  activeEstimateMs,
   cursorLive = false,
   runState = null,
   hideInstalled,
@@ -1026,6 +1043,7 @@ export function InstallTable({
                 selectedStepId={selectedStepId}
                 selectedComponentId={selectedComponentId}
                 cursorStepId={cursorStepId}
+                estimateMs={row.stepId === cursorStepId ? activeEstimateMs : undefined}
                 cursorLive={cursorLive}
                 runState={runState}
                 followCursor={followCursor}

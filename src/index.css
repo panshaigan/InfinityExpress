@@ -7155,6 +7155,14 @@ body.is-resizing-detail * {
   white-space: nowrap;
 }
 
+.install-component-estimate {
+  display: block;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--muted);
+}
+
 .install-duration {
   font-variant-numeric: tabular-nums;
 }

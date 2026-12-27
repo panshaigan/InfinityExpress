@@ -1,18 +1,15 @@
-import { useMemo } from 'react'
 import { stepDurationMs } from '../../lib/install/formatDuration'
-import { estimateInstall, formatEstimate, remainingInstallMs } from '../../lib/install/installEstimate'
-import type { InstallFilterRow } from '../../lib/install/installTable'
+import { type estimateInstall, formatEstimate, remainingInstallMs } from '../../lib/install/installEstimate'
 import type { InstallRun } from '../../lib/install/types'
 import { IconTip } from '../IconTip'
 
-export function InstallEstimate({ run, rows, nowMs, elapsedMs }: {
+export function InstallEstimate({ run, estimate, nowMs, elapsedMs }: {
   run: InstallRun
-  rows: InstallFilterRow[]
+  estimate: ReturnType<typeof estimateInstall>
   nowMs: number
   elapsedMs: number
 }) {
   const { cursor, runState } = run
-  const estimate = useMemo(() => estimateInstall(rows, cursor), [rows, cursor])
   if (runState === 'completed') return <span className="install-estimate">Completed</span>
   if (!estimate) {
     return (

@@ -64,6 +64,7 @@ import {
   StopIcon,
 } from './InstallControlIcons'
 import { DurationClock } from './DurationClock'
+import { estimateInstall } from '../../lib/install/installEstimate'
 import { InstallEstimate } from './InstallEstimate'
 import { IconTip } from '../IconTip'
 import { useToast } from '../toasts/toastContext'
@@ -286,6 +287,11 @@ export function InstallStation({
   const filterRows = useMemo(
     () => buildInstallFilterRows(steps, mods, model, Date.now(), runState, run?.plannedSkipStepIds),
     [steps, mods, model, runState, run?.plannedSkipStepIds],
+  )
+  const estimateCursor = runState === 'idle' ? undefined : run?.cursor
+  const estimate = useMemo(
+    () => estimateCursor == null ? null : estimateInstall(filterRows, estimateCursor),
+    [filterRows, estimateCursor],
   )
   const visibleCount = useMemo(
     () => filterInstallRows(filterRows, filters, hideInstalled).length,
@@ -1070,7 +1076,7 @@ export function InstallStation({
                 <DurationClock ms={runElapsedMs} />
               </span>
               {run && runState !== 'idle' && (
-                <InstallEstimate run={run} rows={filterRows} nowMs={nowMs} elapsedMs={runElapsedMs} />
+                <InstallEstimate run={run} estimate={estimate} nowMs={nowMs} elapsedMs={runElapsedMs} />
               )}
               <button
                 type="button"
@@ -1271,6 +1277,7 @@ export function InstallStation({
             onSort={onSort}
             selectedStepId={selectedStepId}
             selectedComponentId={selectedComponentId}
+            activeEstimateMs={plannedSnapshotBusy ? undefined : estimate?.activeMs}
             cursorStepId={cursorStepId}
             cursorLive={run?.runState === 'running' && !pausePending}
             runState={run?.runState ?? null}
