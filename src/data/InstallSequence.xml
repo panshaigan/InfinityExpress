@@ -1377,8 +1377,6 @@
 		<add label="New Spells" unfolded="1">
 			<component id="A7-IMPROVED_SHAMANIC_DANCE-SHAMANIC_PACT" name="Add spell &quot;Shamanic Pact&quot;" label="Add Shamanic Pact spell for shamans" modId="A7-ImprovedShamanicDance" alwaysIf="A7-IMPROVED_SHAMANIC_DANCE-MAIN" noDisplay="1" complexity="minor" cost="3" />
 			<component id="BardicWonders:2008" name="Bardic Wonders: New Bard Spells" label="Add new bard spells" modId="Bardic-Wonders" recommended="spells" complexity="minor" cost="23" />
-			<component id="stratagems:1500" name="Include arcane spells from Icewind Dale: Enhanced Edition" label="IWD Arcane Spell Pack" modId="SwordCoastStratagems" complexity="moderate" />
-			<component id="stratagems:1510" name="Include divine spells from Icewind Dale: Enhanced Edition" label="IWD Divine Spell Pack" modId="SwordCoastStratagems" complexity="moderate" />
 			<component id="stratagems:2500" name="Add 9 new arcane spells" label="Add 9 new arcane spells" recommended="spells" modId="SwordCoastStratagems" complexity="moderate" cost="133" />
 			<component id="stratagems:2510" name="Add 6 new divine spells" label="Add 6 new divine spells" recommended="spells" modId="SwordCoastStratagems" complexity="moderate" cost="21" />
 		</add>
@@ -1961,6 +1959,7 @@
 			</group>
 			<component id="MorpheusTweaks-Subraces" name="Add Subraces to Character Creation (requires EEex)" label="Add subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" recommended="extended" complexity="moderate" displayIf="EEex:1|IEX-Core" cost="15" />
 			<component id="MorpheusTweaks-SubracesNPCs" name="Recruitable NPCs get subraces" label="Recruitable NPCs get subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="minor" noDisplay="1" alwaysIf="MorpheusTweaks-Subraces" cost="12" />
+			<component id="Continuous_Morpheus_Subraces" name="Morpheus Tweaks subraces for mod NPCs" label="Morpheus Tweaks subraces for mod NPCs" modId="Continuous_End" engine="bg,eet" complexity="minor" noDisplay="1" alwaysIf="MorpheusTweaks-SubracesNPCs" />
 			<component id="MorpheusTweaks-EnergyDamage" name="Radiant and Negative Energy" label="Radiant and Negative Energy" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="moderate" recommended="extended" cost="41" />
 			<component id="SADOEE-QOL-ALLIES-CLEAR-FOG" name="Allies clear the fog of war: summons, familiars, charmed creatures and quest allies reveal the map around them" label="Allies clear the fog of war" modId="SadoEE" engine="bg,eet,iwd" recommended="extended" complexity="minor" cost="5" />
 		</universal>
