@@ -1540,7 +1540,6 @@
 			<component id="s@-IS-Tweak-Volume-Levels" name="Tweak Sound Channel Volume Levels" label="Tweak sound channel volume levels" recommended="sounds" complexity="minor" cost="2" />
 			<component id="s@-IS-Footsteps-Combat" name="Enable Footsteps During Combat" label="Enable footsteps during combat" recommended="fixes" complexity="minor" cost="2" />
 			<component id="s@-IS-BG1-Ambient-Sounds" name="Restore BG1 Ambient Sounds" label="Restore BG1 ambient sounds" complexity="minor" cost="3" />
-			<component id="s@-IS-Enhance-Pos-Audio" name="Enhance Positional Audio" label="Enhance positional audio" recommended="fixes" complexity="minor" cost="2" />
 			<component id="s@-IS-Restore-Tweak-Soundsets" name="Restore &amp; Tweak Soundsets" label="Restore &amp; tweak soundsets" complexity="minor" cost="24" />
 			<component id="s@-IS-More-Existence-Sounds" name="More Existence Sounds" label="More existence sounds" recommended="fixes" complexity="minor" cost="6" />
 			<component id="s@-IS-Tweak-Existence-Sound-Delay" name="Tweak Existence Sound Delay" label="Tweak existence sound delay" recommended="fixes" complexity="minor" cost="13" />

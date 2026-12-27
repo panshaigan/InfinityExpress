@@ -866,6 +866,30 @@ fn setup_exe_for_tp2(game_dir: &Path, tp2: &Path) -> Result<(String, PathBuf), S
     Ok((weidu_id, game_dir.join(&setup_name)))
 }
 
+fn copy_weidu_setup(
+    weidu: &Path,
+    setup: &Path,
+    mut wait: impl FnMut(Duration),
+) -> Result<(), String> {
+    // Windows can briefly keep the previous component's executable locked after exit.
+    let mut delays = [50, 100, 200, 400, 800, 1000].into_iter();
+    loop {
+        let Err(error) = fs::copy(weidu, setup) else {
+            return Ok(());
+        };
+        if cfg!(windows) && error.raw_os_error() == Some(32) {
+            if let Some(ms) = delays.next() {
+                wait(Duration::from_millis(ms));
+                continue;
+            }
+        }
+        return Err(format!(
+            "Failed to copy WeiDU to {}: {error}",
+            setup.display()
+        ));
+    }
+}
+
 /// Single edit point for WeiDU install command exceptions.
 /// Key is exact InstallSequence component id (e.g. "EET:0").
 fn weidu_install_exception_args(input: &RunStepInput, game_dir: &Path) -> Option<Vec<String>> {
@@ -919,8 +943,10 @@ fn run_weidu_step_blocking(
     let (cwd, _tp2_arg) = weidu_game_cwd_and_tp2_arg(&game_dir, &tp2)?;
     let (weidu_id, setup_exe) = setup_exe_for_tp2(&game_dir, &tp2)?;
     crate::install_compatibility::require_compatible(&game_dir, &weidu_id)?;
-    fs::copy(&weidu, &setup_exe)
-        .map_err(|e| format!("Failed to copy WeiDU to setup-{weidu_id}.exe: {e}"))?;
+    copy_weidu_setup(&weidu, &setup_exe, thread::sleep)?;
+    if state.cancel.load(Ordering::SeqCst) {
+        return Err("Installation cancelled".into());
+    }
 
     // setup-{weiduId}.exe auto-binds the tp2; do not pass the tp2 path as argv.
     // --no-exit-pause / --skip-at-view avoid interactive pauses during automated installs.
@@ -1160,9 +1186,8 @@ fn run_weidu_force_uninstall_blocking(
     let run_stderr = log_dir.join("run-stderr.log");
 
     let (cwd, _tp2_arg) = weidu_game_cwd_and_tp2_arg(&game_dir, &tp2)?;
-    let (weidu_id, setup_exe) = setup_exe_for_tp2(&game_dir, &tp2)?;
-    fs::copy(&weidu, &setup_exe)
-        .map_err(|e| format!("Failed to copy WeiDU to setup-{weidu_id}.exe: {e}"))?;
+    let (_, setup_exe) = setup_exe_for_tp2(&game_dir, &tp2)?;
+    copy_weidu_setup(&weidu, &setup_exe, thread::sleep)?;
 
     let mut args = vec!["--noautoupdate".into()];
     args.extend(weidu_language_args(input.language_index));
@@ -2095,6 +2120,41 @@ mod tests {
         assert_eq!(is_setup_exe_name("setup-cdtweaks"), !cfg!(windows));
         assert!(!is_setup_exe_name("setup-cdtweaks.tp2"));
         assert!(!is_setup_exe_name("setup-cdtweaks.sh"));
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn setup_copy_retries_only_while_locked_and_limits_wait() {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        let dir = tempfile::tempdir().unwrap();
+        let source = dir.path().join("weidu.exe");
+        let setup = dir.path().join("setup-CotSC.exe");
+        fs::write(&source, b"new").unwrap();
+        fs::write(&setup, b"old").unwrap();
+        let mut lock = Some(
+            OpenOptions::new()
+                .read(true)
+                .share_mode(0)
+                .open(&setup)
+                .unwrap(),
+        );
+        let mut waited = Duration::ZERO;
+        let error = copy_weidu_setup(&source, &setup, |delay| waited += delay).unwrap_err();
+        assert!(error.contains("os error 32"));
+        assert_eq!(waited, Duration::from_millis(2550));
+
+        copy_weidu_setup(&source, &setup, |_| drop(lock.take().unwrap())).unwrap();
+        assert!(lock.is_none());
+        assert_eq!(fs::read(setup).unwrap(), b"new");
+    }
+
+    #[test]
+    fn setup_copy_fails_immediately_for_missing_source() {
+        let dir = tempfile::tempdir().unwrap();
+        let source = dir.path().join("missing");
+        let setup = dir.path().join("setup-test.exe");
+        assert!(copy_weidu_setup(&source, &setup, |_| panic!("unexpected retry")).is_err());
     }
 
     #[test]
