@@ -121,7 +121,7 @@ A7-ImprovedShamanicDance,Improved Shamanic Dance,,minor,Mechanics,https://github
 ina,Ina,,minor,NPC,https://downloads.weaselmods.net/download/ina/,IWD,,,2025-12-28,2.5,,5978882,Lava,
 Infinity_Collection_Portrait_Pack,Infinity Collection Portrait Pack,,minor,Portraits,https://github.com/Gibberlings3/Infinity_Collection_Portrait_Pack,BG-IWD,,,2022-03-07,v2,,44496778,CamDawg,https://gibberlings3.github.io/Documentation/readmes/readme-cd_icpp.html
 Infinity-Sounds,Infinity Sounds,,minor,Sounds,https://github.com/Spellhold-Studios/Infinity-Sounds,BG-IWD,,,2026-12-24,v2.3,,36244307,"skellytz, Tash",https://spellhold-studios.github.io/readmes/infinity-sounds/readme-infinitysounds.html
-InfinityUI,Infinity UI++,,major,UI,https://github.com/Renegade0/InfinityUI,BG-IWD,,,2026-11-05,v1.41,,274262319,Pecca,https://forums.beamdog.com/discussion/87209/mod-infinity-ui-v1-27/p1
+InfinityUI,Infinity UI++,,major,UI,https://github.com/Renegade0/InfinityUI,BG-IWD,,,2026-12-28,v1.42,,274263320,Pecca,https://forums.beamdog.com/discussion/87209/mod-infinity-ui-v1-27/p1
 Isra-NPC-BG2,Isra for BG2,,minor,NPC,https://github.com/Spellhold-Studios/Isra-NPC-BG2,BG2,,,2024-12-15,v3.1,,15741202,Rhaella,https://spellhold-studios.github.io/readmes/isra-npc-bg2/isra_bg2-readme-english.html
 Isra-NPC,Isra NPC,,minor,NPC,https://github.com/Spellhold-Studios/Isra-NPC,BG1,,,2024-12-15,v3.5,,10116626,Rhaella,https://spellhold-studios.github.io/readmes/isra-npc/isra-readme-english.html
 randomiser,Item Randomiser,,major,Randomisation,https://github.com/FredrikLindgren/randomiser,BG,,,2018-09-23,v7,,3063966,FredrikLindgren,https://gibberlings3.github.io/Documentation/readmes/readme-randomiser.html
@@ -155,7 +155,7 @@ Mazzy-Friendship,Mazzy Friendship,,minor,NPC-Expansion,https://github.com/Spellh
 Mazzy-Romance-BG2EE,Mazzy Romance,,minor,NPC-Expansion,https://github.com/TheArtisanBG/Mazzy-Romance-BG2EE,BG2,main,,2026-04-23,a70bb80,,2379538,TheArtisan,https://theartisanbg.github.io/The-Artisans-Corner/mazzyrom-bg2
 MinervaNPC,Minerva NPC,,minor,NPC,https://github.com/TheArtisanBG/MinervaNPC,IWD,main,,2026-04-26,d3d4e57,,26476932,TheArtisan,https://theartisanbg.github.io/The-Artisans-Corner/iwdnpcs
 Minsc-Friendship,Minsc Friendship,,minor,NPC-Expansion,https://github.com/Spellhold-Studios/Minsc-Friendship,BG2,,,2024-12-15,v1.3,,2961151,"Kaeloree, Lava, TheArtisan",https://spellhold-studios.github.io/readmes/minsc-friendship/minscfriendship-readme-english.html
-msfm,More Style for Mages,,minor,Items,https://github.com/Endarire/More-Style-for-Mages-MSFM-,BG-IWD,,asset,2023-07-12,1.6-Prerelease-Take-2,Prerelease,5802543,Pecca,https://forums.beamdog.com/discussion/18108/mod-more-style-for-mages-v1-56/p1
+msfm,More Style for Mages,,minor,Items,https://github.com/Endarire/More-Style-for-Mages-MSFM-,BG-IWD,,asset,2026-12-26,1.8.2,Prerelease,11078490,Pecca,https://forums.beamdog.com/discussion/18108/mod-more-style-for-mages-v1-56/p1
 morpheus562s-kitpack,Morpheus562's Kitpack,,compilation,Mechanics,https://gitlab.com/morpheus562/Morpheus562-s-Kitpack,BG-IWD,,,2026-12-10,v6.1,,2938843,Morpheus562,
 MortuaryBeGone,Mortuary Be Gone,,minor,Restructure,https://github.com/aquadrizzt/MortuaryBeGone,PST,,,2023-06-21,v0.11,,1375923,aquadrizzt,-
 Nalia_At_Last,Nalia At Last,,minor,NPC-Expansion,https://github.com/Skitia/Nalia_At_Last,BG2,,,2025-03-09,v1.14,,10936346,Skitia,-
@@ -268,7 +268,6 @@ Ishlilka_The-Wizard-Slayer,Ishlilka the Wizard Slayer,,minor,NPC,https://github.
 Kitanya-NPC,Kitanya NPC for BGII (WIP),,minor,NPC,https://github.com/Spellhold-Studios/Kitanya-NPC/,BG2,,,2025-01-11,v6.4.1,,3600,Rastor,
 Sarah,Sarah NPC,,minor,NPC,https://github.com/Gibberlings3/Sarah,BG2,,,2025-02-16,v8,,58546321,theacefes,https://gibberlings3.github.io/Documentation/readmes/readme-sarahtob.html
 bg-pathfinding-redux,BG Pathfinding Redux,,minor,Base,https://github.com/zach-hopkins/bg-pathfinding-redux,BG,,,2026-11-07,a06bf48,,508901,AvengerMods,
-bg2-wildmage,Wild Mage additions,,medium,Mechanics,https://github.com/BGforgeNet/bg2-wildmage?tab=readme-ov-file#ironman,BG-IWD,,,2026-03-07,v2.5,,1057286,"JOG, burner1024",
 Grey_The_Dog,Grey the Dog,,minor,NPC,https://github.com/Gibberlings3/Grey_The_Dog,BG,,,2024-11-03,v10,,3844852,"jastey, Rabain",https://gibberlings3.github.io/Documentation/readmes/readme.greythedog.english.txt
 NPC-Bodies,NPC Bodies,,medium,Mechanics,https://github.com/The-Draiken/NPC-Bodies,BG-IWD,,,2026-11-04,V2.2,,2650151,"Gunman, Enigmajazz, TheDraiken",
 SadoEE,SadoEE,,medium,UI,https://github.com/sad0/SadoEE,BG-IWD,,,2026-12-26,v1.0.26,,26396893,johnsad0,
@@ -280,3 +279,6 @@ Continuous_End,Continuous End,,medium,NPC-Expansion,https://github.com/panshaiga
 IWDEE-Tweaks-and-Fixes,IWDEE Tweaks and Fixes,,medium,Tweaks,https://github.com/Sauler89/IWDEE-Tweaks-and-Fixes,IWD,,,2026-08-22,v0.4,,4345851,Sauler,
 Chronicles-of-the-Sword-Coast-Crossmod-Pack,Chronicles of the Sword Coast — Crossmod Pack,,minor,NPC-Expansion,https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast-Crossmod-Pack,BG,,,2026-12-14,Crossmod-v1.1,,1379832,"Hotaru, Mapek",
 IEX-releases,IEX (Infinity Extender),,major,Base,https://github.com/sad0/IEX-releases,BG-IWD,,asset,,,WIP,,johnsad0,
+Polymorph-fixes-for-IWDEE,Polymorph (and other) fixes for IWD:EE,,minor,Tweaks,https://github.com/D2-mods/Polymorph-fixes-for-IWDEE,IWD,,,,,,,Polymorph,
+IcewindDaleMods,IcewindDaleMods,,minor,NPC,https://github.com/jessicq/IcewindDaleMods,IWD,,,,,,,jmaeq,
+Haldamir,Haldamir,,minor,NPC,https://github.com/Gibberlings3/Haldamir,BG2,,,,,,,,

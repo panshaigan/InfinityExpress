@@ -15,6 +15,8 @@ Never treat XML `modId` as WeiDU id, `setup-*.exe` stem, or tp2 path segment.
 
 ## Component browser
 
+The browser and install staging prefer the shallowest eligible TP2. At equal depth, `setup-*.tp2` takes precedence. This keeps bundled helpers such as `iwd1_eet/iwdee_data/Setup-source_resource.tp2` behind the main `iwd1_eet/iwd1_eet.tp2`. Explicit install hints and engine filters apply before ranking.
+
 The top-bar component browser inspects already-downloaded sources in `{mainData}/mods` without staging them into a game folder. It recursively discovers TP2 candidates under the selected download ID, then runs WeiDU with `--nogame --noautoupdate --list-languages` and `--list-components-json` from a bounded source working directory. Canonical path checks require the TP2 to remain inside the selected download folder. If the TP2 declares no `LANGUAGE` entries, the browser lists it with synthetic language index `0`; WeiDU then returns literal `BEGIN`, `GROUP`, and `SUBCOMPONENT` strings while retaining its authoritative numbering and metadata.
 
 WeiDU output is authoritative for designated numbers, translated names, LABEL arrays, groups, subgroups, and forced status. The generated XML id uses the first non-empty WeiDU LABEL, falling back to `tp2-parent-folder:designated-number`; XML `modId` remains the download folder ID. The browser does not silently fall back to static TP2 parsing because includes, macros, conditions, and TRA resolution can make partial results misleading. The JSON listing does not expose TP2 install predicates, so the browser intentionally omits a requirements column instead of attempting an incomplete regex-based interpretation.

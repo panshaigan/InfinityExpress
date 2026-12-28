@@ -1400,24 +1400,9 @@ fn discover_mod_tp2_candidates_blocking(
                 || path_has_segment(p, "fixture")
                 || path_has_segment(p, "fixtures")
         };
-        let setup = |p: &Path| {
-            p.file_name()
-                .map(|n| {
-                    n.to_string_lossy()
-                        .to_ascii_lowercase()
-                        .starts_with("setup-")
-                })
-                .unwrap_or(false)
-        };
         suspicious(a)
             .cmp(&suspicious(b))
-            .then_with(|| setup(b).cmp(&setup(a)))
-            .then_with(|| a.components().count().cmp(&b.components().count()))
-            .then_with(|| {
-                a.to_string_lossy()
-                    .to_ascii_lowercase()
-                    .cmp(&b.to_string_lossy().to_ascii_lowercase())
-            })
+            .then_with(|| compare_tp2_candidates(a, b))
     });
     paths
         .into_iter()
@@ -1596,6 +1581,27 @@ fn pick_bubb_pathfinding_candidates(
         .collect()
 }
 
+// A nested setup-*.tp2 can be a bundled helper (e.g. IWD1_EET).
+// Prefer the shallowest installer, using the setup prefix only to break ties.
+fn compare_tp2_candidates(a: &Path, b: &Path) -> std::cmp::Ordering {
+    let setup = |p: &Path| {
+        p.file_name().is_some_and(|n| {
+            n.to_string_lossy()
+                .to_ascii_lowercase()
+                .starts_with("setup-")
+        })
+    };
+    a.components()
+        .count()
+        .cmp(&b.components().count())
+        .then_with(|| setup(b).cmp(&setup(a)))
+        .then_with(|| {
+            a.to_string_lossy()
+                .to_ascii_lowercase()
+                .cmp(&b.to_string_lossy().to_ascii_lowercase())
+        })
+}
+
 fn pick_tp2_candidate(
     candidates: Vec<PathBuf>,
     tp2_hint: Option<&str>,
@@ -1625,33 +1631,7 @@ fn pick_tp2_candidate(
         pool = pick_bubb_pathfinding_candidates(pool, game_version);
     }
 
-    // Prefer setup-*.tp2, then shallowest path, then lexical.
-    pool.sort_by(|a, b| {
-        let a_setup = a
-            .file_name()
-            .map(|n| {
-                n.to_string_lossy()
-                    .to_ascii_lowercase()
-                    .starts_with("setup-")
-            })
-            .unwrap_or(false);
-        let b_setup = b
-            .file_name()
-            .map(|n| {
-                n.to_string_lossy()
-                    .to_ascii_lowercase()
-                    .starts_with("setup-")
-            })
-            .unwrap_or(false);
-        b_setup
-            .cmp(&a_setup)
-            .then_with(|| a.components().count().cmp(&b.components().count()))
-            .then_with(|| {
-                a.to_string_lossy()
-                    .to_ascii_lowercase()
-                    .cmp(&b.to_string_lossy().to_ascii_lowercase())
-            })
-    });
+    pool.sort_by(|a, b| compare_tp2_candidates(a, b));
     pool.into_iter()
         .next()
         .ok_or_else(|| "No .tp2 candidate remaining after filters".to_string())
@@ -2237,6 +2217,49 @@ mod tests {
         let output = "[C:\\tools\\weidu.exe] WeiDU version 24900\n";
         assert!(parse_languages_output(output).is_empty());
         assert!(parse_languages_output(&format!("{output}[]\n")).is_empty());
+    }
+
+    #[test]
+    fn iwd1_eet_prefers_main_tp2_over_nested_setup_helpers() {
+        let root = tempfile::tempdir().unwrap();
+        let source = root.path().join("IWD1_EET");
+        let folder = source.join("iwd1_eet");
+        for file in [
+            "iwd1_eet.tp2",
+            "iwdee_data/Setup-source_resource.tp2",
+            "ub_iwd/setup-ub_iwd.tp2",
+            "iwd_ee_res/raznitsa_EE.tp2",
+        ] {
+            let path = folder.join(file);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, b"").unwrap();
+        }
+
+        let main = folder.join("iwd1_eet.tp2");
+        assert_eq!(find_tp2_in_dir(&source).unwrap(), main);
+        assert_eq!(find_tp2_in_dir(&folder).unwrap(), main);
+        let browser = discover_mod_tp2_candidates_blocking(
+            root.path().to_string_lossy().into_owned(),
+            "IWD1_EET".into(),
+        )
+        .unwrap();
+        assert_eq!(browser.len(), 4);
+        assert_eq!(browser[0].relative_path, "iwd1_eet/iwd1_eet.tp2");
+
+        let candidates = collect_tp2_candidates(&source).unwrap();
+        assert_eq!(
+            pick_tp2_candidate(candidates, Some("ub_iwd"), None).unwrap(),
+            folder.join("ub_iwd/setup-ub_iwd.tp2")
+        );
+    }
+
+    #[test]
+    fn prefers_setup_tp2_at_equal_depth() {
+        let paths = vec![PathBuf::from("a.tp2"), PathBuf::from("Setup-z.tp2")];
+        assert_eq!(
+            pick_tp2_candidate(paths, None, None).unwrap(),
+            PathBuf::from("Setup-z.tp2")
+        );
     }
 
     #[test]
