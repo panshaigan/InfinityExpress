@@ -1604,7 +1604,7 @@
 			</mod>
 		</group>
 		<component id="sha_BG1StylePortraits_PC_Portraits" name="Replace and expand PC Portrait collection" label="Replace and expand PC Portrait collection" modId="BG1-Style-Portraits" engine="bg,eet" recommended="gfx" complexity="minor" cost="7" />
-		<component id="cd_icpp_iwd2" name="Icewind Dale AND Icewind Dale II Portraits" label="Install IWD1 and IWD2 portraits" modId="Infinity_Collection_Portrait_Pack" engine="iwd" alwaysIf="IWD_EET_integration:100" complexity="minor" />
+		<component id="cd_icpp_iwd2" name="Icewind Dale AND Icewind Dale II Portraits" label="Install IWD1 and IWD2 portraits" modId="Infinity_Collection_Portrait_Pack" engine="iwd,eet" alwaysIf="IWD_EET_integration:100" complexity="minor" />
 		<component id="EET_Tweaks:1050" name="Cameo NPCs appearance" label="Cameo NPCs from BG1" desc="Coran, Tiax, etc" modId="EET_Tweaks" engine="bg2,eet" complexity="minor" recommended="gfx" cost="4" displayIfNot="IE_focus_dedicated_campaigns" />
 	</portraits>
 
@@ -2044,16 +2044,16 @@
 	</ui>
 
 	<adjustments engine="bg,eet,iwd">
-		<group label="XP Economy" unfolded="1" displayIfNot="IE_focus_dedicated_campaigns">
+		<group label="XP Economy" unfolded="1">
 			<component id="cd_tweaks_remove_xp_cap" name="Remove experience cap" label="Remove total experience cap" modId="Tweaks-Anthology" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2090" complexity="minor" cost="10" />
-			<component id="MorpheusTweaks-BG2Experience" name="Start BG2: EE with 500k Experience" label="Start BG2 with 500 000 XP (post-SoD XP Level)" modId="morpheus562s-tweaks" engine="bg2,eet" recommended="extended" complexity="minor" cost="3" />
-			<alternatives label="XP for Traps, Spells, Open Locks">
+			<component id="MorpheusTweaks-BG2Experience" name="Start BG2: EE with 500k Experience" label="Start BG2 with 500 000 XP (post-SoD XP Level)" modId="morpheus562s-tweaks" engine="bg2,eet" recommended="extended" complexity="minor" cost="3" displayIfNot="IE_focus_dedicated_campaigns" />
+			<alternatives label="XP for Traps, Spells, Open Locks" displayIfNot="IE_focus_dedicated_campaigns">
 				<component id="EET_Tweaks:2040" name="BG1 values (default)" label="BG1" modId="EET_Tweaks" complexity="minor" />
 				<component id="EET_Tweaks:2041" name="BG2 values" label="BG2" modId="EET_Tweaks" complexity="minor" />
 				<component id="EET_Tweaks:2042" name="Vanilla friendly progressive" label="Vanilla friendly progressive" modId="EET_Tweaks" recommended="adjustments" default="1" complexity="minor" cost="3" />
 				<component id="EET_Tweaks:2043" name="Disabled" label="Disabled" modId="EET_Tweaks" complexity="minor" />
 			</alternatives>
-			<alternatives label="XP for killing creatures">
+			<alternatives label="XP for killing creatures" displayIfNot="IE_focus_dedicated_campaigns">
 				<component id="EET_Tweaks:2050" name="Increase to 150%" label="Increase to 150%" modId="EET_Tweaks" complexity="major" />
 				<component id="EET_Tweaks:2051" name="Decrease to 75%" label="Decrease to 75%" modId="EET_Tweaks" default="1" recommended="blendWell" complexity="major" />
 				<component id="EET_Tweaks:2052" name="Decrease to 50%" label="Decrease to 50%" modId="EET_Tweaks" recommended="extended" complexity="major" cost="56" />
@@ -2061,7 +2061,7 @@
 				<component id="EET_Tweaks:2054" name="Decrease to 10%" label="Decrease to 10%" modId="EET_Tweaks" complexity="major" />
 				<component id="EET_Tweaks:2055" name="Disable" label="Disabled" modId="EET_Tweaks" complexity="major" />
 			</alternatives>
-			<alternatives label="XP for quests">
+			<alternatives label="XP for quests" displayIfNot="IE_focus_dedicated_campaigns">
 				<component id="EET_Tweaks:2060" name="Increase to 150%" label="Increase to 150%" modId="EET_Tweaks" complexity="moderate" />
 				<component id="EET_Tweaks:2061" name="Decrease to 75%" label="Decrease to 75%" modId="EET_Tweaks" default="1" recommended="blendWell" complexity="moderate" />
 				<component id="EET_Tweaks:2062" name="Decrease to 50%" label="Decrease to 50%" modId="EET_Tweaks" recommended="extended" complexity="moderate" cost="1104" costScale="35" />
@@ -2069,11 +2069,11 @@
 				<component id="EET_Tweaks:2064" name="Decrease to 10%" label="Decrease to 10%" modId="EET_Tweaks" complexity="moderate" />
 				<component id="EET_Tweaks:2065" name="Disable" label="Disabled" modId="EET_Tweaks" complexity="moderate" />
 			</alternatives>
-			<alternatives label="Quest XP distribution">
+			<alternatives label="Quest XP distribution" displayIfNot="IE_focus_dedicated_campaigns">
 				<component id="EET_Tweaks:2070" name="Party XP for quests distributed individually" label="Party XP for quests distributed individually" modId="EET_Tweaks" complexity="minor" />
 				<component id="METweaks:200" name="Make quest experience divided among party members" label="Make quest experience divided among party members" modId="Olvyn-Tweaks" complexity="minor" cost="21" />
 			</alternatives>
-			<component id="EET_Tweaks:2080" name="Party XP for killing creatures distributed individually" label="Party XP for killing creatures distributed individually" modId="EET_Tweaks" displayIf="EEex:1|IEX-Core" complexity="minor" />
+			<component id="EET_Tweaks:2080" name="Party XP for killing creatures distributed individually" label="Party XP for killing creatures distributed individually" modId="EET_Tweaks" displayIf="EEex:1|IEX-Core" complexity="minor" displayIfNot="IE_focus_dedicated_campaigns" />
 		</group>
 		<mod id="RandomGraionTweaks" label="Gold Economy" unfolded="1" displayIfNot="IE_focus_dedicated_campaigns">
 			<alternatives label="Gold carried by creatures">
