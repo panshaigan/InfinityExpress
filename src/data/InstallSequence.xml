@@ -66,7 +66,7 @@
 	</gfx>
 
 	<content displayIfNot="IE_focus_dedicated_campaigns">
-		<bg1 label="BG1">
+		<bg1 label="BG1" engine="bg1,eet">
 			<restructure label="Restructure" displayIfNot="IE_focus_dedicated_campaigns">
 				<alternatives label="Postgame" desc="Allows playing after killing Sarevok" unfolded="1">
 					<mod id="EndlessBG1" label="Endless BG1" recommended="blendWell">
@@ -903,8 +903,8 @@
 			</restructure>
 		</bg2>
 		<iwd label="IWD" engine="iwd">
-			<quest label="Quests and Encounters">
-				<mod id="iwd_unfinished_business" label="Unfinished Business for Icewind Dale">
+			<quest label="Quests and Encounters" recommended="blendWell">
+				<mod id="iwd_unfinished_business" label="Unfinished Business for Icewind Dale" recommended="vanillaPlus">
 					<component id="cd_iwd_ub_markeths_ring" name="Marketh's Ring" label="Marketh's Ring" complexity="minor" />
 					<component id="cd_iwd_ub_vale_of_shadows_shadow_respawn" name="Actual Shadows in Vale of Shadows [Graion Dilach]" label="Actual Shadows in Vale of Shadows" complexity="minor" />
 					<component id="cd_iwd_ub_ldd_wardstone" name="Add the Wardstone for Lower Dorn's Deep" label="Add the Wardstone for Lower Dorn's Deep" complexity="minor" />
@@ -920,22 +920,22 @@
 				<component id="L#-Arszyk-IWD" name="Arszyk's Wonderful Decay - NPC and a late-game quest for IWD EE" label="Arszyk's Wonderful Decay" desc="NPC (vampire NE fighter/druid) and a late-game quest" modId="arszyk" complexity="moderate" />
 			</quest>
 			<npc label="Joinable NPCs">
-				<custom label="Custom Interactive NPCs">
+				<custom label="Custom Interactive NPCs" recommended="npc">
 					<mod id="IWD_NPC" label="Icewind Dale NPCs Pack">
 						<component id="IWDNPC:0" name="Icewind Dale NPCs" label="Icewind Dale NPCs pack" core="1" complexity="moderate" />
 						<alternatives label="Change class for Holvir (human LG paladin)">
-							<component id="IWDNPC:9" name="Holvir, cavalier" label="Cavalier" complexity="minor" />
+							<component id="IWDNPC:9" name="Holvir, cavalier" label="Cavalier" complexity="minor" default="1" />
 							<component id="IWDNPC:10" name="Holvir, inquisitor" label="Inquisitor" complexity="minor" />
 							<component id="IWDNPC:11" name="Holvir, undead hunter" label="Undead Hunter" complexity="minor" />
 						</alternatives>
 						<alternatives label="Change class for Korin (elf NG fighter/mage)">
-							<component id="IWDNPC:12" name="Korin, archer" label="Archer" complexity="minor" />
+							<component id="IWDNPC:12" name="Korin, archer" label="Archer" complexity="minor" default="1" />
 							<component id="IWDNPC:13" name="Korin, beast master" label="Beast Master" complexity="minor" />
 							<component id="IWDNPC:14" name="Korin, stalker" label="Stalker" complexity="minor" />
 							<component id="IWDNPC:15" name="Korin, multiclass cleric/ranger" label="Cleric/ranger" complexity="minor" />
 						</alternatives>
 						<alternatives label="Change class for Nella (human NG fighter)">
-							<component id="IWDNPC:16" name="Nella, berserker" label="Berserker" complexity="minor" />
+							<component id="IWDNPC:16" name="Nella, berserker" label="Berserker" complexity="minor" default="1" />
 							<component id="IWDNPC:17" name="Nella, kensai" label="Kensai" complexity="minor" />
 							<component id="IWDNPC:18" name="Nella, wizard slayer" label="Wizard Slayer" complexity="minor" />
 							<component id="IWDNPC:19" name="Nella, multiclass fighter/cleric" label="Fighter/cleric" complexity="minor" />
@@ -943,7 +943,7 @@
 							<component id="IWDNPC:21" name="Nella, monk" label="Monk" complexity="minor" />
 						</alternatives>
 						<alternatives label="Change class for Severn (human NG bard)">
-							<component id="IWDNPC:22" name="Severn, blade" label="Blade" complexity="minor" />
+							<component id="IWDNPC:22" name="Severn, blade" label="Blade" complexity="minor" default="1" />
 							<component id="IWDNPC:23" name="Severn, jester" label="Jester" complexity="minor" />
 							<component id="IWDNPC:24" name="Severn, skald" label="Skald" complexity="minor" />
 							<component id="IWDNPC:25" name="Severn, multiclass fighter/mage" label="Fighter/mage" complexity="minor" />
@@ -952,7 +952,7 @@
 							<component id="IWDNPC:28" name="Severn, wild mage" label="Wild Mage" complexity="minor" />
 						</alternatives>
 						<alternatives label="Change class for Teri (half-elf CN fighter/thief)">
-							<component id="IWDNPC:29" name="Teri, assassin" label="Assassin" complexity="minor" />
+							<component id="IWDNPC:29" name="Teri, assassin" label="Assassin" complexity="minor" default="1" />
 							<component id="IWDNPC:30" name="Teri, bounty hunter" label="Bounty Hunter" complexity="minor" />
 							<component id="IWDNPC:31" name="Teri, swashbuckler" label="Swashbuckler" complexity="minor" />
 							<component id="IWDNPC:32" name="Teri, thief" label="Thief" complexity="minor" />
@@ -978,12 +978,13 @@
 					<component id="GuldrukNPC:0" name="Guldruk NPC for Icewind Dale: Enhanced Edition" label="Guldruk - half-orc NE fighter" modId="IWD-Guldruk-NPC" complexity="minor" />
 					<component id="NirikNPC:0" name="Nirik NPC for Icewind Dale: Enhanced Edition" label="Nirik - half-orc CN barbarian" modId="IWD-Nirik-NPC" complexity="minor" />
 					<component id="Vito:0" name="Vito, the Kenku Diviner" label="Vito - kenku LN Diviner" modId="vito" complexity="minor" />
+					<component id="RiniyaMain" name="Riniya for IWD:EE" label="Riniya - elf NG Troubled Soul (Sorcerer)" modId="IcewindDaleMods" complexity="minor" />
 					<alternatives label="Athanasios - halfling CG Priest of Tempus">
 						<component id="AthanasiosNPC:0" name="[Athanasios - halfling CG Priest of Tempus] Athanasios NPC for Icewind Dale: Enhanced Edition" label="Athanasios NPC" modId="IWD-Athanasios-NPC" core="1" complexity="minor" />
 						<component id="AthanasiosNPC:1" name="[Athanasios - halfling CG Priest of Tempus] Athanasios NPC: Install Athanasios as a Fighter/Cleric" label="Change class to fighter/cleric" modId="IWD-Athanasios-NPC" complexity="minor" />
 					</alternatives>
 				</custom>
-				<banters label="Banters">
+				<banters label="Banters" recommended="npc">
 					<mod id="iwdcrossmod" label="Icewind Dale Crossmod Banter Pack">
 						<alternatives label="Install banter pack with the minimum delay between banters" core="1">
 							<component id="cd_crossmod_banter_pack_iwd_banter_timer_15" name="15 minutes (recommended)" label="15 minutes" default="1" complexity="minor" />
@@ -995,10 +996,26 @@
 					</mod>
 				</banters>
 			</npc>
-			<tweaks label="Tweaks">
+			<tweaks label="Tweaks" recommended="blendWell">
 				<component id="HouseTweaks:25" name="House Tweaks: Reputation Bonuses for Icewind Dale" label="Reputation bonuses" modId="House-Rule-Tweaks" recommended="blendWell" complexity="minor" />
+				<component id="D2-IWDEE-NYMPHFIX3" name="Cast the memorized priest Confusion instead" label="Cast the memorized priest Confusion instead" modId="Polymorph-fixes-for-IWDEE" />
+				<component id="D2-IWDEE-MOVEBONUS1" name="Bypass Free Action" label="Bypass Free Action" modId="Polymorph-fixes-for-IWDEE" />
+				<component id="D2-IWDEE-FASTERDRUIDS1" name="for Druids and Polymorph Self" label="for Druids and Polymorph Self" modId="Polymorph-fixes-for-IWDEE" />
+				<component id="D2-IWDEE-CRIPPSTR16" name="Uncap Crippling Strike (capped at -7 in v2.5 and v2.6.6)" label="Uncap Crippling Strike (capped at -7 in v2.5 and v2.6.6)" modId="Polymorph-fixes-for-IWDEE" />
+				<component id="D2-IWDEE-SHORTBOWFIX" name="Patch shortbows to use shortbow visuals (as with 1pp/BGEE)" label="Patch shortbows to use shortbow visuals (as with 1pp/BGEE)" modId="Polymorph-fixes-for-IWDEE" />
+				<component id="D2-IWDEE-IDSOBJECTFIX" name="Object.ids - Add identifiers if missing (for scripting)" label="Object.ids - Add identifiers if missing (for scripting)" modId="Polymorph-fixes-for-IWDEE" />
+				<component id="D2-IWDEE-RANDOMWALK" name="Minor AI tweak (enemies and invisible PCs)" label="Minor AI tweak (enemies and invisible PCs)" modId="Polymorph-fixes-for-IWDEE" />
+				<component id="D2-IWDEE-HJOLLDERVAR" name="Set Join_Posse variable in Kuldahar, fixes a possible bug with Hjollder's dialogue (EE and classic)" label="Set Join_Posse variable in Kuldahar, fixes a possible bug with Hjollder's dialogue (EE and classic)" modId="Polymorph-fixes-for-IWDEE" />
+				<component id="iwtf_hla_rr_thief" name="With Rogue Rebalancing Thief HLA Revisions" label="With Rogue Rebalancing Thief HLA Revisions" modId="IWDEE-Tweaks-and-Fixes" />
+				<component id="IWDEE-Tweaks-and-Fixes:1" name="Expanded Triple-Class HLA Tables (Fighter/Mage/Thief and Fighter/Mage/Cleric)" label="Expanded Triple-Class HLA Tables (Fighter/Mage/Thief and Fighter/Mage/Cleric)" modId="IWDEE-Tweaks-and-Fixes" />
+				<component id="IWDEE-Tweaks-and-Fixes:3" name="Remove Summoning Cap for Celestials (Planetars and Devas)" label="Remove Summoning Cap for Celestials (Planetars and Devas)" modId="IWDEE-Tweaks-and-Fixes" />
+				<component id="IWDEE-Tweaks-and-Fixes:4" name="Make Enhanced Bard Song Switchable" label="Make Enhanced Bard Song Switchable" modId="IWDEE-Tweaks-and-Fixes" />
+				<component id="IWDEE-Tweaks-and-Fixes:5" name="Bardic Wonders Extend Revised Bard Song Mechanics to IWDEE Classic Songs" label="Bardic Wonders Extend Revised Bard Song Mechanics to IWDEE Classic Songs" modId="IWDEE-Tweaks-and-Fixes" />
+				<component id="IWDEE-Tweaks-and-Fixes:6" name="IWDEE-Balanced Progression (Recommended): multiple lesser beetles, one Rhinoceros Beetle" label="IWDEE-Balanced Progression (Recommended): multiple lesser beetles, one Rhinoceros Beetle" modId="IWDEE-Tweaks-and-Fixes" />
+				<component id="iwtf_store_stealing" name="Enable Store Stealing" label="Enable Store Stealing" modId="IWDEE-Tweaks-and-Fixes" />
+				<component id="iwtf_chromatic_dye_kit" name="Chromatic Dye Kit" label="Chromatic Dye Kit" modId="IWDEE-Tweaks-and-Fixes" />
 			</tweaks>
-			<items label="Items">
+			<items label="Items" recommended="blendWell">
 				<add label="New Items" noBranches="1">
 					<component id="L#-FINDIT-IWD" name="FindIt IWD:EE" label="Findit item pack" modId="findit-iwd" complexity="minor" />
 					<component id="stratagems:3510" name="Wider availability of wizard spell scrolls in Icewind Dale" label="Wider availability of wizard spell scrolls in Icewind Dale" modId="SwordCoastStratagems" complexity="minor" />
@@ -1020,7 +1037,7 @@
 					</mod>
 				</upgrade>
 			</items>
-			<tweaks label="Tweaks">
+			<tweaks label="Tweaks" recommended="blendWell">
 				<component id="A7_MISCTWEAKS_GREAT_OAKS_BEACON_IWDEE" name="Add &quot;Great Oak's Beacon&quot; ability" label="Add Great Oak's Beacon ability (teleport to Kuldahar)" modId="A7-MiscTweaks" complexity="minor" />
 				<component id="cd_tweaks_iwd_to_how_transition_no_change" name="Don't change the main game" label="Automatic transition to the Heart of Winter expansion after finishing the main campaign" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_1360" complexity="minor" />
 				<component id="HoWMod:0" name="The Artisan's Corner: Heart of Winter Ending Tweak" label="HoW ending tweak" desc="The expansion does not end immediately after defeating the final boss. You will be able to return to Lonelywood and complete any unfinished business." modId="HoWMod" complexity="minor" />
@@ -1389,7 +1406,7 @@
 			<component id="A7-CHAOSSORCERER-RECREATE_SPELL_LIST" name="Recreate &quot;Chaos Weave&quot; spell selection lists" label="Recreate Chaos Weave spell selection lists" modId="A7-ChaosSorcerer" alwaysIf="A7-CHAOSSORCERER-MAIN" noDisplay="1" complexity="minor" cost="101" />
 			<component id="cd_tweaks_0_weight_created_weapons" name="Change Magically Created Weapons to Zero Weight" label="Change magically created weapons to zero weight" recommended="spells" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2220" complexity="minor" cost="11" />
 			<component id="EET_Tweaks:3000" name="Disable hostile reaction after charm" label="Disable hostile reaction after Charm" recommended="spells" modId="EET_Tweaks" complexity="minor" cost="9" />
-			<component id="DaxTweaks:610" name="Only for Spell Trap (recommended)" label="Use pre-EE Spell Deflection Globe for Spell Trap" modId="Dax-Tweaks" recommended="spells" complexity="minor" cost="3" />
+			<component id="DaxTweaks:610" name="Only for Spell Trap (recommended)" label="Use pre-EE Spell Deflection Globe for Spell Trap" modId="Dax-Tweaks" recommended="spells" complexity="minor" cost="3"  displayIfNot="IE_focus_dedicated_campaigns" />
 			<mod id="SwordCoastStratagems" recommended="spells">
 				<component id="stratagems:2010" name="Core Stratagems spell-system changes (installed by default by any AI component)" label="Core stratagems spell-system changes" complexity="minor" cost="24" />
 				<component id="stratagems:2030" name="Changes to Restoration" label="Changes to Restoration" complexity="minor" cost="48" />
@@ -1844,7 +1861,7 @@
 			<items>
 				<update>
 					<component id="ForgottenArmament-AxeDmgType" name="Update Axes to Deal Crushing or Slashing Damage" label="Update axes to deal crushing or slashing damage" modId="forgotten-armament" recommended="lowerDifficulty" complexity="minor" />
-					<component id="ForgottenArmament-SSwordDmgType" name="Update Short Swords to Deal Piercing or Slashing Damage" label="Update short swords to deal piercing or slashing damage" modId="forgotten-armament" />
+					<component id="ForgottenArmament-SSwordDmgType" name="Update Short Swords to Deal Piercing or Slashing Damage" label="Update short swords to deal piercing or slashing damage" modId="forgotten-armament" recommended="lowerDifficulty" />
 					<alternatives label="Update Wands to X Uses Per Day">
 						<component id="ForgottenArmament-Wand1" name="One Use Per Day" label="1" modId="forgotten-armament" complexity="minor" />
 						<component id="ForgottenArmament-Wand2" name="One Use Per Day" label="2" modId="forgotten-armament" complexity="minor" />
