@@ -4,10 +4,10 @@
 		<component id="A7-DLCMERGER-MERGE_SOD" name="Merge &quot;Siege of Dragonspear&quot; DLC" label='Merge SoD DLC' desc="Required for further BG1 modding" modId="A7-DlcMerger" engine="bg1,eet1" required="1" noDisplay="1" complexity="minor" cost="103" />
 		<component id="bubb_revert_pathfinding:0" name="Bubb's v2.6.6.0+ Pathfinding Revert" label="Fix (revert) pathfinding" modId="IE-Snippets" engine="iwd,pst" required="1" noDisplay="1" complexity="minor" cost="2" />
 		<group engine="bg,eet,eet1,iwd,pst" label="Enhanced Edition Fixpack" desc="The Enhanced Edition Fixpack is an unofficial collection of fixes for the Enhanced Editions of Baldur's Gate, Baldur's Gate II, Icewind Dale, and Planescape: Torment." recommended="fixes">
-			<component id="cd_eefp_core_fixes" name="Core Fixes" label="Core fixes" modId="EE_Fixpack" complexity="major" cost="88" costScale="71" />
+			<component id="cd_eefp_core_fixes" name="Core Fixes" label="Core fixes" modId="EE_Fixpack" complexity="major" cost="95" costScale="30" />
 			<component id="cd_eefp_game_text_update" name="Game Text Update" label="Game text update" modId="EE_Fixpack" noDisplay="1" alwaysIf="cd_eefp_core_fixes" complexity="minor" cost="1" />
 		</group>
-		<component id="EET:0" name="EET core (resource importation)" label="Baldur's Gate: Enhanced Edition Trilogy (EET)" desc="Merges the whole saga into one game and provides continuity between the events of Baldur's Gate, Tales of the Sword Coast, Shadows of Amn, Throne of Bhaal and Siege of Dragonspear expansions" modId="EET" engine="eet" required="1" noDisplay="1" complexity="major" cost="826" />
+		<component id="EET:0" name="EET core (resource importation)" label="Baldur's Gate: Enhanced Edition Trilogy (EET)" desc="Merges the whole saga into one game and provides continuity between the events of Baldur's Gate, Tales of the Sword Coast, Shadows of Amn, Throne of Bhaal and Siege of Dragonspear expansions" modId="EET" engine="eet" required="1" noDisplay="1" complexity="major" cost="844" />
 		<alternatives label="Executable extender" desc="Required for advanced modding">
 			<mod id="EEex" label="EEex" engine="bg,eet,iwd">
 				<component id="EEex:0" name="Quick Menu Core" label="Quick menu core" alwaysIf="EEex:1" noDisplay="1" complexity="minor" cost="3" />
@@ -27,12 +27,12 @@
 				<component id="IEX-LoaderDb" name="Empty InfinityLoader.db for mods that append EEex patterns (Skills and Abilities)" label="Empty InfinityLoader.db for mods that append EEex patterns (Skills and Abilities)" alwaysIf="IEX-Core" noDisplay="1" complexity="minor" cost="1" />
 			</mod>
 		</alternatives>
-		<component id="MorpheusTweaks-EngineLevelFixpack" name="Engine-Level Fixpack" label="Engine-Level Fixpack" modId="morpheus562s-tweaks" complexity="moderate" recommended="extended" cost="99" />
+		<component id="MorpheusTweaks-EngineLevelFixpack" name="Engine-Level Fixpack" label="Engine-Level Fixpack" modId="morpheus562s-tweaks" complexity="moderate" recommended="extended" cost="103" />
 	</base>
 
 	<ui engine="bg,eet,iwd">
 		<mod id="InfinityUI" label="InfinityUI">
-			<component id="infinity_ui:0" name="Install Infinity UI++ Core Component" label="Infinity UI++ core component" core="1" recommended="ui" complexity="major" cost="34" />
+			<component id="infinity_ui:0" name="Install Infinity UI++ Core Component" label="Infinity UI++ core component" core="1" recommended="ui" complexity="major" cost="35" />
 			<component id="infinity_ui:1" name="Add Transparent Tooltip Background" label="Add transparent tooltip background" recommended="ui" complexity="minor" cost="1" />
 			<component id="infinity_ui:2" name="Update several strings in Dialog.tlk" label="Update several strings in Dialog.tlk" alwaysIf="infinity_ui:0" noDisplay="1" complexity="minor" cost="1" />
 			<alternatives label="Quick save slots" horizontal="1">
@@ -98,7 +98,7 @@
 
 	<campaigns>
 		<alternatives label="Icewind Dale in Baldur's Gate EET" unfolded="1">
-			<component id="Tipun_iwd1_eet" name="Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy" label="Full Icewind Dale with HoW and TotL expansions" modId="IWD1_EET" engine="eet" default="1" recommended="iwd" complexity="major" />
+			<component id="Tipun_iwd1_eet" name="Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy" label="Full Icewind Dale with HoW and TotL expansions" modId="IWD1_EET" engine="eet" default="1" recommended="iwd" complexity="major" cost="180" />
 			<group label="IWD expansions without the main IWD1 content">
 				<component id="how_eet:0" name="[Icewind Dale in Baldur's Gate EET] Heart of Winter in Baldur's Gate Enhanced Edition (Trilogy)" label="Heart of Winter" modId="HoW_EET" engine="bg1,eet" complexity="moderate" />
 				<mod id="A7-TotLM-BG2EE" label="Trials of the Luremaster for BG:EET" engine="bg2,eet">
@@ -114,7 +114,7 @@
 				</mod>
 			</group>
 		</alternatives>
-		<component id="iwd2_eet:0" name="Icewind Dale 2 in Baldur's Gate Enhanced Edition Trilogy" label="Icewind Dale 2 in Baldur's Gate EET" modId="IWD2_EET" engine="eet" recommended="iwd2" complexity="major" />
+		<component id="iwd2_eet:0" name="Icewind Dale 2 in Baldur's Gate Enhanced Edition Trilogy" label="Icewind Dale 2 in Baldur's Gate EET" modId="IWD2_EET" engine="eet" recommended="iwd2" complexity="major" cost="217" />
 	</campaigns>
 
 	<content displayIfNot="IE_focus_dedicated_campaigns">
@@ -288,7 +288,7 @@
 						<component id="AY-ChattyImoen-NPCInteractions" name="Chatty Imoen: Add NPC Interactions" label="Add NPC interactions" complexity="minor" cost="1" />
 					</mod>
 					<component id="XanBG1Friend:0" name="Xan's friendship path for BG1" label="Xan Friendship" modId="Xan_BG1_Friendship" complexity="minor" cost="2" package="npcExpansions" />
-					<component id="Domi-CoranBGFriend-Main" name="Coran's Extended BG Friendship Talks" label="Coran's Extended BG Friendship Talks" modId="CoranBGFriend" engine="bg1" package="npcExpansions" complexity="minor" />
+					<component id="Domi-CoranBGFriend-Main" name="Coran's Extended BG Friendship Talks" label="Coran's Extended BG Friendship Talks" modId="CoranBGFriend" engine="bg1" package="npcExpansions" complexity="minor" cost="1" />
 					<mod id="Ajantis_BG1_Expansion" label="Ajantis Expansion">
 						<component id="AjantisBG1Expansion-main" name="Installs Ajantis BG1 Expansion Modification" label="Ajantis BG1 expansion modification" core="1" complexity="minor" cost="6" package="npcExpansions" />
 						<component id="AjantisBG1Expansion-shieldBAM" name="Install the unique BG:EE BAM for Ajantis' Family Shield" label="Ajantis BG1 expansion modification - install the unique BG:EE BAM for Ajantis' Family Shield" alwaysIf="AjantisBG1Expansion-main" noDisplay="1" complexity="minor" cost="1" />
@@ -1219,27 +1219,27 @@
 		<warriors label="Warriors" desc="Fighter/ranger/paladin/monk">
 			<fighter label="Fighter">
 				<component id="Morpheus562sKitpackDeathKnight" name="Install Death Knight Kit" label="Add kit: Death Knight" modId="morpheus562s-kitpack" recommended="mechanics" complexity="minor" cost="5" />
-				<component id="Morpheus562sKitpackShieldBreaker" name="Install Shield Breaker Kit" label="Add kit: Shield Breaker" modId="morpheus562s-kitpack" complexity="minor" cost="6" recommended="mechanics" />
+				<component id="Morpheus562sKitpackShieldBreaker" name="Install Shield Breaker Kit" label="Add kit: Shield Breaker" modId="morpheus562s-kitpack" complexity="minor" cost="7" recommended="mechanics" />
 			</fighter>
 			<ranger label="Ranger">
 				<beastMaster label="Beast Master" recommended="mechanics">
-					<component id="ArtisansKitpack:2012" name="Artisan's Kitpack: Beast Master Overhaul" label="Overhaul" modId="The-Artisan-s-Kitpack" complexity="minor" cost="11" />
+					<component id="ArtisansKitpack:2012" name="Artisan's Kitpack: Beast Master Overhaul" label="Overhaul" modId="The-Artisan-s-Kitpack" complexity="minor" cost="12" />
 					<component id="cd_tweaks_nwn_animal_companion" name="Animal Companion Class Feat for Beastmasters [Luke]" label="Animal Companion class feat" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_6340" complexity="minor" cost="9" displayIf="EEex:8|IEX-LuaLibraries" />
 				</beastMaster>
 				<archer label="Improve Archer">
 				</archer>
 				<component id="iwdification:110" name="Change Tracking for all rangers and ranger kits" label="Make Tracking an innate ability since level 1" modId="iwdification" engine="bg,eet" recommended="mechanics" complexity="minor" cost="9" />
-				<component id="cd_tweaks_automatic_ranger_tracking" name="Automatic Use of Ranger Tracking Skill" label="Automatic Use of Ranger Tracking Skill" modId="Tweaks-Anthology" engine="bg,eet,iwd" recommended="mechanics" complexity="minor" cost="23" />
+				<component id="cd_tweaks_automatic_ranger_tracking" name="Automatic Use of Ranger Tracking Skill" label="Automatic Use of Ranger Tracking Skill" modId="Tweaks-Anthology" engine="bg,eet,iwd" recommended="mechanics" complexity="minor" cost="25" />
 				<component id="METweaks:1400" name="Power Up Ranger Charm Animal" label="Power up ranger Charm Animal" modId="Olvyn-Tweaks" recommended="mechanics" complexity="minor" cost="2" />
 			</ranger>
 			<paladin label="Paladin">
-				<component id="BardicWonders:1012" name="Bardic Wonders: Gallant Paladin Kit" label="Add kit: Gallant - Bardic paladin kit" modId="Bardic-Wonders" displayIf="EEex:1|IEX-Core" recommended="mechanics" complexity="minor" cost="14" />
+				<component id="BardicWonders:1012" name="Bardic Wonders: Gallant Paladin Kit" label="Add kit: Gallant - Bardic paladin kit" modId="Bardic-Wonders" displayIf="EEex:1|IEX-Core" recommended="mechanics" complexity="minor" cost="15" />
 			</paladin>
 			<monk label="Monk">
-				<component id="ArtisansKitpack:10001" name="Artisan's Kitpack: Monk Revisions" label="Update class: Revisions" modId="The-Artisan-s-Kitpack" recommended="mechanics" complexity="minor" cost="61" />
+				<component id="ArtisansKitpack:10001" name="Artisan's Kitpack: Monk Revisions" label="Update class: Revisions" modId="The-Artisan-s-Kitpack" recommended="mechanics" complexity="minor" cost="57" />
 				<component id="METweaks:1000" name="Give Monks a cooler Deflect Missiles ability" label="Update Deflect Missiles ability" modId="Olvyn-Tweaks" recommended="mechanics" complexity="minor" cost="7" />
 			</monk>
-			<component id="ZSTweaks:2120" name="Make War Cry significantly more useful" label="Make War Cry significantly more useful" recommended="mechanics" modId="ZSTweaks" complexity="minor" cost="14" />
+			<component id="ZSTweaks:2120" name="Make War Cry significantly more useful" label="Make War Cry significantly more useful" recommended="mechanics" modId="ZSTweaks" complexity="minor" cost="15" />
 			<component id="METweaks:900" name="Let Rangers and Paladins cast spells at their full caster level" label="Let rangers and paladins cast spells at their full caster level" modId="Olvyn-Tweaks" complexity="minor" cost="2" />
 		</warriors>
 		<rogues label="Rogues" desc="Thief/bard">
@@ -1261,7 +1261,7 @@
 			<bard label="Bard">
 				<group id="rogue_rebalancing" label="Update class and kits: Blade, Jester, Skald" recommended="mechanics">
 					<component id="rr:4" name="Bard kit revisions" label="Bard kit revisions" modId="rogue_rebalancing" complexity="moderate" cost="3" />
-					<component id="rr:5" name="Bard High Level Ability revisions" label="Bard High Level Ability revisions" alwaysIf="rr:4" noDisplay="1" modId="rogue_rebalancing" complexity="minor" cost="5" />
+					<component id="rr:5" name="Bard High Level Ability revisions" label="Bard High Level Ability revisions" alwaysIf="rr:4" noDisplay="1" modId="rogue_rebalancing" complexity="minor" cost="4" />
 					<component id="rr:6" name="Proper spell progression for Bards" label="Proper spell progression for bards" modId="rogue_rebalancing" alwaysIf="rr:4" noDisplay="1" complexity="minor" cost="2" />
 				</group>
 				<blade label="Blade kit enhancements">
@@ -1272,7 +1272,7 @@
 			</bard>
 			<component id="rr:9" name="Use PnP thievery potions and prevent their effects from stacking" label="Revised Thievery: Adds dialogue options after failed thievery." desc="Additionally PnP the thievery potions and prevents their effects from stacking" modId="rogue_rebalancing" recommended="mechanics" complexity="moderate" cost="27" />
 			<component id="rr:0" name="Proper dual-wielding implementation for Thieves and Bards" label="Proper Dual-Wielding implementation for thieves and bards" modId="rogue_rebalancing" recommended="mechanics" complexity="minor" cost="2" />
-			<component id="cd_tweaks_thieving_in_heavy_armor" name="Allow Thieving and Stealth in Heavy Armor per PnP" label="Allow Thieving and Stealth in heavy armor (with penalties)" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2100" complexity="minor" cost="25" />
+			<component id="cd_tweaks_thieving_in_heavy_armor" name="Allow Thieving and Stealth in Heavy Armor per PnP" label="Allow Thieving and Stealth in heavy armor (with penalties)" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2100" complexity="minor" cost="23" />
 			<mod id="Epic-Thieving" label="Epic Thieving" recommended="mechanics">
 				<component id="EpicThieving:0" name="Epic Locks" label="EpicThieving - Epic Locks, Traps, Pickpocketing, Illusions"  desc="Gives high valued Thieving skills sense by adding difficult locks, traps, pickpocket opportunities and illusions" complexity="minor" cost="7" />
 				<component id="EpicThieving:100" name="Epic Traps" label="EpicThieving - Epic Traps" alwaysIf="EpicThieving:0" noDisplay="1" complexity="minor" cost="4" />
@@ -1285,21 +1285,21 @@
 				<component id="ZSTweaks:1600" name="Make everyone able to perform omnidirectional backstabs" label="Omnidirectional Backstabs" modId="ZSTweaks" recommended="lowerDifficulty" complexity="minor" />
 			</group>
 			<group label="Traps">
-				<component id="HouseTweaks:41" name="House Tweaks: Trap Activation Tweaks" label="Trap activation tweaks" modId="House-Rule-Tweaks" recommended="mechanics" complexity="minor" cost="13" />
-				<component id="HouseTweaks:43" name="Set Traps in enemy range if invisible, does not break stealth" label="Set Traps in enemy range if invisible, does not break Stealth" modId="House-Rule-Tweaks" recommended="mechanics" complexity="minor" cost="11" />
-				<component id="cd_tweaks_trap_cap_removal" name="Trap Cap Removal [Ardanis/GeN1e]" label="Remove concurrent trap cap" modId="Tweaks-Anthology" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2320" complexity="minor" cost="7" />
+				<component id="HouseTweaks:41" name="House Tweaks: Trap Activation Tweaks" label="Trap activation tweaks" modId="House-Rule-Tweaks" recommended="mechanics" complexity="minor" cost="14" />
+				<component id="HouseTweaks:43" name="Set Traps in enemy range if invisible, does not break stealth" label="Set Traps in enemy range if invisible, does not break Stealth" modId="House-Rule-Tweaks" recommended="mechanics" complexity="minor" cost="10" />
+				<component id="cd_tweaks_trap_cap_removal" name="Trap Cap Removal [Ardanis/GeN1e]" label="Remove concurrent trap cap" modId="Tweaks-Anthology" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2320" complexity="minor" cost="6" />
 			</group>
 		</rogues>
 		<spellcasters label="Spellcasters" desc="Druid/cleric/mage/sorcerer/shaman">
 			<cleric label="Cleric">
 			</cleric>
 			<druid label="Druid">
-				<component id="ArtisansKitpack:5100" name="Artisan's Kitpack: Shapeshifter Overhaul" label="Update kit: Shapeshifter overhaul" modId="The-Artisan-s-Kitpack" recommended="mechanics" complexity="minor" cost="5" />
-				<component id="ArtisansKitpack:5110" name="Shapeshifter Form Only" label="Change Shapeshifter werewolf sprite" modId="The-Artisan-s-Kitpack" alwaysIf="ArtisansKitpack:5100" noDisplay="1" complexity="minor" cost="8" />
-				<component id="cd_tweaks_shapeshifter_armor" name="Allow Shapeshifters to Wear Armor But Prevent Shapeshifting While Worn" label="Allow Shapeshifters to wear armor but prevent shapeshifting while worn" modId="Tweaks-Anthology" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2740" complexity="minor" cost="10" />
+				<component id="ArtisansKitpack:5100" name="Artisan's Kitpack: Shapeshifter Overhaul" label="Update kit: Shapeshifter overhaul" modId="The-Artisan-s-Kitpack" recommended="mechanics" complexity="minor" cost="4" />
+				<component id="ArtisansKitpack:5110" name="Shapeshifter Form Only" label="Change Shapeshifter werewolf sprite" modId="The-Artisan-s-Kitpack" alwaysIf="ArtisansKitpack:5100" noDisplay="1" complexity="minor" cost="7" />
+				<component id="cd_tweaks_shapeshifter_armor" name="Allow Shapeshifters to Wear Armor But Prevent Shapeshifting While Worn" label="Allow Shapeshifters to wear armor but prevent shapeshifting while worn" modId="Tweaks-Anthology" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2740" complexity="minor" cost="9" />
 			</druid>
 			<sorcerer label="Sorcerer">
-				<component id="A7-CHAOSSORCERER-MAIN" name="&quot;Chaos Sorcerer&quot; kit" label="Add kit: Chaos Sorcerer - Wild Magic sorcerer" modId="A7-ChaosSorcerer" recommended="mechanics" complexity="minor" cost="222" />
+				<component id="A7-CHAOSSORCERER-MAIN" name="&quot;Chaos Sorcerer&quot; kit" label="Add kit: Chaos Sorcerer - Wild Magic sorcerer" modId="A7-ChaosSorcerer" recommended="mechanics" complexity="minor" cost="202" />
 				<component id="Morpheus562sKitpackEldritchScionNoXan" name="[Install Eldritch Scion Kit] Do NOT assign kit to an existing NPC" label="Add kit: Eldritch Scion - Warrior sorcerer" modId="morpheus562s-kitpack" complexity="minor" cost="6" recommended="mechanics" />
 				<component id="cd_tweaks_sorc_spell_progression" name="Un-Nerfed Sorcerer Spell Progression Table" label="Un-nerfed sorcerer spell progression table" modId="Tweaks-Anthology" recommended="lowerDifficulty" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2250" complexity="minor" cost="5" />
 			</sorcerer>
@@ -1335,12 +1335,12 @@
 			</hp>
 		</stats>
 		<proficiencies label="Proficiencies and Fighting Styles">
-			<component id="cd_tweaks_grandmastery_bonus_true" name="True grandmastery [Baldurdash]" label="True Grandmastery" recommended="mechanics" engine="bg,eet,iwd,pst" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2210" complexity="minor" cost="6" />
+			<component id="cd_tweaks_grandmastery_bonus_true" name="True grandmastery [Baldurdash]" label="True Grandmastery" recommended="mechanics" engine="bg,eet,iwd,pst" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2210" complexity="minor" cost="5" />
 			<component id="cd_tweaks_specialization_apr_bonus_for_all" name="Everyone Gets Bonus APR from Specialization [subtledoctor]" label="Everyone gets bonus APR from Specialization" modId="Tweaks-Anthology" recommended="lowerDifficulty" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2440" complexity="minor" cost="27" />
 		</proficiencies>
 		<miscellaneous label="Miscellaneous">
 			<component id="cd_tweaks_noncombat_speed_casting_increase_50" name="Movement speed by 50 percent and casting speed" label="Increase movement and casting speed by 50% outside of combat" recommended="blendWell" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3343" complexity="minor" cost="8" modId="Tweaks-Anthology" />
-			<component id="stratagems:4130" name="Revised handling of death effects like disintegration, petrification and imprisonment (party members who are disintegrated etc can be resurrected; imprisoned or petrified characters rejoin the party automatically; the game doesn't end if the main character is petrified or imprisoned)" label="Revised handling of death effects like disintegration, petrification and imprisonment" desc="Party members who are disintegrated etc can be resurrected; imprisoned or petrified characters rejoin the party automatically; the game doesn't end if the main character is petrified or imprisoned)" modId="SwordCoastStratagems" recommended="vanillaPlus" complexity="minor" cost="38" />
+			<component id="stratagems:4130" name="Revised handling of death effects like disintegration, petrification and imprisonment (party members who are disintegrated etc can be resurrected; imprisoned or petrified characters rejoin the party automatically; the game doesn't end if the main character is petrified or imprisoned)" label="Revised handling of death effects like disintegration, petrification and imprisonment" desc="Party members who are disintegrated etc can be resurrected; imprisoned or petrified characters rejoin the party automatically; the game doesn't end if the main character is petrified or imprisoned)" modId="SwordCoastStratagems" recommended="vanillaPlus" complexity="minor" cost="37" />
 			<mod id="NPC-Bodies">
 				<component id="NPC_BODIES_MAIN_COMPONENT" name="Main Component" label="NPC Bodies - nerfed resurrection rules" core="1" recommended="higherDifficulty" complexity="moderate" cost="23" />
 				<component id="npc-bodies:200" name="Raise Dead Level Drain Penalty/Resurrection Con Penalty" label="Raise Dead Level Drain Penalty/Resurrection Con Penalty" complexity="minor" noDisplay="1" alwaysIf="NPC_BODIES_MAIN_COMPONENT" cost="23" />
@@ -1354,7 +1354,7 @@
 				<component id="npc-bodies:1100" name="Travel while the main character is petrified (Experimental, may not work)" label="Travel while the main character is petrified (Experimental, may not work)" complexity="minor" noDisplay="1" alwaysIf="NPC_BODIES_MAIN_COMPONENT" cost="3" />
 				<component id="npc-bodies:1200" name="NPC Bodies Death Cam (like cdtweaks' Death Cam, but a petrified main character does not end the game)" label="NPC Bodies Death Cam (like cdtweaks' Death Cam, but a petrified main character does not end the game)" complexity="minor" noDisplay="1" alwaysIf="NPC_BODIES_MAIN_COMPONENT" cost="8" />
 			</mod>
-			<component id="MorpheusTweaks-RemoveArmorClassCaps" name="Remove Armor Class Caps" label="Remove Armor Class Caps" modId="morpheus562s-tweaks" recommended="mechanics" complexity="moderate" cost="3" />
+			<component id="MorpheusTweaks-RemoveArmorClassCaps" name="Remove Armor Class Caps" label="Remove Armor Class Caps" modId="morpheus562s-tweaks" recommended="mechanics" complexity="moderate" cost="4" />
 		</miscellaneous>
 	</mechanics>
 
@@ -1363,11 +1363,11 @@
 			<component id="HouseTweaks:20" name="House Tweaks: Faster Troll Unconsciousness" label="Faster troll unconsciousness" modId="House-Rule-Tweaks" recommended="combat" engine="bg,iwd,eet" complexity="minor" cost="2" />
 			<component id="METweaks:3150" name="Give Belhifet more reasonable immunities" label="Give belhifet more reasonable immunities" recommended="combat" modId="Olvyn-Tweaks" engine="bg,iwd,eet" complexity="minor" cost="2" />
 			<mod id="ZSTweaks" engine="bg,eet">
-				<component id="ZSTweaks:3030" name="Make celestial summons more powerful or balanced" label="Make celestial summons more powerful or balanced" recommended="combat" engine="bg2,eet" complexity="minor" cost="13" />
-				<component id="ZSTweaks:3050" name="Make the Balor's vorpal attack not guaranteed to succeed but affected by a saving throw" label="Make the Balor's Vorpal Attack not guaranteed to succeed but affected by a Saving Throw" recommended="combat" engine="bg2,eet" complexity="minor" cost="12" />
-				<component id="ZSTweaks:3070" name="Make lions and other cat creatures not slow as molasses" label="Make lions and other cat creatures not slow as molasses" recommended="combat" complexity="minor" cost="16" />
-				<component id="ZSTweaks:3080" name="Make creature on-hit effects that should be natural not behave as magical attacks" label="Make creature on-hit effects that should be natural not behave as magical attacks" recommended="combat" complexity="minor" cost="12" />
-				<component id="ZSTweaks:3090" name="Make Shadow creatures slightly more dangerous" label="Make shadow creatures slightly more dangerous" recommended="combat" engine="bg,iwd,eet" complexity="minor" cost="17" />
+				<component id="ZSTweaks:3030" name="Make celestial summons more powerful or balanced" label="Make celestial summons more powerful or balanced" recommended="combat" engine="bg2,eet" complexity="minor" cost="12" />
+				<component id="ZSTweaks:3050" name="Make the Balor's vorpal attack not guaranteed to succeed but affected by a saving throw" label="Make the Balor's Vorpal Attack not guaranteed to succeed but affected by a Saving Throw" recommended="combat" engine="bg2,eet" complexity="minor" cost="11" />
+				<component id="ZSTweaks:3070" name="Make lions and other cat creatures not slow as molasses" label="Make lions and other cat creatures not slow as molasses" recommended="combat" complexity="minor" cost="15" />
+				<component id="ZSTweaks:3080" name="Make creature on-hit effects that should be natural not behave as magical attacks" label="Make creature on-hit effects that should be natural not behave as magical attacks" recommended="combat" complexity="minor" cost="11" />
+				<component id="ZSTweaks:3090" name="Make Shadow creatures slightly more dangerous" label="Make shadow creatures slightly more dangerous" recommended="combat" engine="bg,iwd,eet" complexity="minor" cost="16" />
 				<component id="ZSTweaks:3130" name="Make minotaurs tougher and more dangerous" label="Make minotaurs tougher and more dangerous" recommended="higherDifficulty" engine="bg,iwd,eet" complexity="minor" cost="15" />
 				<component id="ZSTweaks:3140" name="Make ogre / oni mages regenerating fiends, as per PnP" label="Make ogre / oni mages regenerating fiends, as per PnP" recommended="higherDifficulty" engine="bg,iwd,eet" complexity="minor" cost="15" />
 			</mod>
@@ -1378,30 +1378,30 @@
 	<spells engine="bg,eet,iwd">
 		<add label="New Spells" unfolded="1">
 			<component id="A7-IMPROVED_SHAMANIC_DANCE-SHAMANIC_PACT" name="Add spell &quot;Shamanic Pact&quot;" label="Add Shamanic Pact spell for shamans" modId="A7-ImprovedShamanicDance" alwaysIf="A7-IMPROVED_SHAMANIC_DANCE-MAIN" noDisplay="1" complexity="minor" cost="2" />
-			<component id="BardicWonders:2008" name="Bardic Wonders: New Bard Spells" label="Add new bard spells" modId="Bardic-Wonders" recommended="spells" complexity="minor" cost="19" />
-			<component id="stratagems:2500" name="Add 9 new arcane spells" label="Add 9 new arcane spells" recommended="spells" modId="SwordCoastStratagems" complexity="moderate" cost="114" />
-			<component id="stratagems:2510" name="Add 6 new divine spells" label="Add 6 new divine spells" recommended="spells" modId="SwordCoastStratagems" complexity="moderate" cost="18" />
+			<component id="BardicWonders:2008" name="Bardic Wonders: New Bard Spells" label="Add new bard spells" modId="Bardic-Wonders" recommended="spells" complexity="minor" cost="16" />
+			<component id="stratagems:2500" name="Add 9 new arcane spells" label="Add 9 new arcane spells" recommended="spells" modId="SwordCoastStratagems" complexity="moderate" cost="96" />
+			<component id="stratagems:2510" name="Add 6 new divine spells" label="Add 6 new divine spells" recommended="spells" modId="SwordCoastStratagems" complexity="moderate" cost="16" />
 		</add>
 		<update label="Spell Corrections" noBranches="1">
 			<component id="ac-miscellaneous-breathfix" name="Dragon Breath Fix" label="Dragon Breath Fix" modId="AC-Miscellaneous-Tweaks" recommended="spells" complexity="minor" cost="4" />
-			<component id="cd_tweaks_make_grease_ignitable" name="Make Grease ignitable [Luke]" label="Make Grease ignitable" modId="Tweaks-Anthology" displayIf="EEex:1|IEX-Core" recommended="spells" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2650" complexity="minor" cost="7" />
+			<component id="cd_tweaks_make_grease_ignitable" name="Make Grease ignitable [Luke]" label="Make Grease ignitable" modId="Tweaks-Anthology" displayIf="EEex:1|IEX-Core" recommended="spells" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2650" complexity="minor" cost="6" />
 			<component id="cd_tweaks_restoration_no_fatigue" name="Remove Fatigue from Restoration Spells" label="Remove fatigue from Restoration Spells" modId="Tweaks-Anthology" recommended="lowerDifficulty" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3050" complexity="minor" />
 			<component id="A7-CHAOSSORCERER-RECREATE_SPELL_LIST" name="Recreate &quot;Chaos Weave&quot; spell selection lists" label="Recreate Chaos Weave spell selection lists" modId="A7-ChaosSorcerer" alwaysIf="A7-CHAOSSORCERER-MAIN" noDisplay="1" complexity="minor" cost="101" />
-			<component id="cd_tweaks_0_weight_created_weapons" name="Change Magically Created Weapons to Zero Weight" label="Change magically created weapons to zero weight" recommended="spells" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2220" complexity="minor" cost="13" />
-			<component id="EET_Tweaks:3000" name="Disable hostile reaction after charm" label="Disable hostile reaction after Charm" recommended="spells" modId="EET_Tweaks" complexity="minor" cost="11" />
+			<component id="cd_tweaks_0_weight_created_weapons" name="Change Magically Created Weapons to Zero Weight" label="Change magically created weapons to zero weight" recommended="spells" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2220" complexity="minor" cost="11" />
+			<component id="EET_Tweaks:3000" name="Disable hostile reaction after charm" label="Disable hostile reaction after Charm" recommended="spells" modId="EET_Tweaks" complexity="minor" cost="9" />
 			<component id="DaxTweaks:610" name="Only for Spell Trap (recommended)" label="Use pre-EE Spell Deflection Globe for Spell Trap" modId="Dax-Tweaks" recommended="spells" complexity="minor" cost="3" />
 			<mod id="SwordCoastStratagems" recommended="spells">
-				<component id="stratagems:2010" name="Core Stratagems spell-system changes (installed by default by any AI component)" label="Core stratagems spell-system changes" complexity="minor" cost="27" />
-				<component id="stratagems:2030" name="Changes to Restoration" label="Changes to Restoration" complexity="minor" cost="52" />
-				<component id="stratagems:2040" name="The combat protection spells dispelled by Breach are" label="Changes to Shapeshift Spells" complexity="minor" cost="91" />
-				<component id="stratagems:2060" name="Rebalancings of slightly-too-powerful spells" label="Rebalancings of slightly-too-powerful spells" complexity="minor" cost="124" />
-				<component id="stratagems:2070" name="Spell school changes" label="Spell school adjustments" modId="SwordCoastStratagems" complexity="minor" cost="21" />
-				<component id="stratagems:2080" name="Spells increased in power" label="Spells increased in power" complexity="minor" cost="17" />
+				<component id="stratagems:2010" name="Core Stratagems spell-system changes (installed by default by any AI component)" label="Core stratagems spell-system changes" complexity="minor" cost="24" />
+				<component id="stratagems:2030" name="Changes to Restoration" label="Changes to Restoration" complexity="minor" cost="48" />
+				<component id="stratagems:2040" name="The combat protection spells dispelled by Breach are" label="Changes to Shapeshift Spells" complexity="minor" cost="78" />
+				<component id="stratagems:2060" name="Rebalancings of slightly-too-powerful spells" label="Rebalancings of slightly-too-powerful spells" complexity="minor" cost="106" />
+				<component id="stratagems:2070" name="Spell school changes" label="Spell school adjustments" modId="SwordCoastStratagems" complexity="minor" cost="18" />
+				<component id="stratagems:2080" name="Spells increased in power" label="Spells increased in power" complexity="minor" cost="16" />
 				<component id="stratagems:3540" name="Inquisitors dispel at 1.5 x their level (not twice their level)" label="Inquisitors dispel at 1.5 x their level (not twice their level)" complexity="minor" cost="8" />
 				<component id="stratagems:3551" name="Spells heal or inflict the maximum amount of damage in this range" label="Spells heal or inflict the maximum amount of damage in this range" recommended="lowerDifficulty" complexity="minor" />
 			</mod>
 			<mod id="SubtleD_Spell_Tweaks" label="SubtleD's Spell Tweaks" recommended="spells">
-				<component id="SubtleD_Spell_Tweaks:36" name="Add a Saving Throw Against Level Drain" label="Add a Saving Throw against Level Drain" complexity="minor" cost="12" />
+				<component id="SubtleD_Spell_Tweaks:36" name="Add a Saving Throw Against Level Drain" label="Add a Saving Throw against Level Drain" complexity="minor" cost="11" />
 				<component id="SubtleD_Spell_Tweaks:40" name="Revised Illusionary Clones" label="Revised illusionary clones" complexity="minor" cost="5" />
 				<component id="SubtleD_Spell_Tweaks:1207" name="Make Goodberry an Out-of-Combat Mass Regeneration" label="Make Goodberry an out-of-combat mass regeneration" complexity="minor" cost="3" />
 				<component id="SubtleD_Spell_Tweaks:1212" name="Tweak Slow Poison" label="Tweak Slow Poison" complexity="minor" cost="3" />
@@ -1416,11 +1416,11 @@
 				<component id="cd_tweaks_nwn_summons" name="NWN-Style Summons [Luke]" label="NWN-style summons" displayIf="EEex:1|IEX-Core" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2710" complexity="minor" cost="6" />
 				<component id="cd_tweaks_more_stoneskin_feedback" name="More Stoneskin Feedback [Luke]" label="More Stoneskin feedback" recommended="lowerDifficulty" displayIf="EEex:1|IEX-Core" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3430" complexity="minor" />
 				<component id="cd_tweaks_more_sensible_fireshield" name="More Sensible Fireshield [Luke]" label="More sensible Fireshield" displayIf="EEex:1|IEX-Core" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3450" complexity="minor" cost="6" />
-				<component id="cd_tweaks_more_sensible_blade_barrier" name="More Sensible Blade Barrier [Luke]" label="More sensible Blade Barrier" displayIf="EEex:1|IEX-Core" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3460" complexity="minor" cost="7" />
+				<component id="cd_tweaks_more_sensible_blade_barrier" name="More Sensible Blade Barrier [Luke]" label="More sensible Blade Barrier" displayIf="EEex:1|IEX-Core" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3460" complexity="minor" cost="6" />
 				<component id="cd_tweaks_more_sensible_morentherene" name="More Sensible Morentherene [Luke]" label="More sensible Morentherene" displayIf="EEex:1|IEX-Core" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3480" complexity="minor" cost="6" />
 			</mod>
 			<mod id="ZSTweaks" recommended="spells">
-				<component id="ZSTweaks:1559" name="Make Protection From Magic scroll not a cheesy way to dispel all magic from an enemy" label="Make Protection from Magic Scroll not a cheesy way to dispel all magic from an enemy" complexity="minor" cost="13" />
+				<component id="ZSTweaks:1559" name="Make Protection From Magic scroll not a cheesy way to dispel all magic from an enemy" label="Make Protection from Magic Scroll not a cheesy way to dispel all magic from an enemy" complexity="minor" cost="12" />
 			</mod>
 			<component id="MorpheusTweaks-TimeStopTimers" name="Time Stop pauses creature effect timers" label="Time Stop pauses creature effect timers" modId="morpheus562s-tweaks" recommended="spells" complexity="minor" cost="2" />
 			<component id="A7_MISCTWEAKS_EXPAND_CONTINGENCY_CONDITIONS" name="Expand list of contingency conditions" label="Expand list of contingency conditions" modId="A7-MiscTweaks" engine="bg,eet,iwd" recommended="blendWell" complexity="minor" cost="3" />
@@ -1429,8 +1429,8 @@
 
 	<campaigns>
 		<mod id="NWNForBG" label="Neverwinter Nights for Baldur's Gate" engine="bg2,eet">
-			<component id="NWN_MainComponent" name="NWN For BG" label="Main component" core="1" recommended="nwn" complexity="major" />
-			<component id="NWN_WorldmapSelect_NWNWorld" name="Use separate worldmap for NWN areas" label="Use a separate world map for NWN areas" recommended="nwn" complexity="minor" />
+			<component id="NWN_MainComponent" name="NWN For BG" label="Main component" core="1" recommended="nwn" complexity="major" cost="195" />
+			<component id="NWN_WorldmapSelect_NWNWorld" name="Use separate worldmap for NWN areas" label="Use a separate world map for NWN areas" recommended="nwn" complexity="minor" cost="3" />
 		</mod>
 	</campaigns>
 
@@ -1466,10 +1466,10 @@
 		<spellcasters>
 			<mage label="Mage" noBranches="1">
 				<mod id="TomeAndBlood" label="Tome and Blood: revised specialists and innate Metamagic">
-					<component id="TomeAndBlood:40" name="Revised Specialists" label="Revised specialists" recommended="mechanics" complexity="moderate" cost="20" />
+					<component id="TomeAndBlood:40" name="Revised Specialists" label="Revised specialists" recommended="mechanics" complexity="moderate" cost="18" />
 					<component id="TomeAndBlood:51" name="Innate metamagic, learned automatically by everyone" label="Innate Metamagic, learned automatically by everyone" recommended="mechanics" complexity="minor" cost="3" />
 					<component id="TomeAndBlood:56" name="Metamagic: fill sequencers for free" label="Metamagic: Fill Sequencers for free" recommended="mechanics" complexity="minor" cost="2" />
-					<component id="TomeAndBlood:66" name="Innate Find Familiar" label="Innate Find Familiar" recommended="mechanics" alwaysIf="TomeAndBlood:51" noDisplay="1" complexity="minor" cost="11" />
+					<component id="TomeAndBlood:66" name="Innate Find Familiar" label="Innate Find Familiar" recommended="mechanics" alwaysIf="TomeAndBlood:51" noDisplay="1" complexity="minor" cost="10" />
 				</mod>
 			</mage>
 		</spellcasters>
@@ -1530,7 +1530,7 @@
 			<component id="ZG-VOICE-BG" name="Baldur's Gate Voice Pack for EE 2.6+" label="Baldur's Gate Voice Pack" modId="Baldurs-Gate-Voice-Pack-for-EE-2.6" engine="bg2,eet,iwd" complexity="minor" cost="7" />
 			<component id="ZG-VOICE-BG2" name="Baldur's Gate II Voice Pack for EE 2.6+" label="Baldur's Gate 2 voice pack" modId="Baldurs-Gate-II-Voice-Pack-for-EE-2.6" engine="bg1,iwd" complexity="minor" />
 			<component id="ZG-VOICE-IWD" name="Icewind Dale Voice Pack for EE 2.6+" label="Icewind Dale voice pack" modId="Icewind-Dale-Voice-Pack-For-EE-2.6" engine="bg,eet" complexity="minor" cost="15" />
-			<component id="ZG-VOICE-IWD2" name="Icewind Dale II Voice Pack for EE 2.6+" label="Icewind Dale II voice pack" modId="Icewind-Dale-II-Voice-Pack-For-EE-2.6" engine="bg,eet,iwd" complexity="minor" cost="8" />
+			<component id="ZG-VOICE-IWD2" name="Icewind Dale II Voice Pack for EE 2.6+" label="Icewind Dale II voice pack" modId="Icewind-Dale-II-Voice-Pack-For-EE-2.6" engine="bg,eet,iwd" complexity="minor" cost="7" />
 			<component id="ZG-VOICE-NWN" name="NWN:" label="Neverwinter Nights voice pack" modId="Neverwinter-Nights-Voice-Pack-for-EE-2.6" engine="bg2,eet,iwd" complexity="minor" cost="24" />
 		</group>
 		<mod id="Infinity-Sounds" label="Infinity Sounds - Improve many sonic aspects of the game" recommended="restoration" engine="bg2,eet">
@@ -1542,9 +1542,9 @@
 			<component id="s@-IS-Tweak-Volume-Levels" name="Tweak Sound Channel Volume Levels" label="Tweak sound channel volume levels" recommended="sounds" complexity="minor" cost="2" />
 			<component id="s@-IS-Footsteps-Combat" name="Enable Footsteps During Combat" label="Enable footsteps during combat" recommended="fixes" complexity="minor" cost="2" />
 			<component id="s@-IS-BG1-Ambient-Sounds" name="Restore BG1 Ambient Sounds" label="Restore BG1 ambient sounds" complexity="minor" cost="3" />
-			<component id="s@-IS-Restore-Tweak-Soundsets" name="Restore &amp; Tweak Soundsets" label="Restore &amp; tweak soundsets" complexity="minor" cost="27" />
-			<component id="s@-IS-More-Existence-Sounds" name="More Existence Sounds" label="More existence sounds" recommended="fixes" complexity="minor" cost="7" />
-			<component id="s@-IS-Tweak-Existence-Sound-Delay" name="Tweak Existence Sound Delay" label="Tweak existence sound delay" recommended="fixes" complexity="minor" cost="14" />
+			<component id="s@-IS-Restore-Tweak-Soundsets" name="Restore &amp; Tweak Soundsets" label="Restore &amp; tweak soundsets" complexity="minor" cost="25" />
+			<component id="s@-IS-More-Existence-Sounds" name="More Existence Sounds" label="More existence sounds" recommended="fixes" complexity="minor" cost="6" />
+			<component id="s@-IS-Tweak-Existence-Sound-Delay" name="Tweak Existence Sound Delay" label="Tweak existence sound delay" recommended="fixes" complexity="minor" cost="13" />
 			<component id="s@-IS-Restore-NPC-Voiceovers" name="Restore NPC Voiceovers" label="Restore NPC voiceovers" complexity="minor" cost="3" />
 			<component id="s@-IS-Salk-NPC-Voiceovers" name="Additional NPC Voiceovers (by Salk)" label="Additional NPC voiceovers (by salk)" recommended="sounds" package="BG1Sounds" complexity="minor" cost="3" />
 		</mod>
@@ -1603,32 +1603,32 @@
 				<component id="sha_BG1StylePortraits_ReturningBG2" name="Mods: Returning NPC Portraits" label="Mods: Returning NPC Portraits" complexity="minor" recommended="gfx" alwaysIf="sha_BG1StylePortraits_BG1Mods" noDisplay="1" cost="3" />
 			</mod>
 		</group>
-		<component id="sha_BG1StylePortraits_PC_Portraits" name="Replace and expand PC Portrait collection" label="Replace and expand PC Portrait collection" modId="BG1-Style-Portraits" engine="bg,eet" recommended="gfx" complexity="minor" cost="7" />
-		<component id="cd_icpp_iwd2" name="Icewind Dale AND Icewind Dale II Portraits" label="Install IWD1 and IWD2 portraits" modId="Infinity_Collection_Portrait_Pack" engine="iwd,eet" alwaysIf="IWD_EET_integration:100" complexity="minor" />
+		<component id="sha_BG1StylePortraits_PC_Portraits" name="Replace and expand PC Portrait collection" label="Replace and expand PC Portrait collection" modId="BG1-Style-Portraits" engine="bg,eet" recommended="gfx" complexity="minor" cost="8" />
+		<component id="cd_icpp_iwd2" name="Icewind Dale AND Icewind Dale II Portraits" label="Install IWD1 and IWD2 portraits" modId="Infinity_Collection_Portrait_Pack" engine="iwd,eet" alwaysIf="IWD_EET_integration:100" complexity="minor" cost="5" />
 		<component id="EET_Tweaks:1050" name="Cameo NPCs appearance" label="Cameo NPCs from BG1" desc="Coran, Tiax, etc" modId="EET_Tweaks" engine="bg2,eet" complexity="minor" recommended="gfx" cost="4" displayIfNot="IE_focus_dedicated_campaigns" />
 	</portraits>
 
 	<gfx engine="bg,iwd,eet" recommended="gfx">
-		<component id="cd_tweaks_weapon_animation_tweaks" name="Weapon Animation Tweaks" label="Weapon animation tweaks" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_60" complexity="minor" cost="36" />
-		<component id="cd_tweaks_icon_improvements" name="Icon Improvements" label="Icon improvements" desc="Uses a combination of BG, IWD, and BG2 icons to better differentiate armor when it is on the ground" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_110" complexity="minor" cost="20" />
+		<component id="cd_tweaks_weapon_animation_tweaks" name="Weapon Animation Tweaks" label="Weapon animation tweaks" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_60" complexity="minor" cost="22" />
+		<component id="cd_tweaks_icon_improvements" name="Icon Improvements" label="Icon improvements" desc="Uses a combination of BG, IWD, and BG2 icons to better differentiate armor when it is on the ground" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_110" complexity="minor" cost="19" />
 		<component id="cd_tweaks_unique_icons" name="Only replace icons that aren't already unique" label="Unique icons for special items" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_170" complexity="minor" cost="8" displayIfNot="IE_focus_dedicated_campaigns" />
 		<component id="BG1_IPM_MainComponent" name="BG1 Icons Pack" label="Unique icons for the BG1 quest items" modId="bg1_icons_pack_mod" engine="bg1,eet" complexity="minor" cost="3" displayIfNot="IE_focus_dedicated_campaigns" />
 		<component id="ee_cosmetic_enhancements:0" name="Item cosmetic enhancements: Includes new icons, projectiles, recoloring, and addition of pulse and solid glows" label="BG cosmetic enhancements" desc="Include new icons, projectiles, recoloring, and addition of pulse and solid glows" modId="EE_Cosmetic_Item_Enhancement" engine="bg,eet" complexity="moderate" cost="8" />
 		<component id="ee_cosmetic_enhancements:1" name="Item cosmetic enhancements: Includes new icons, projectiles, recoloring, and addition of pulse and solid glows" label="IWD cosmetic enhancements" desc="Include new icons, projectiles, recoloring, and addition of pulse and solid glows" modId="EE_Cosmetic_Item_Enhancement" engine="iwd" complexity="moderate" />
 		<component id="cd_iwd_description_icons" name="Description Icons for IWD Items" label="Description icons for IWD items" modId="iwd_description_icons" engine="iwd" complexity="minor" />
-		<component id="cd_tweaks_replace_fire_cold_resist_icons" name="Separate Resist Fire/Cold Icon into Separate Icons [Angel]" label="Separate resist fire/cold icon into separate icons" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2010" complexity="minor" cost="123" />
+		<component id="cd_tweaks_replace_fire_cold_resist_icons" name="Separate Resist Fire/Cold Icon into Separate Icons [Angel]" label="Separate resist fire/cold icon into separate icons" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2010" complexity="minor" cost="85" />
 		<mod id="RemasteredSpellIcons" label="Remastered Spell Icons">
 			<component id="remastered_spell_icons:0" name="Install Remastered Spell Icons Core Component" label="Core component" core="1" complexity="moderate" cost="16" />
 			<component id="remastered_spell_icons:1" name="Use IWD:EE Colors (Green icons for summoning spells)" label="Use IWD:EE colors" desc="Green icons for summoning spells" complexity="minor" cost="3" />
 		</mod>
 		<component id="cd_tweaks_static_pst_npc_portraits_status" name="Visualize health and status changes" label="Static character portraits" desc="With health and status changes visualization" engine="pst" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_270" complexity="minor" />
 		<component id="A7_MISCTWEAKS_UPSCALED_PORTRAITS_PSTEE" name="High-resolution character portraits" label="Argent's Miscellaneous Tweaks - High-Resolution Character Portraits" modId="A7-MiscTweaks" engine="pst" complexity="minor" />
-		<component id="HouseTweaks:51" name="House Tweaks: Remove Unnecessary Persistent Visuals from Long-Duration Spells" label="Remove unnecessary persistent visuals from long-duration spells" modId="House-Rule-Tweaks" complexity="minor" cost="22" />
+		<component id="HouseTweaks:51" name="House Tweaks: Remove Unnecessary Persistent Visuals from Long-Duration Spells" label="Remove unnecessary persistent visuals from long-duration spells" modId="House-Rule-Tweaks" complexity="minor" cost="21" />
 		<mod id="AC-Miscellaneous-Tweaks" label="AC Miscellaneous Tweaks">
 			<component id="ac-miscellaneous-misctweaks" name="Miscellaneous Tweaks" label="AC miscellaneous tweaks" complexity="minor" cost="3" />
-			<component id="ac-miscellaneous-random" name="Random Stuff No-one Wants" label="Random stuff no-one wants" alwaysIf="ac-miscellaneous-misctweaks" noDisplay="1" complexity="minor" cost="3" />
+			<component id="ac-miscellaneous-random" name="Random Stuff No-one Wants" label="Random stuff no-one wants" alwaysIf="ac-miscellaneous-misctweaks" noDisplay="1" complexity="minor" cost="2" />
 		</mod>
-        <component id="AMWI_Avatars" name="Improved EE Thief Avatars" label="Improved EE Thief Avatars" modId="AMWI" complexity="minor" cost="9" />
+        <component id="AMWI_Avatars" name="Improved EE Thief Avatars" label="Improved EE Thief Avatars" modId="AMWI" complexity="minor" cost="8" />
         <mod id="downloaditm5" label="Sentrizel's Avatars">
             <component id="Sentrizeal_AA_Pack:0" name="Sentrizeal's Wizard 4 Missing Animation Fix" label=" Wizard 4 Missing Animation Fix" cost="3" />
             <component id="Sentrizeal_AA_Pack:1" name="Sentrizeal's Elven Ranger Avatar (Female)" label="Elven Ranger Avatar (Female)" cost="2" />
@@ -1666,7 +1666,7 @@
 
 	<scripts engine="bg,eet,iwd">
 		<mod id="Better-IWD-Pregen" label="Better IWD Pregen scripts" unfolded="1">
-			<component id="D2-SCRIPT-IWDPGEN" name="Better IWD Pregen" label="Better IWD pregen (main)" core="1" recommended="combat" complexity="minor" cost="18" />
+			<component id="D2-SCRIPT-IWDPGEN" name="Better IWD Pregen" label="Better IWD pregen (main)" core="1" recommended="combat" complexity="minor" cost="15" />
 			<component id="D2-SCRIPT-NYMPH" name="Use revised script for nymph summon. Compatible with SCS. (Cooldown hotkeys, faster movement, AI can cast Barkskin, Mass Cure, Entangle, or Summon Insects once each per combat encounter.)" label="Use revised script for Nymph Summon. compatible with SCS." desc="Cooldown hotkeys, faster movement, AI can cast Barkskin, Mass Cure, Entangle, or Summon Insects once each per combat encounter." recommended="combat" complexity="minor" cost="3" />
 			<component id="D2-SCRIPT-NGAUTO" name="Better IWD Pregen (d2scrp)" label="Auto-assign better IWD Pregen (d2scrp) to new characters" complexity="minor" />
 		</mod>
@@ -1675,24 +1675,24 @@
 			<component id="EnhancedPowergamingScripts-Simulacrum" name="Install Enhanced Scripts for Simulacrum" label="Install enhanced scripts for Simulacrum" alwaysIf="EnhancedPowergamingScripts-MainAccelerated" noDisplay="1" complexity="minor" />
 			<component id="EnhancedPowergamingScripts-Celestials" name="Install Enhanced Scripts for Summoned Celestials" label="Install Enhanced Scripts for Summoned Celestials" alwaysIf="EnhancedPowergamingScripts-MainAccelerated" noDisplay="1" complexity="minor" />
 		</mod>
-		<component id="stratagems:5000" name="Specialist Type" label="Ease-of-Use Party AI" modId="SwordCoastStratagems" recommended="combat" complexity="minor" cost="26" />
+		<component id="stratagems:5000" name="Specialist Type" label="Ease-of-Use Party AI" modId="SwordCoastStratagems" recommended="combat" complexity="minor" cost="22" />
 	</scripts>
 
 	<campaigns engine="eet">
-		<component id="iwd_eet-party-banter:0" name="Install IWDEET Party Banter" label="Icewind Dale in EET Party Banter" modId="iwd_eet-party-banter" alwaysIf="Tipun_iwd1_eet|iwd2_eet:0" noDisplay="1" complexity="minor" />
-		<component id="iwd_eet_end:0" name="IWD_EET_End" label="IWD EET end" modId="IWD_EET_End" alwaysIf="Tipun_iwd1_eet|iwd2_eet:0" noDisplay="1" complexity="minor" />
+		<component id="iwd_eet-party-banter:0" name="Install IWDEET Party Banter" label="Icewind Dale in EET Party Banter" modId="iwd_eet-party-banter" alwaysIf="Tipun_iwd1_eet|iwd2_eet:0" noDisplay="1" complexity="minor" cost="2" />
+		<component id="iwd_eet_end:0" name="IWD_EET_End" label="IWD EET end" modId="IWD_EET_End" alwaysIf="Tipun_iwd1_eet|iwd2_eet:0" noDisplay="1" complexity="minor" cost="12" />
 		<mod id="IWD_EET_Integration" label="IWD Integration tweaks" displayIf="Tipun_iwd1_eet,iwd2_eet:0">
-			<component id="IWD_EET_integration:100" name="Add IWD Campaigns to the EET Menu" label="Install IWD as dedicated campaigns in EET menu" recommended="dedicated" complexity="minor" />
-			<component id="IWD_EET_integration:110" name="Adjust IWD1 XP for Full Campaign" label="Adjust IWD1 XP for full campaign" alwaysIf="IWD_EET_integration:100" noDisplay="1" complexity="minor" />
-			<component id="IWD_EET_integration:115" name="Adjust IWD1 Creature Stats for Full Campaign" label="Adjust IWD1 creature stats for full campaign" alwaysIf="IWD_EET_integration:100" noDisplay="1" complexity="minor" />
-			<component id="IWD_EET_integration:130" name="Adjust IWD2 XP for Full Campaign" label="Adjust IWD2 XP for full campaign" alwaysIf="IWD_EET_integration:100" noDisplay="1" complexity="minor" />
-			<component id="IWD_EET_integration:135" name="Adjust IWD2 Creature Stats for Full Campaign" label="Adjust IWD2 creature stats for full campaign" alwaysIf="IWD_EET_integration:100" noDisplay="1" complexity="minor" />
+			<component id="IWD_EET_integration:100" name="Add IWD Campaigns to the EET Menu" label="Install IWD as dedicated campaigns in EET menu" recommended="dedicated" complexity="minor" cost="5" />
+			<component id="IWD_EET_integration:110" name="Adjust IWD1 XP for Full Campaign" label="Adjust IWD1 XP for full campaign" alwaysIf="IWD_EET_integration:100" noDisplay="1" complexity="minor" cost="1" />
+			<component id="IWD_EET_integration:115" name="Adjust IWD1 Creature Stats for Full Campaign" label="Adjust IWD1 creature stats for full campaign" alwaysIf="IWD_EET_integration:100" noDisplay="1" complexity="minor" cost="2" />
+			<component id="IWD_EET_integration:130" name="Adjust IWD2 XP for Full Campaign" label="Adjust IWD2 XP for full campaign" alwaysIf="IWD_EET_integration:100" noDisplay="1" complexity="minor" cost="1" />
+			<component id="IWD_EET_integration:135" name="Adjust IWD2 Creature Stats for Full Campaign" label="Adjust IWD2 creature stats for full campaign" alwaysIf="IWD_EET_integration:100" noDisplay="1" complexity="minor" cost="78" />
 			<component id="IWD_EET_integration:150" name="Add HoW access to BG2" label="Add HoW access to BG2" complexity="minor" />
 			<component id="IWD_EET_integration:155" name="Remove Overpowered Items from HoW" label="Remove overpowered items from HoW" complexity="minor" />
 			<component id="IWD_EET_integration:160" name="Add IWD1 Easter Egg Content to BG2" label="Add IWD1 easter egg content to BG2" complexity="minor" />
 			<component id="IWD_EET_integration:180" name="Play NWN after the IWD1 Campaign" label="Play NWN after the IWD1 campaign" displayIf="NWN_MainComponent" complexity="minor" />
 		</mod>
-		<component id="NWN_WorldmapDedicatedCampaign" name="Install NWN as a dedicated campaign" label="Install NWN as a dedicated campaign" modId="NWNForBG" displayIf="NWN_MainComponent" recommended="dedicated" engine="eet,bg2" complexity="minor" />
+		<component id="NWN_WorldmapDedicatedCampaign" name="Install NWN as a dedicated campaign" label="Install NWN as a dedicated campaign" modId="NWNForBG" displayIf="NWN_MainComponent" recommended="dedicated" engine="eet,bg2" complexity="minor" cost="7" />
 		<component
 			id="IE_focus_dedicated_campaigns"
 			label="Focus on dedicated campaigns"
@@ -1704,30 +1704,30 @@
 	</campaigns>
 
 	<base engine="eet">
-		<component id="EET_end:0" name="EET core (resource importation)" label="Baldur's Gate: Enhanced Edition Trilogy (EET) - end" modId="EET" required="1" noDisplay="1" complexity="minor" cost="91" costScale="33" />
+		<component id="EET_end:0" name="EET core (resource importation)" label="Baldur's Gate: Enhanced Edition Trilogy (EET) - end" modId="EET" required="1" noDisplay="1" complexity="minor" cost="333" />
 	</base>
 
 	<combat recommended="higherDifficulty">
 		<ai label="AI enhancements / Sword Coast Stratagems (SCS)" recommended="combat">
-			<component id="METweaks:2400" name="Make enemies change their attack targets more quickly" label="Make enemies change their attack targets more quickly" recommended="combat" modId="Olvyn-Tweaks" engine="bg,iwd,eet" complexity="minor" cost="12" />
+			<component id="METweaks:2400" name="Make enemies change their attack targets more quickly" label="Make enemies change their attack targets more quickly" recommended="combat" modId="Olvyn-Tweaks" engine="bg,iwd,eet" complexity="minor" cost="13" />
 			<mod id="SwordCoastStratagems" label="AI Enhancements Initialization" engine="iwd">
 				<component id="stratagems:6020" name="Smarter general AI and better calls for help" label="Smarter general AI and better calls for help" complexity="major" />
 				<component id="stratagems:6700" name="Revised Icewind Dale Undead" label="Revised Icewind Dale undead" complexity="moderate" />
 			</mod>
 			<mod id="SwordCoastStratagems" label="AI Enhancements Initialization" engine="bg,eet">
-				<component id="stratagems:5900" name="Initialise AI components (required for all tactical and AI components)" label="Initialise AI components (required for all tactical and AI components)" complexity="major" cost="323" />
-				<component id="stratagems:6000" name="Smarter general AI" label="Smarter general AI" complexity="major" cost="566" />
+				<component id="stratagems:5900" name="Initialise AI components (required for all tactical and AI components)" label="Initialise AI components (required for all tactical and AI components)" complexity="major" cost="314" />
+				<component id="stratagems:6000" name="Smarter general AI" label="Smarter general AI" complexity="major" cost="521" />
 				<component id="stratagems:6010" name="Better calls for help" label="Better calls for help" complexity="major" cost="47" />
 			</mod>
 			<mod id="SwordCoastStratagems" label="Creatures AI Enhancements" engine="bg,eet,iwd">
-				<component id="stratagems:6030" name="Smarter Mages" label="Smarter mages" complexity="major" cost="1360" costScale="36" />
+				<component id="stratagems:6030" name="Smarter Mages" label="Smarter mages" complexity="major" cost="1449" costScale="30" />
 				<component id="DaxTweaks:50" name="Add Cowled Menace spellcasters to the list of SCS spellcasters that receive HLA's (unlock their HLA's)" label="Unlock Cowled Menace spellcasters' HLA's for SCS" modId="Dax-Tweaks" alwaysIf="cowledmenace:1000,stratagems:6000" noDisplay="1" complexity="minor" cost="2" />
-				<component id="stratagems:6040" name="Smarter Priests" label="Smarter priests" complexity="major" cost="711" costScale="20" />
-				<component id="stratagems:6100" name="Potions for NPCs" label="Potions for NPCs" complexity="moderate" cost="398" />
-				<component id="stratagems:6200" name="Improved Spiders" label="Improved spiders" engine="bg,eet" complexity="minor" cost="18" />
-				<component id="stratagems:6510" name="Improved fiends and celestials" label="Improved fiends and celestials" complexity="minor" cost="131" />
-				<component id="stratagems:6540" name="Smarter dragons" label="Smarter dragons" complexity="minor" cost="64" />
-				<component id="stratagems:6550" name="Smarter beholders" label="Smarter beholders" complexity="minor" cost="118" />
+				<component id="stratagems:6040" name="Smarter Priests" label="Smarter priests" complexity="major" cost="1056" />
+				<component id="stratagems:6100" name="Potions for NPCs" label="Potions for NPCs" complexity="moderate" cost="420" />
+				<component id="stratagems:6200" name="Improved Spiders" label="Improved spiders" engine="bg,eet" complexity="minor" cost="17" />
+				<component id="stratagems:6510" name="Improved fiends and celestials" label="Improved fiends and celestials" complexity="minor" cost="138" />
+				<component id="stratagems:6540" name="Smarter dragons" label="Smarter dragons" complexity="minor" cost="65" />
+				<component id="stratagems:6550" name="Smarter beholders" label="Smarter beholders" complexity="minor" cost="122" />
 			</mod>
 			<mod id="SwordCoastStratagems" label="BG1 Encounters" engine="bg1,eet" recommended="higherDifficulty" package="encounters" displayIfNot="IE_focus_dedicated_campaigns">
 				<component id="stratagems:6300" name="Smarter sirines and dryads" label="Smarter sirines and dryads" complexity="minor" cost="9" />
@@ -1802,16 +1802,16 @@
 			<component id="ZS_CanIStabYou:102" name="Humanoid ToB bosses can be backstabbed" label="Humanoid ToB bosses can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="3" />
 			<component id="ZS_CanIStabYou:103" name="Yaga-Shura can be backstabbed" label="Yaga-Shura can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="3" />
 			<component id="ZS_CanIStabYou:113" name="Abazigal can be backstabbed (human form)" label="Abazigal can be backstabbed (human form)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="2" />
-			<component id="ZS_CanIStabYou:114" name="Abazigal can be backstabbed (dragon form)" label="Abazigal can be backstabbed (dragon form)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="3" />
+			<component id="ZS_CanIStabYou:114" name="Abazigal can be backstabbed (dragon form)" label="Abazigal can be backstabbed (dragon form)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="2" />
 			<component id="ZS_CanIStabYou:100" name="Beholders can be backstabbed" label="Beholders can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="7" />
 			<component id="ZS_CanIStabYou:104" name="Minotaurs can be backstabbed" label="Minotaurs can be backstabbed" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="7" />
-			<component id="ZS_CanIStabYou:201" name="All spectral creatures are immune to backstab" label="All spectral creatures are immune to Backstab" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="9" />
-			<component id="ZS_CanIStabYou:205" name="All golems are immune to backstab" label="All golems are immune to Backstab" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="8" />
-			<component id="ZS_CanIStabYou:300" name="Every creature marked as able to see through invisibility is automatically immune to backstabs (version 2.6+)" label="Every creature marked as able to see through Invisibility is automatically immune to Backstabs (version 2.6+)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="17" />
-			<component id="ZS_CanIStabYou:302" name="Dragons cannot see through invisibility, except Abazigal" label="Dragons cannot see through Invisibility, except Abazigal" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="7" />
-			<component id="ZS_CanIStabYou:308" name="Sendai cannot see through invisibility" label="Sendai cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="3" />
+			<component id="ZS_CanIStabYou:201" name="All spectral creatures are immune to backstab" label="All spectral creatures are immune to Backstab" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="8" />
+			<component id="ZS_CanIStabYou:205" name="All golems are immune to backstab" label="All golems are immune to Backstab" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="7" />
+			<component id="ZS_CanIStabYou:300" name="Every creature marked as able to see through invisibility is automatically immune to backstabs (version 2.6+)" label="Every creature marked as able to see through Invisibility is automatically immune to Backstabs (version 2.6+)" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="16" />
+			<component id="ZS_CanIStabYou:302" name="Dragons cannot see through invisibility, except Abazigal" label="Dragons cannot see through Invisibility, except Abazigal" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" engine="bg,eet,iwd" complexity="minor" cost="6" />
+			<component id="ZS_CanIStabYou:308" name="Sendai cannot see through invisibility" label="Sendai cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="2" />
 			<component id="ZS_CanIStabYou:309" name="Balthazar cannot see through invisibility" label="Balthazar cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="2" />
-			<component id="ZS_CanIStabYou:310" name="Yaga-Shura cannot see through invisibility" label="Yaga-Shura cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="3" />
+			<component id="ZS_CanIStabYou:310" name="Yaga-Shura cannot see through invisibility" label="Yaga-Shura cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="2" />
 			<component id="ZS_CanIStabYou:311" name="Amelyssan cannot see through invisibility" label="Amelyssan cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="2" />
 		</mod>
 		<alternatives label="Move critical hit immunity from helmets to shields">
@@ -1856,24 +1856,24 @@
 	</content>
 
 	<ui engine="bg,eet,iwd" recommended="ui">
-		<component id="AutoLoot:0" name="Bubb's Auto Loot, for Baldur's Gate Enhanced Edition Games" label="Bubb's Auto Loot" modId="AutoLoot" complexity="minor" cost="160" />
-		<component id="BuffBot-Main" name="BuffBot: In-Game Buff Automation" label="Buffbot: In-game buff automation" modId="bg-eeex-buffbot" displayIf="EEex:1|IEX-Core" complexity="moderate" cost="5" />
+		<component id="AutoLoot:0" name="Bubb's Auto Loot, for Baldur's Gate Enhanced Edition Games" label="Bubb's Auto Loot" modId="AutoLoot" complexity="minor" cost="162" />
+		<component id="BuffBot-Main" name="BuffBot: In-Game Buff Automation" label="Buffbot: In-game buff automation" modId="bg-eeex-buffbot" displayIf="EEex:1|IEX-Core" complexity="moderate" cost="4" />
 		<component id="BuffBot-LuaJIT" name="BuffBot: EEex LuaJIT Support (auto-detected)" label="BuffBot: EEex LuaJIT Support" modId="bg-eeex-buffbot" complexity="minor" alwaysIf="BuffBot-Main" noDisplay="1" cost="2" />
 		<group label="Save game tweaks">
-			<component id="cd_tweaks_personalize_savename_opt6" name="Use scheme: 000000000-[Protagonist] Save-Name" label="Use save filenames scheme: 000000000-[protagonist] save-name" engine="bg,eet,iwd,pst" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3295" complexity="minor" cost="7" />
+			<component id="cd_tweaks_personalize_savename_opt6" name="Use scheme: 000000000-[Protagonist] Save-Name" label="Use save filenames scheme: 000000000-[protagonist] save-name" engine="bg,eet,iwd,pst" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3295" complexity="minor" cost="6" />
 			<component id="cd_tweaks_create_interval_four_saves_15" name="Every 15 minutes (cycle through four saves)" label="Interval saves every 15 minutes" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3354" complexity="minor" cost="8" />
 		</group>
 		<mod id="A7-HiddenGameplayOptions" label="Reveal Hidden Gameplay Options" engine="bg,eet,iwd,pst">
-			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_CHEAT_MENU" name="Improved Cheat Menu" label="Improved Cheat Menu" complexity="minor" cost="34" />
+			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_CHEAT_MENU" name="Improved Cheat Menu" label="Improved Cheat Menu" complexity="minor" cost="33" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_CHEAT_MENU_UPDATE" name="Update resource tables for &quot;Improved Cheat Menu&quot;" label="Update resource tables for Improved Cheat Menu" modId="A7-HiddenGameplayOptions" complexity="minor" cost="32" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-DEATH" name="Improved &quot;Death Screen&quot; options" label="Improved Death Screen options" modId="A7-HiddenGameplayOptions" displayIfNot="infinity_ui:0" complexity="minor" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_DEBUG_MODE" name="Add in-game option &quot;Enable Debug Mode&quot;" label="Enable Debug Mode" modId="A7-HiddenGameplayOptions" complexity="minor" cost="4" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_HOTKEYS_ON_TOOLTIPS" name="Add in-game option &quot;Hotkeys On Tooltips&quot;" label="Hotkeys on tooltips" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ALLOW_SPACEBAR_IN_DIALOGS" name="Add in-game option &quot;Allow Spacebar in Dialogs&quot;" label="Allow spacebar in dialogues" modId="A7-HiddenGameplayOptions" complexity="minor" engine="pst" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_CRITICAL_HIT_SCREEN_SHAKE" name="Add in-game option &quot;Critical Hit Screen Shake&quot;" label="Critical hit screen shake" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
-			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_FOG" name="Add in-game option &quot;Enable Fog&quot;" label="Enable fog" modId="A7-HiddenGameplayOptions" complexity="minor" cost="4" />
+			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_FOG" name="Add in-game option &quot;Enable Fog&quot;" label="Enable fog" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_AOE_RADIUS" name="Add in-game option &quot;Show Area of Effect Range&quot;" label="Show Area of Effect range" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
-			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_CREATE_INTERVAL_SAVES" name="Add in-game options for Tweak Anthology's &quot;Create Interval Saves&quot;" label="Add in-game options for Tweaks Anthology's Create Interval Saves" modId="A7-HiddenGameplayOptions" complexity="minor" cost="4" />
+			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_CREATE_INTERVAL_SAVES" name="Add in-game options for Tweak Anthology's &quot;Create Interval Saves&quot;" label="Add in-game options for Tweaks Anthology's Create Interval Saves" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
 		</mod>
 		<mod id="A7-MiscTweaks" label="Tweaks" unfolded="1">
 			<component id="A7_MISCTWEAKS_DUALCLASS_BACK_BUTTON" name="Reactivate &quot;Back&quot; button in the Dual-Class menu" label="Reactivate 'back' button in the dual-class menu" modId="A7-MiscTweaks" recommended="fixes" complexity="minor" cost="3" />
@@ -1887,12 +1887,12 @@
 				<wizardSlayer label="Wizard Slayer">
 					<component id="SkillsAndAbilitiesDI1" name="Wizard Slayer Kit Enhancements" label="Wizard Slayer Enhancements" displayIf="EEex:1|IEX-Core" modId="skills-and-abilities" desc="Adds Detect Illusions (Set at 100) to the Wizard Slayer. Additionally, each successful hit the Wizard Slayer inflicts on an enemy will bestow a 10% cumulative chance of spell failure on the target and has a 25% chance of casting dispel magic at level 30 on the target. These strikes will bypass protections such as Protection from Normal Weapons, Protection from Magical Weapons, Mantle, Improved Mantle, and Absolute Immunity." recommended="mechanics" complexity="minor" cost="7" />
 				</wizardSlayer>
-				<component id="SkillsAndAbilitiesFighter" name="Add New Fighter Abilities" label="Add new abilities" modId="skills-and-abilities" desc="1st level - Second Wind (Once per day, heal 1d10 + fighter level); 9th level - Indomitable (increase saving throws). HLA: increase thac0 and damage" complexity="minor" cost="81" recommended="extended" />
+				<component id="SkillsAndAbilitiesFighter" name="Add New Fighter Abilities" label="Add new abilities" modId="skills-and-abilities" desc="1st level - Second Wind (Once per day, heal 1d10 + fighter level); 9th level - Indomitable (increase saving throws). HLA: increase thac0 and damage" complexity="minor" cost="92" recommended="extended" />
 				<component id="atweaks:201" name="Instant casting for warrior innates" label="Instant casting for warrior innates" recommended="vanillaPlus" modId="aTweaks" complexity="minor" cost="3" />
 			</fighter>
 			<ranger label="Ranger">
 				<archer label="Improve Archer">
-					<component id="SkillsAndAbilitiesUpdateArcher" name="Update Archer to provide to hit and damage bonuses per the kit description" label="Provide to-hit and damage bonuses per the kit description" modId="skills-and-abilities" complexity="minor" cost="3" recommended="mechanics" />
+					<component id="SkillsAndAbilitiesUpdateArcher" name="Update Archer to provide to hit and damage bonuses per the kit description" label="Provide to-hit and damage bonuses per the kit description" modId="skills-and-abilities" complexity="minor" cost="2" recommended="mechanics" />
 				</archer>
 			</ranger>
 			<paladin label="Paladin">
@@ -1901,7 +1901,7 @@
 			<monk label="Monk">
 				<component id="SkillsAndAbilitiesMonk" name="Update Skills for Monks" label="Add Open Locks, Find/Disarm Traps and Detect Illusion" modId="skills-and-abilities" displayIf="EEex:1|IEX-Core" desc="1 level - Flurry of Blows (extra APR). New HLA - become immune to Time Stop" complexity="minor" cost="3" recommended="lowerDifficulty" />
 			</monk>
-			<component id="SkillsAndAbilitiesBarbarian" name="Barbarian Class (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Barbarian Class" modId="skills-and-abilities" complexity="minor" recommended="extended" cost="25" />
+			<component id="SkillsAndAbilitiesBarbarian" name="Barbarian Class (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Barbarian Class" modId="skills-and-abilities" complexity="minor" recommended="extended" cost="28" />
 		</warriors>
 		<rogues label="Rogues" desc="Thief/bard">
 			<thief label="Thief">
@@ -1922,7 +1922,7 @@
 		</rogues>
 		<spellcasters label="Spellcasters" desc="Druid/cleric/mage/sorcerer/shaman">
 			<cleric label="Cleric">
-				<component id="SkillsAndAbilitiesFavoredSoul" name="Favored Soul (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Favored Soul Class" modId="skills-and-abilities" complexity="minor" recommended="extended" cost="5" />
+				<component id="SkillsAndAbilitiesFavoredSoul" name="Favored Soul (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Favored Soul Class" modId="skills-and-abilities" complexity="minor" recommended="extended" cost="4" />
 				<component id="SkillsAndAbilitiesDivineDomains" name="3.5 Edition Divine Domains for Clerics" label="3.5 Edition Divine Domains for Clerics" modId="skills-and-abilities" />
 			</cleric>
 			<druid label="Druid">
@@ -1943,7 +1943,7 @@
 				<component id="SkillsAndAbilitiesWeaponProf2" name="[Allow fighter multiclasses to achieve higher Weapon Proficiency] Allow Fighter Multiclasses to Achieve High Master (4 pips) in Weapon Proficiencies" label="High master (4 pips)" modId="skills-and-abilities" complexity="minor" />
 				<component id="SkillsAndAbilitiesWeaponProf3" name="[Allow fighter multiclasses to achieve higher Weapon Proficiency] Allow Fighter Multiclasses to Achieve Grand Master (5 pips) in Weapon Proficiencies" label="Grand master (5 pips)" modId="skills-and-abilities" complexity="minor" />
 			</alternatives>
-			<component id="cd_tweaks_casting_in_armor" name="Allow Arcane Spellcasting in Heavy Armor" label="Allow arcane spellcasting in heavy armor (with penalties)" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2120" complexity="minor" cost="22" />
+			<component id="cd_tweaks_casting_in_armor" name="Allow Arcane Spellcasting in Heavy Armor" label="Allow arcane spellcasting in heavy armor (with penalties)" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" recommended="mechanics" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2120" complexity="minor" cost="24" />
 			<component id="SkillsAndAbilitiesClericThief" name="Adjust Cleric/Thief Actionbar" label="Adjust cleric/thief action bar" displayIf="EEex:1|IEX-Core" modId="skills-and-abilities" complexity="minor" cost="3" recommended="extended" />
 			<component id="D5_REVISED_DUAL_CLASS_REQS" name="Lower Dual-Class Requirements" label="Lower dual-class requirements" modId="SubtleD_Stat_Overhauls" recommended="lowerDifficulty" complexity="minor" />
 		</multi>
@@ -1951,17 +1951,17 @@
 			<weapons label="Weapon Tweaks">
 				<component id="ac-miscellaneous-bgarchery" name="BG-style archery for SoA/ToB" label="BG-style archery" modId="AC-Miscellaneous-Tweaks" engine="bg,eet" recommended="lowerDifficulty" complexity="minor" cost="2" />
 				<component id="SkillsAndAbilitiesSTR" name="2H Weapon Additional Strength Bonus" label="2H weapon additional STR bonus" modId="skills-and-abilities" recommended="lowerDifficulty" complexity="minor" cost="7" />
-				<component id="MorpheusTweaks-Katanas" name="Make all katanas two-handed (with two-handed animations; 1d10 becomes 1d12)" label="Make all katanas two-handed" modId="morpheus562s-tweaks" engine="bg,eet,iwd" recommended="extended" complexity="minor" cost="11" />
-				<component id="ForgottenArmament-BucklersWithTwoHandedMelee" name="Use Bucklers with Two-Handed Weapons" label="Use Bucklers with Two-Handed Weapons" modId="forgotten-armament" recommended="extended" complexity="minor" cost="16" />
+				<component id="MorpheusTweaks-Katanas" name="Make all katanas two-handed (with two-handed animations; 1d10 becomes 1d12)" label="Make all katanas two-handed" modId="morpheus562s-tweaks" engine="bg,eet,iwd" recommended="extended" complexity="minor" cost="12" />
+				<component id="ForgottenArmament-BucklersWithTwoHandedMelee" name="Use Bucklers with Two-Handed Weapons" label="Use Bucklers with Two-Handed Weapons" modId="forgotten-armament" recommended="extended" complexity="minor" cost="17" />
 			</weapons>
 			<group label="HLAs">
 				<component id="SkillsAndAbilitiesNewHLA" name="Add New HLAs for ALL Classes and Kits" label="Add new HLAs for all classes and kits" modId="skills-and-abilities" complexity="minor" cost="31" recommended="extended" />
 				<component id="SkillsAndAbilitiesUpdateHLA" name="Update Existing HLAs" label="Update existing HLAs" modId="skills-and-abilities" complexity="minor" cost="3" recommended="extended" />
 			</group>
-			<component id="MorpheusTweaks-Subraces" name="Add Subraces to Character Creation (requires EEex)" label="Add subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" recommended="extended" complexity="moderate" displayIf="EEex:1|IEX-Core" cost="14" />
+			<component id="MorpheusTweaks-Subraces" name="Add Subraces to Character Creation (requires EEex)" label="Add subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" recommended="extended" complexity="moderate" displayIf="EEex:1|IEX-Core" cost="13" />
 			<component id="MorpheusTweaks-SubracesNPCs" name="Recruitable NPCs get subraces" label="Recruitable NPCs get subraces" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="minor" noDisplay="1" alwaysIf="MorpheusTweaks-Subraces" cost="12" />
-			<component id="Continuous_Morpheus_Subraces" name="Morpheus Tweaks subraces for mod NPCs" label="Morpheus Tweaks subraces for mod NPCs" modId="Continuous_End" engine="bg,eet" complexity="minor" noDisplay="1" alwaysIf="MorpheusTweaks-SubracesNPCs" cost="8" />
-			<component id="MorpheusTweaks-EnergyDamage" name="Radiant and Negative Energy" label="Radiant and Negative Energy" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="moderate" recommended="extended" cost="44" />
+			<component id="Continuous_Morpheus_Subraces" name="Morpheus Tweaks subraces for mod NPCs" label="Morpheus Tweaks subraces for mod NPCs" modId="Continuous_End" engine="bg,eet" complexity="minor" noDisplay="1" alwaysIf="MorpheusTweaks-SubracesNPCs" cost="7" />
+			<component id="MorpheusTweaks-EnergyDamage" name="Radiant and Negative Energy" label="Radiant and Negative Energy" modId="morpheus562s-tweaks" engine="bg,eet,iwd" complexity="moderate" recommended="extended" cost="46" />
 			<component id="SADOEE-QOL-ALLIES-CLEAR-FOG" name="Allies clear the fog of war: summons, familiars, charmed creatures and quest allies reveal the map around them" label="Allies clear the fog of war" modId="SadoEE" engine="bg,eet,iwd" recommended="extended" complexity="minor" cost="5" />
 		</universal>
 		<stats label="Stats">
@@ -1972,7 +1972,7 @@
 					<component id="D5_REDUCED_HD" name="Reduced hit points" label="Make the new average lower than vanilla" modId="SubtleD_Stat_Overhauls" recommended="higherDifficulty" complexity="moderate" cost="11" />
 				</alternatives>
 			</hp>
-			<component id="D5_REVISED_ABILITY_SCORES" name="Ability Score Overhaul" label="Ability score overhaul" desc="Helps to make all stats useful" modId="SubtleD_Stat_Overhauls" complexity="major" cost="160" recommended="mechanics" />
+			<component id="D5_REVISED_ABILITY_SCORES" name="Ability Score Overhaul" label="Ability score overhaul" desc="Helps to make all stats useful" modId="SubtleD_Stat_Overhauls" complexity="major" cost="165" recommended="mechanics" />
 			<component id="HouseTweaks:9" name="Constitution Bonuses for All Classes + Regeneration Changes" label="CON bonuses for all classes + speed-up regeneration" modId="House-Rule-Tweaks" complexity="moderate" recommended="mechanics" cost="3" />
 			<component id="cd_tweaks_exceptional_strength_weight_limits" name="Exceptional Strength Weight Limit Changes [sarevok57]" label="Exceptional STR weight limit changes" modId="Tweaks-Anthology" recommended="mechanics" engine="bg,eet,iwd,pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2500" complexity="minor" cost="7" />
 			<component id="D5_ABILITY_SCORE_SPELL_SLOTS" name="Stat-based Bonus Spell Slots" label="Consider more stats for bonus spell slots" modId="SubtleD_Stat_Overhauls" recommended="mechanics" complexity="minor" cost="10" />
@@ -1997,11 +1997,11 @@
 					<component id="cd_tweaks_weapon_styles_for_all" name="Weapon Styles for All" label="Weapon Styles for all" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2060" complexity="moderate" />
 				</group>
 				<mod id="skills-and-abilities" label="Skills And Abilities">
-					<component id="SkillsAndAbilitiesWeapStyle" name="Update Weapon Fighting Styles" label="Update weapon Fighting Styles" complexity="moderate" recommended="mechanics" cost="7" />
+					<component id="SkillsAndAbilitiesWeapStyle" name="Update Weapon Fighting Styles" label="Update weapon Fighting Styles" complexity="moderate" recommended="mechanics" cost="6" />
 					<alternatives label="Overhaul Proficiency System - add new Proficiencies and Weapon Styles">
 						<component id="SkillsAndAbilitiesNewProf1" name="Vanilla Proficiency Progression" label="Vanilla Proficiency Progression" default="1" complexity="minor" />
 						<component id="SkillsAndAbilitiesNewProf2" name="Accelerated Proficiency Progression" label="Accelerated Proficiency Progression" complexity="moderate" />
-						<component id="SkillsAndAbilitiesNewProf3" name="NWN2 Style Proficiency Progression" label="NWN2-style Proficiency Progression" complexity="major" cost="239" recommended="mechanics" costScale="22" />
+						<component id="SkillsAndAbilitiesNewProf3" name="NWN2 Style Proficiency Progression" label="NWN2-style Proficiency Progression" complexity="major" cost="631" recommended="mechanics" />
 						<component id="SkillsAndAbilitiesHybridFeats" name="3.5 Edition Feat System - Replace weapon proficiency allocation with feats" label="3.5 Edition Feat System - Replace weapon proficiency allocation with feats" modId="skills-and-abilities" engine="eet,iwd" complexity="major" displayIf="EEex:1|IEX-Core" cost="434" />
 					</alternatives>
 				</mod>
@@ -2011,7 +2011,7 @@
 
 	<mechanics>
 		<rogues>
-			<component id="SkillsAndAbilitiesWarlock" name="Warlock (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Warlock class" modId="skills-and-abilities" complexity="minor" recommended="extended" cost="10" />
+			<component id="SkillsAndAbilitiesWarlock" name="Warlock (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Warlock class" modId="skills-and-abilities" complexity="minor" recommended="extended" cost="9" />
 		</rogues>
 	</mechanics>
 
@@ -2027,7 +2027,7 @@
 			<component modId="SadoEE" id="SADOEE-QOL-MOUSE-BUTTONS" name="Mouse buttons: middle click, buttons 4 to 8 and the wheel, alone or with Shift / Ctrl / Alt, run any action of the game's keybindings or attack-move (button 4 by default), set in the SadoEE options page (requires EEex)" label="Add mouse buttons handling"  complexity="minor" displayIf="EEex:1|IEX-Core" cost="3" />
 			<component modId="SadoEE" id="SADOEE-QOL-ATTACK-MOVE" name="Attack-move: the selected party walks to the cursor fighting every enemy seen on the way, RTS style; bound by the Mouse buttons component (button 4 by default) (requires EEex)" label="Attack-move: the selected party walks to the cursor fighting every enemy seen on the way, RTS style; bound by the Mouse buttons component (button 4 by default) (requires EEex)" complexity="minor" noDisplay="1" alwaysIf="SADOEE-QOL-MOUSE-BUTTONS" cost="3" />
 			<component modId="SadoEE" id="SADOEE-PARTY-BIG" name="Big party: 7 to 32 members (an extra portrait bar, the game's scripts and dialogues extended to members 7+)" label="Allow more than 6 party members" complexity="moderate" cost="884" displayIfNot="IE_focus_dedicated_campaigns" />
-			<component modId="SadoEE" id="SADOEE-QOL-KEEP-GEAR" name="Party keeps its gear on death" label="Party keeps its gear on death" complexity="moderate" displayIf="EEex:1|IEX-Core" cost="4" />
+			<component modId="SadoEE" id="SADOEE-QOL-KEEP-GEAR" name="Party keeps its gear on death" label="Party keeps its gear on death" complexity="moderate" displayIf="EEex:1|IEX-Core" cost="3" />
 		</sadoee>
 	</ui>
 
@@ -2037,7 +2037,7 @@
 		<component id="cd_tweaks_colorblind_overlays" name="Enhanced Overlays for Colorblind Players [Fouinto]" label="Enhanced overlays for colorblind players" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_220" complexity="minor" />
 		<sadoee label="SadoEE enhancements" engine="bg,eet" recommended="lowerDifficulty">
 			<!--component modId="SadoEE" id="SADOEE-MAIN-BG2-LOOK" name="Baldur's Gate II look (recommended)" label="Common stash" complexity="moderate" /-->
-			<component modId="SadoEE" id="SADOEE-QOL-VALUABLE-CONTAINERS" name="Valuable containers: containers holding something valuable (high value/weight, magical, jewelry, gem, scroll) get a permanent gold outline (requires EEex)" label="Highlight containers holding something valuable" complexity="minor" displayIf="EEex:1|IEX-Core" cost="4" />
+			<component modId="SadoEE" id="SADOEE-QOL-VALUABLE-CONTAINERS" name="Valuable containers: containers holding something valuable (high value/weight, magical, jewelry, gem, scroll) get a permanent gold outline (requires EEex)" label="Highlight containers holding something valuable" complexity="minor" displayIf="EEex:1|IEX-Core" cost="3" />
 			<component modId="SadoEE" id="SADOEE-QOL-PASSIVE-TRAPS" name="Passive trap detection: thieves spot traps without the Find Traps mode (requires EEex)" label="Passive trap detection" desc="Thieves spot traps without the Find Traps mode" complexity="moderate" displayIf="EEex:1|IEX-Core" cost="3" />
 			<component modId="SadoEE" id="SADOEE-QOL-AUTO-DISARM" name="Automatic trap disarming: out of combat, every idle thief with trap detection on disarms the detected traps she can; a click on a trapped or locked container sends the best disarmer, lockpicker or basher (requires EEex)" label="Automatic trap disarming" desc="Out of combat, every idle thief with trap detection on disarms the detected traps she can; a click on a trapped or locked container sends the best disarmer, lockpicker or basher" complexity="moderate" displayIf="EEex:1|IEX-Core" cost="4" />
 		</sadoee>
@@ -2118,7 +2118,7 @@
 				<component id="ZG-GRAION-STORES-FROMPLAYERS-200" name="Increase to 200%" label="Increase to 200%" complexity="moderate" />
 			</alternatives>
 		</mod>
-		<component id="DaxTweaks:400" name="Charisma Affects Store Prices More (klatu revised)" label="Charisma affects store prices more" modId="Dax-Tweaks" recommended="blendWell" complexity="moderate" cost="3" />
+		<component id="DaxTweaks:400" name="Charisma Affects Store Prices More (klatu revised)" label="Charisma affects store prices more" modId="Dax-Tweaks" recommended="blendWell" complexity="moderate" cost="2" />
 		<alternatives label="Alter identification mechanics" engine="bg,eet,iwd,pst">
 			<group label="Make it more strict" recommended="higherDifficulty" package="strictIdentification">
 				<component id="cd_tweaks_shopkeeper_id_lore" name="Identification ability is based on storekeeper's lore" label="Identification ability is limited to Storekeeper's Lore" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" desc="Any storekeeper can identify items up to their personal Lore value, regardless of class." readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2191" complexity="moderate" cost="16" />
@@ -2127,15 +2127,15 @@
 			<component id="cd_tweaks_id_all_items" name="Identify All Items" label="Identify all items" modId="Tweaks-Anthology" recommended="lowerDifficulty" package="disableIdentification" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3020" complexity="major" />
 		</alternatives>
 		<mod id="Tweaks-Anthology" label="Increase item stacks">
-			<component id="cd_tweaks_increase_ammo_stacks_120" name="Stacks of 120" label="Ammo stacks of 120" engine="bg,eet,iwd,pst" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3083" complexity="moderate" cost="10" />
-			<component id="cd_tweaks_increase_gem_stacks_120" name="Stacks of 120" label="Gem stacks of 120" engine="bg,eet,iwd,pst" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3093" complexity="moderate" cost="68" />
-			<component id="cd_tweaks_increase_potion_stacks_120" name="Stacks of 120" label="Potion stacks of 120" engine="bg,eet,iwd,pst" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3103" complexity="moderate" cost="9" />
-			<component id="cd_tweaks_increase_scroll_stacks_120" name="Stacks of 120" label="Scroll stacks of 120" engine="bg,eet,iwd,pst" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3113" complexity="moderate" cost="103" />
+			<component id="cd_tweaks_increase_ammo_stacks_120" name="Stacks of 120" label="Ammo stacks of 120" engine="bg,eet,iwd,pst" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3083" complexity="moderate" cost="8" />
+			<component id="cd_tweaks_increase_gem_stacks_120" name="Stacks of 120" label="Gem stacks of 120" engine="bg,eet,iwd,pst" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3093" complexity="moderate" cost="95" />
+			<component id="cd_tweaks_increase_potion_stacks_120" name="Stacks of 120" label="Potion stacks of 120" engine="bg,eet,iwd,pst" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3103" complexity="moderate" cost="8" />
+			<component id="cd_tweaks_increase_scroll_stacks_120" name="Stacks of 120" label="Scroll stacks of 120" engine="bg,eet,iwd,pst" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3113" complexity="moderate" cost="59" />
 		</mod>
 		<group label="Stores">
 			<component id="cd_tweaks_stores_buy_all_items" name="Stores Purchase All Item Types" label="Stores purchase all item types" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" recommended="lowerDifficulty" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3205" complexity="moderate" />
 			<component id="cd_tweaks_no_store_depreciation" name="No Depreciation in Stores" label="No depreciation in stores" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" recommended="lowerDifficulty" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3320" complexity="moderate" />
-			<component id="cd_tweaks_sellable_items" name="Sellable Items [icelus]" label="Sellable items" engine="bg,eet,iwd,pst" modId="Tweaks-Anthology" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3200" complexity="minor" cost="10" />
+			<component id="cd_tweaks_sellable_items" name="Sellable Items [icelus]" label="Sellable items" engine="bg,eet,iwd,pst" modId="Tweaks-Anthology" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3200" complexity="minor" cost="9" />
 		</group>
 		<group label="Ammo Recovery">
 			<component id="cd_tweaks_recover_ammo_25_enemy_only" name="25% chance to recover after a successful hit, vs. enemies only" label="25% chance to recover ammo after a successful hit, vs. enemies only" modId="Tweaks-Anthology" recommended="lowerDifficulty" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3264" complexity="moderate" cost="10" />
@@ -2143,10 +2143,10 @@
 		</group>
 		<component id="cd_tweaks_triple_class_hla_table" name="Triple-Class HLA Tables" label="Triple-class HLA tables" modId="Tweaks-Anthology" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2300" complexity="minor" cost="7" />
 		<component id="cd_tweaks_no_traps_or_locks" name="Remove traps completely" label="Remove all traps" modId="Tweaks-Anthology" engine="bg,eet,iwd,pst" recommended="lowerDifficulty" package="disableTraps" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3130" complexity="major" />
-		<component id="cd_tweaks_force_all_dialogue_to_pause" name="Force All Dialogue to Pause Game" label="Force all dialogue to pause game" engine="bg,eet,iwd,pst" recommended="adjustments" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_130" complexity="minor" cost="9" />
-		<component id="cd_tweaks_sensible_regeneration_when_traveling" name="Sensible Regeneration When Traveling" label="Sensible regeneration when traveling" engine="bg,eet,iwd,pst" recommended="adjustments" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3380" complexity="minor" cost="13" />
-		<component id="cd_tweaks_reveal_city_areas" name="Reveal City Maps When Entering Area" label="Reveal city maps when entering area" engine="bg,eet,iwd,pst" recommended="adjustments" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_1100" complexity="minor" cost="7" />
-		<component id="XGTCumulativeCasterLevels:100" name="Allow Caster Levels Bonuses and Penalties to Accumulate" label="Allow caster levels bonuses and penalties to accumulate" recommended="fixes" modId="XGTCumulativeCasterLevels" displayIf="EEex:1|IEX-Core" complexity="minor" cost="35" />
+		<component id="cd_tweaks_force_all_dialogue_to_pause" name="Force All Dialogue to Pause Game" label="Force all dialogue to pause game" engine="bg,eet,iwd,pst" recommended="adjustments" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_130" complexity="minor" cost="8" />
+		<component id="cd_tweaks_sensible_regeneration_when_traveling" name="Sensible Regeneration When Traveling" label="Sensible regeneration when traveling" engine="bg,eet,iwd,pst" recommended="adjustments" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3380" complexity="minor" cost="14" />
+		<component id="cd_tweaks_reveal_city_areas" name="Reveal City Maps When Entering Area" label="Reveal city maps when entering area" engine="bg,eet,iwd,pst" recommended="adjustments" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_1100" complexity="minor" cost="6" />
+		<component id="XGTCumulativeCasterLevels:100" name="Allow Caster Levels Bonuses and Penalties to Accumulate" label="Allow caster levels bonuses and penalties to accumulate" recommended="fixes" modId="XGTCumulativeCasterLevels" displayIf="EEex:1|IEX-Core" complexity="minor" cost="29" />
 	</adjustments>
 
 	<randomisation engine="bg,eet" displayIfNot="IE_focus_dedicated_campaigns">
