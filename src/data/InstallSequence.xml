@@ -1724,12 +1724,14 @@
 	<combat recommended="higherDifficulty">
 		<ai label="AI enhancements / Sword Coast Stratagems (SCS)" recommended="combat">
 			<component id="METweaks:2400" name="Make enemies change their attack targets more quickly" label="Make enemies change their attack targets more quickly" recommended="combat" modId="Olvyn-Tweaks" engine="bg,iwd,eet" complexity="minor" cost="13" />
+			<mod id="SwordCoastStratagems" label="AI Enhancements Initialization" engine="bg,eet,iwd">
+				<component id="stratagems:5900" name="Initialise AI components (required for all tactical and AI components)" label="Initialise AI components (required for all tactical and AI components)" complexity="major" cost="314" />
+			</mod>
 			<mod id="SwordCoastStratagems" label="AI Enhancements Initialization" engine="iwd">
 				<component id="stratagems:6020" name="Smarter general AI and better calls for help" label="Smarter general AI and better calls for help" complexity="major" />
 				<component id="stratagems:6700" name="Revised Icewind Dale Undead" label="Revised Icewind Dale undead" complexity="moderate" />
 			</mod>
 			<mod id="SwordCoastStratagems" label="AI Enhancements Initialization" engine="bg,eet">
-				<component id="stratagems:5900" name="Initialise AI components (required for all tactical and AI components)" label="Initialise AI components (required for all tactical and AI components)" complexity="major" cost="314" />
 				<component id="stratagems:6000" name="Smarter general AI" label="Smarter general AI" complexity="major" cost="521" />
 				<component id="stratagems:6010" name="Better calls for help" label="Better calls for help" complexity="major" cost="47" />
 			</mod>
