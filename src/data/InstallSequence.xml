@@ -45,12 +45,12 @@
 			</alternatives>
 		</mod>
 		<component id="B3-BubbsSpellMenuExtended-Main" name="Bubb's Spell Menu Extended" label="Bubb's Spell Menu Extended" modId="Bubbs-Spell-Menu-Extended" recommended="ui" complexity="moderate" cost="1" />
-		<component id="A7-LEVELUPTWEAKS-MAIN" name="Enable &quot;level up&quot; icon activation switch in baldur.lua" label="Enable Level Up icon activation switch in baldur.lua" core="1" modId="A7-LevelUpTweaks" engine="pst" recommended="ui" complexity="minor" />
-		<component id="A7-LEVELUPTWEAKS-ICON_IN_PORTRAIT" name="Move &quot;level up&quot; icon into character portrait" label="Move Level Up icon into character portrait" modId="A7-LevelUpTweaks" engine="pst" recommended="ui" complexity="minor" />
-		<component id="A7-RESIZEABLECOMBATLOG-MAIN" name="Freely resizeable combat log" label="Freely resizable combat log"  modId="A7-ResizeableCombatLog" engine="pst" recommended="ui" complexity="minor" />
+		<component id="A7-LEVELUPTWEAKS-MAIN" name="Enable &quot;level up&quot; icon activation switch in baldur.lua" label="Enable Level Up icon activation switch in baldur.lua" core="1" modId="A7-LevelUpTweaks" engine="pst" recommended="ui" complexity="minor" cost="1" />
+		<component id="A7-LEVELUPTWEAKS-ICON_IN_PORTRAIT" name="Move &quot;level up&quot; icon into character portrait" label="Move Level Up icon into character portrait" modId="A7-LevelUpTweaks" engine="pst" recommended="ui" complexity="minor" cost="1" />
+		<component id="A7-RESIZEABLECOMBATLOG-MAIN" name="Freely resizeable combat log" label="Freely resizable combat log"  modId="A7-ResizeableCombatLog" engine="pst" recommended="ui" complexity="minor" cost="1" />
 		<component id="A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_TRANSLUCENT" name="Translucent" label="Make selection circles translucent"  modId="A7-MiscTweaks" engine="pst" complexity="minor" />
-		<component id="A7_MISCTWEAKS_BREAKABLE_CUTSCENES_PSTEE" name="Breakable cutscenes" label="Breakable cutscenes" modId="A7-MiscTweaks" engine="pst" recommended="ui" complexity="minor" />
-		<component id="cd_tweaks_chapter_saves_in_pstee" name="Automatic &quot;Chapter Saves&quot; in PsT:EE" label="Automatic chapter saves" modId="Tweaks-Anthology" engine="pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3370" recommended="ui" complexity="minor" />
+		<component id="A7_MISCTWEAKS_BREAKABLE_CUTSCENES_PSTEE" name="Breakable cutscenes" label="Breakable cutscenes" modId="A7-MiscTweaks" engine="pst" recommended="ui" complexity="minor" cost="2" />
+		<component id="cd_tweaks_chapter_saves_in_pstee" name="Automatic &quot;Chapter Saves&quot; in PsT:EE" label="Automatic chapter saves" modId="Tweaks-Anthology" engine="pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3370" recommended="ui" complexity="minor" cost="9" />
 		<component id="bg-redux-movement:0" name="BG Pathfinding Redux: allied movement and spacing (BGEE / SoD / BG2EE preview)" label="BG Pathfinding Redux: allied movement and spacing (BGEE / SoD / BG2EE preview)" modId="bg-pathfinding-redux" engine="bg,eet" recommended="fixes" package="EEex" complexity="minor" displayIf="EEex:1|IEX-Core" cost="1" />
 	</ui>
 
@@ -1045,13 +1045,13 @@
 		</iwd>
 		<pst label="PST" engine="pst">
 			<quest label="Quests and Encounters">
-				<component id="A7-PST-UB-RELOADED-ALL" name="All Recommended PS:T Unfinished Business Components" label="PS:T Unfinished Business - Reloaded" modId="PST-UB-reloaded" engine="pst" complexity="moderate" recommended="vanillaPlus" />
-				<component id="A7-PST-UB-RELOADED-EXPANDED_DEIONARRA_TRUTH" name="Expanded Deionarra's Truth Mod" label="PS:T UB - Expanded Deionarra's Truth Mod" modId="PST-UB-reloaded" engine="pst" complexity="minor" recommended="vanillaPlus" />
+				<component id="A7-PST-UB-RELOADED-ALL" name="All Recommended PS:T Unfinished Business Components" label="PS:T Unfinished Business - Reloaded" modId="PST-UB-reloaded" engine="pst" complexity="moderate" recommended="vanillaPlus" cost="23" />
+				<component id="A7-PST-UB-RELOADED-EXPANDED_DEIONARRA_TRUTH" name="Expanded Deionarra's Truth Mod" label="PS:T UB - Expanded Deionarra's Truth Mod" modId="PST-UB-reloaded" engine="pst" complexity="minor" recommended="vanillaPlus" cost="2" />
 				<mod modId="blizzard-in-baator" engine="pst" recommended="extended" >
-					<component id="BlizzardinBaator:0" name="Blizzard in Baator" label="BlizzardinBaator - Blizzard in Baator" complexity="major" />
-					<component id="BlizzardinBaator:1" name="English" label="BlizzardinBaator - English Character Voices" alwaysIf="BlizzardinBaator:0" noDisplay="1" complexity="minor" />
-					<component id="BlizzardinBaator:3" name="English (FULL HD)" label="BlizzardinBaator - English Movies (FULL HD)" alwaysIf="BlizzardinBaator:0" noDisplay="1" complexity="minor" />
-					<component id="BlizzardinBaator:7" name="Restore footsteps/movement sounds, absent in the base game" label="BlizzardinBaator - Restore Footsteps/Movement Sounds, Absent in the Base Game" alwaysIf="BlizzardinBaator:0" noDisplay="1" complexity="minor" />
+					<component id="BlizzardinBaator:0" name="Blizzard in Baator" label="BlizzardinBaator - Blizzard in Baator" complexity="major" cost="64" />
+					<component id="BlizzardinBaator:1" name="English" label="BlizzardinBaator - English Character Voices" alwaysIf="BlizzardinBaator:0" noDisplay="1" complexity="minor" cost="3" />
+					<component id="BlizzardinBaator:3" name="English (FULL HD)" label="BlizzardinBaator - English Movies (FULL HD)" alwaysIf="BlizzardinBaator:0" noDisplay="1" complexity="minor" cost="2" />
+					<component id="BlizzardinBaator:7" name="Restore footsteps/movement sounds, absent in the base game" label="BlizzardinBaator - Restore Footsteps/Movement Sounds, Absent in the Base Game" alwaysIf="BlizzardinBaator:0" noDisplay="1" complexity="minor" cost="1" />
 				</mod>
 			</quest>
 			<items label="Items">
@@ -1060,8 +1060,8 @@
 				</add>
 			</items>
 			<tweaks label="Tweaks">
-				<component id="cd_tweaks_reset_undersigil_fow" name="Reset UnderSigil Fog of War" label="Reset Undersigil Fog of War" modId="Tweaks-Anthology" engine="pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3360" complexity="minor" recommended="blendWell" />
-				<component id="MortuaryBeGone:0" name="Mortuary Be Gone" label="Mortuary Be Gone" modId="MortuaryBeGone" engine="pst" recommended="extended" />
+				<component id="cd_tweaks_reset_undersigil_fow" name="Reset UnderSigil Fog of War" label="Reset Undersigil Fog of War" modId="Tweaks-Anthology" engine="pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3360" complexity="minor" recommended="blendWell" cost="3" />
+				<component id="MortuaryBeGone:0" name="Mortuary Be Gone" label="Mortuary Be Gone" modId="MortuaryBeGone" engine="pst" recommended="extended" cost="2" />
 			</tweaks>
 		</pst>
 		<universalBg label="Common BG1/BG2" engine="bg,eet" displayIfNot="IE_focus_dedicated_campaigns">
@@ -1634,8 +1634,8 @@
 			<component id="remastered_spell_icons:0" name="Install Remastered Spell Icons Core Component" label="Core component" core="1" complexity="moderate" cost="16" />
 			<component id="remastered_spell_icons:1" name="Use IWD:EE Colors (Green icons for summoning spells)" label="Use IWD:EE colors" desc="Green icons for summoning spells" complexity="minor" cost="3" engine="bg,eet" />
 		</mod>
-		<component id="cd_tweaks_static_pst_npc_portraits_status" name="Visualize health and status changes" label="Static character portraits" desc="With health and status changes visualization" engine="pst" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_270" complexity="minor" />
-		<component id="A7_MISCTWEAKS_UPSCALED_PORTRAITS_PSTEE" name="High-resolution character portraits" label="Argent's Miscellaneous Tweaks - High-Resolution Character Portraits" modId="A7-MiscTweaks" engine="pst" complexity="minor" />
+		<component id="cd_tweaks_static_pst_npc_portraits_status" name="Visualize health and status changes" label="Static character portraits" desc="With health and status changes visualization" engine="pst" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_270" complexity="minor" cost="3" />
+		<component id="A7_MISCTWEAKS_UPSCALED_PORTRAITS_PSTEE" name="High-resolution character portraits" label="Argent's Miscellaneous Tweaks - High-Resolution Character Portraits" modId="A7-MiscTweaks" engine="pst" complexity="minor" cost="2" />
 		<component id="HouseTweaks:51" name="House Tweaks: Remove Unnecessary Persistent Visuals from Long-Duration Spells" label="Remove unnecessary persistent visuals from long-duration spells" modId="House-Rule-Tweaks" complexity="minor" cost="22" />
 		<mod id="AC-Miscellaneous-Tweaks" label="AC Miscellaneous Tweaks">
 			<component id="ac-miscellaneous-misctweaks" name="Miscellaneous Tweaks" label="AC miscellaneous tweaks" complexity="minor" cost="3" />
@@ -1884,7 +1884,7 @@
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-DEATH" name="Improved &quot;Death Screen&quot; options" label="Improved Death Screen options" modId="A7-HiddenGameplayOptions" displayIfNot="infinity_ui:0" complexity="minor" engine="bg,eet,iwd" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_DEBUG_MODE" name="Add in-game option &quot;Enable Debug Mode&quot;" label="Enable Debug Mode" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_HOTKEYS_ON_TOOLTIPS" name="Add in-game option &quot;Hotkeys On Tooltips&quot;" label="Hotkeys on tooltips" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
-			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ALLOW_SPACEBAR_IN_DIALOGS" name="Add in-game option &quot;Allow Spacebar in Dialogs&quot;" label="Allow spacebar in dialogues" modId="A7-HiddenGameplayOptions" complexity="minor" engine="pst" />
+			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ALLOW_SPACEBAR_IN_DIALOGS" name="Add in-game option &quot;Allow Spacebar in Dialogs&quot;" label="Allow spacebar in dialogues" modId="A7-HiddenGameplayOptions" complexity="minor" engine="pst" cost="1" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_CRITICAL_HIT_SCREEN_SHAKE" name="Add in-game option &quot;Critical Hit Screen Shake&quot;" label="Critical hit screen shake" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_FOG" name="Add in-game option &quot;Enable Fog&quot;" label="Enable fog" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" engine="bg,eet,iwd" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_AOE_RADIUS" name="Add in-game option &quot;Show Area of Effect Range&quot;" label="Show Area of Effect range" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" engine="bg,eet,iwd" />
