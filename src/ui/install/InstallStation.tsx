@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { useInstallRun } from '../../hooks/useInstallRun'
 import { isStepDurationLive, sumStepDurationsMs } from '../../lib/install/formatDuration'
-import { canUninstallBackState, nextActionableCursor, stepIndexById } from '../../lib/install/cursor'
+import { canUninstallBackState, isStepDone, nextActionableCursor, stepIndexById } from '../../lib/install/cursor'
 import {
   buildInstallFinishedSummary,
   stagedFoldersForGameDir,
@@ -64,7 +64,7 @@ import {
   StopIcon,
 } from './InstallControlIcons'
 import { DurationClock } from './DurationClock'
-import { estimateInstall } from '../../lib/install/installEstimate'
+import { estimateInstall, installProgressPercent } from '../../lib/install/installEstimate'
 import { InstallEstimate } from './InstallEstimate'
 import { IconTip } from '../IconTip'
 import { useToast } from '../toasts/toastContext'
@@ -659,18 +659,13 @@ export function InstallStation({
 
   const statusText = useMemo(() => {
     if (!run) return `${planSteps.length} steps planned`
-    const done = run.steps.filter(
-      (s) =>
-        s.status === 'succeeded' ||
-        s.status === 'succeededWithWarnings' ||
-        s.status === 'alreadyInstalled' ||
-        s.status === 'skipped',
-    ).length
+    const done = run.steps.filter((step) => isStepDone(step.status)).length
+    const progress = `${done}/${run.steps.length} (${installProgressPercent(filterRows)}%)`
     if (run.runState === 'completed') {
-      return `Installation finished · ${done}/${run.steps.length}`
+      return `Installation finished · ${progress}`
     }
-    return `${done}/${run.steps.length} - ${run.runState}`
-  }, [run, planSteps.length])
+    return `${progress} - ${run.runState}`
+  }, [run, planSteps.length, filterRows])
 
   const finishedSummary = useMemo(() => {
     if (!run || run.runState !== 'completed') return null

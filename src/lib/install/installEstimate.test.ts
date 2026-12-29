@@ -1,10 +1,31 @@
 import { describe, expect, it } from 'vitest'
-import { estimateInstall, formatEstimate, remainingInstallMs } from './installEstimate'
+import { estimateInstall, formatEstimate, installProgressPercent, remainingInstallMs } from './installEstimate'
 
 const done = { status: 'succeeded', modId: 'A', effectiveCost: 6, durationMs: 6000 } as const
 const queued = { ...done, status: 'queued', durationMs: null } as const
 const unknown = { ...queued, effectiveCost: null }
 const samples = (count: number) => Array.from({ length: count }, () => done)
+
+describe('install progress', () => {
+  it('weights installed components by cost and excludes skips', () => {
+    expect(installProgressPercent([
+      done, { ...done, status: 'succeededWithWarnings' }, { ...done, status: 'alreadyInstalled' },
+      { ...queued, status: 'skipped' }, { ...queued, status: 'failed', effectiveCost: 2 },
+    ])).toBe(90)
+  })
+
+  it('uses the plan median for missing costs and equal weights without costs', () => {
+    expect(installProgressPercent([done, { ...queued, effectiveCost: 2 }, unknown])).toBe(50)
+    expect(installProgressPercent([{ ...unknown, status: 'succeeded' }, unknown])).toBe(50)
+  })
+
+  it('reserves 100% for finished work', () => {
+    expect(installProgressPercent([{ ...done, effectiveCost: 5000 }, queued])).toBe(99)
+    expect(installProgressPercent([done, { ...queued, status: 'skipped' }])).toBe(100)
+    expect(installProgressPercent([{ ...queued, status: 'skipped' }])).toBe(100)
+    expect(installProgressPercent([])).toBe(0)
+  })
+})
 
 describe('install forecast', () => {
   it('requires both five priced successes and 30 seconds of active work', () => {

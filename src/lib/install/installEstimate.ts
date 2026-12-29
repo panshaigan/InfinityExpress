@@ -9,6 +9,34 @@ function median(values: number[]) {
   return values.length % 2 ? values[mid]! : (values[mid - 1]! + values[mid]!) / 2
 }
 
+/** Use plan-order effective costs, excluding actual and planned skips. */
+export function installProgressPercent(rows: readonly Pick<EstimateRow, 'status' | 'effectiveCost'>[]) {
+  const costs: number[] = []
+  let total = 0
+  let installed = 0
+  let missing = 0
+  let installedMissing = 0
+  for (const { status, effectiveCost } of rows) {
+    if (status === 'skipped') continue
+    if (effectiveCost == null) {
+      missing++
+      if (isStepDone(status)) installedMissing++
+    } else {
+      costs.push(effectiveCost)
+      total += effectiveCost
+      if (isStepDone(status)) installed += effectiveCost
+    }
+  }
+  if (missing) {
+    const fallback = costs.length ? median(costs) : 1
+    total += missing * fallback
+    installed += installedMissing * fallback
+  }
+  if (!total) return rows.length ? 100 : 0
+  // Reserve 100% for plans with no work left.
+  return installed === total ? 100 : Math.min(99, Math.round(100 * installed / total))
+}
+
 /** Use the complete, unsorted plan. Only successful timed steps teach us the speed. */
 export function estimateInstall(rows: readonly EstimateRow[], cursor: number, recentWeight = 0.3) {
   const durations: number[] = []

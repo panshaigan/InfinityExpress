@@ -48,6 +48,8 @@ For checked rows, **Copy grouped** emits one `<mod id="download-id">` wrapper wh
 
 The install clocks count active work, including failed attempts until retried. Waiting for console input freezes the clocks and triggers a notification. Answering resumes timing without counting the wait. Prompts and reminders use the standard toast, sound preference, and Windows taskbar badge when unfocused.
 
+The console shows the completed step count alongside the percentage of total effective cost installed. The count includes completed skips. The percentage excludes both planned and completed skips and includes already installed components and successes with warnings. Missing costs use the median effective cost of the non-skipped plan, or equal weights if no costs are available.
+
 The toolbar estimates remaining active work after **5 successful steps with costs and 30 seconds of measured work**. Hover or focus the estimate for total time, projected finish while running, sample count, remaining cost coverage and speed. Estimates are preliminary until 20 priced successes and 3 minutes of measured work. Pauses, input waits and snapshots are excluded.
 
 Once the overall estimate is available, the active row shows the time left beneath its **Duration** clock. The countdown freezes during input prompts and shows **Over est.** if the step takes longer than expected.
