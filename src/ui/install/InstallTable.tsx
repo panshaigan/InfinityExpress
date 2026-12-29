@@ -34,6 +34,7 @@ import {
 } from '../../lib/ui/gameFolderPrefs'
 import type { SelectedGame } from '../../lib/xml/schema'
 import { IconTip } from '../IconTip'
+import { BrowseComponentsIcon } from '../mods/ModsActionIcons'
 import { DurationClock } from './DurationClock'
 import {
   BreakpointIcon,
@@ -120,6 +121,7 @@ interface InstallTableActions {
   game: SelectedGame | null
   canNavigate: boolean
   installLock: InstallLock
+  onOpenComponentBrowser: (modId: string, componentId: string) => void
   onRequestUninstallBack: (stepId: string) => void
   onToggleBreakpoint: (stepId: string) => void
   onRequestPlanSnapshot: (stepId: string) => void
@@ -248,6 +250,15 @@ function InstallStepContextMenu({
       aria-label="Install step actions"
       style={style}
     >
+      <button
+        type="button"
+        role="menuitem"
+        className="mods-row-context-item"
+        onClick={() => run(() => actions.onOpenComponentBrowser(step.modId, step.componentId))}
+      >
+        <BrowseComponentsIcon />
+        <span>Browse components</span>
+      </button>
       <button
         type="button"
         role="menuitem"

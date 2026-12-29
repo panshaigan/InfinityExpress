@@ -1444,6 +1444,7 @@ function AppShell() {
               onDeselectComponent={onDeselectComponent}
               installLock={installLock}
               onInstallActionsReady={setInstallActions}
+              onOpenComponentBrowser={openTargetedComponentBrowser}
               weiduLogImport={weiduLogImport}
               onWeiduLogImportChange={onRestoredWeiduLogImport}
               active={appPhase === 'install'}

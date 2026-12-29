@@ -25,7 +25,7 @@ Components already present in `InstallSequence.xml` are marked by matching every
 
 The subgroup label shown below an alternative component name is clickable. Clicking it copies every component in that WeiDU subgroup, in source order, inside an `<alternatives label="subgroup">` wrapper. Cached component-form edits are applied to this output as well. If one of the subgroup's radio buttons is selected, that component is emitted as the sole `default="1"` alternative.
 
-The browser can be targeted from the Mods table or Components tree right-click menus. A mod target immediately selects the matching downloaded folder. A component target additionally matches the XML component id against every WeiDU LABEL plus `weidu-id:designated-number`, scrolls the match into view, and marks it as **Opened here**.
+The browser can be targeted from the Mods table, Components tree, or Install steps. Right-click an Install step and choose **Browse components** to target that component. A mod target immediately selects the matching downloaded folder. A component target additionally matches the XML component id against every WeiDU LABEL plus `weidu-id:designated-number`, scrolls the match into view, and marks it as **Opened here**.
 
 When a downloaded mod is selected, its catalog mod-page and readme links are shown when available. The mod search suggestions support Up/Down cursor navigation and Enter selection. In the component copy form, WeiDU-derived identity fields (`id`, download id, and WeiDU name) are read-only; display label, engine, recommended category, package, complexity, `core`, `required`, and `default` remain editable for the session. Package options are collected from the live `InstallSequence.xml` model.
 

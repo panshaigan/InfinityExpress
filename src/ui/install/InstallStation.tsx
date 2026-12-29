@@ -122,6 +122,7 @@ interface Props {
   onDeselectComponent?: (componentId: string) => void
   installLock?: InstallLock
   onInstallActionsReady?: (actions: InstallActions | null) => void
+  onOpenComponentBrowser: (modId: string, componentId: string) => void
   weiduLogImport?: WeiduLogImportResult | null
   onWeiduLogImportChange?: (result: WeiduLogImportResult) => void
   /** True when the Install phase is the visible app phase. */
@@ -150,6 +151,7 @@ export function InstallStation({
   onDeselectComponent,
   installLock: installLockProp,
   onInstallActionsReady,
+  onOpenComponentBrowser,
   weiduLogImport = null,
   onWeiduLogImportChange,
   active = true,
@@ -574,6 +576,7 @@ export function InstallStation({
       game,
       canNavigate: canNavigateSteps,
       installLock,
+      onOpenComponentBrowser,
       onRequestUninstallBack: (stepId: string) => {
         if (!tableRun) return
         const step = tableRun.steps.find((s) => s.stepId === stepId)
@@ -647,6 +650,7 @@ export function InstallStation({
     steps,
     canNavigateSteps,
     installLock,
+    onOpenComponentBrowser,
     onDeselectComponent,
     uninstallBackToStep,
     togglePlannedSkip,

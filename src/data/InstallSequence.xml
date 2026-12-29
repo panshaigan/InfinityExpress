@@ -27,7 +27,7 @@
 				<component id="IEX-LoaderDb" name="Empty InfinityLoader.db for mods that append EEex patterns (Skills and Abilities)" label="Empty InfinityLoader.db for mods that append EEex patterns (Skills and Abilities)" alwaysIf="IEX-Core" noDisplay="1" complexity="minor" cost="1" />
 			</mod>
 		</alternatives>
-		<component id="MorpheusTweaks-EngineLevelFixpack" name="Engine-Level Fixpack" label="Engine-Level Fixpack" modId="morpheus562s-tweaks" complexity="moderate" recommended="extended" cost="106" />
+		<component id="MorpheusTweaks-EngineLevelFixpack" name="Engine-Level Fixpack" label="Engine-Level Fixpack" modId="morpheus562s-tweaks" complexity="moderate" recommended="extended" cost="106" engine="bg,eet,iwd" />
 	</base>
 
 	<ui engine="bg,eet,iwd">
@@ -1045,9 +1045,9 @@
 		</iwd>
 		<pst label="PST" engine="pst">
 			<quest label="Quests and Encounters">
-				<component id="A7-PST-UB-RELOADED-ALL" name="All Recommended PS:T Unfinished Business Components" label="PS:T Unfinished Business - Reloaded" modId="PST-UB-reloaded" engine="pst" complexity="moderate" />
-				<component id="A7-PST-UB-RELOADED-EXPANDED_DEIONARRA_TRUTH" name="Expanded Deionarra's Truth Mod" label="PS:T UB - Expanded Deionarra's Truth Mod" modId="PST-UB-reloaded" engine="pst" complexity="minor" />
-				<mod modId="blizzard-in-baator" engine="pst">
+				<component id="A7-PST-UB-RELOADED-ALL" name="All Recommended PS:T Unfinished Business Components" label="PS:T Unfinished Business - Reloaded" modId="PST-UB-reloaded" engine="pst" complexity="moderate" recommended="vanillaPlus" />
+				<component id="A7-PST-UB-RELOADED-EXPANDED_DEIONARRA_TRUTH" name="Expanded Deionarra's Truth Mod" label="PS:T UB - Expanded Deionarra's Truth Mod" modId="PST-UB-reloaded" engine="pst" complexity="minor" recommended="vanillaPlus" />
+				<mod modId="blizzard-in-baator" engine="pst" recommended="extended" >
 					<component id="BlizzardinBaator:0" name="Blizzard in Baator" label="BlizzardinBaator - Blizzard in Baator" complexity="major" />
 					<component id="BlizzardinBaator:1" name="English" label="BlizzardinBaator - English Character Voices" alwaysIf="BlizzardinBaator:0" noDisplay="1" complexity="minor" />
 					<component id="BlizzardinBaator:3" name="English (FULL HD)" label="BlizzardinBaator - English Movies (FULL HD)" alwaysIf="BlizzardinBaator:0" noDisplay="1" complexity="minor" />
@@ -1060,7 +1060,7 @@
 				</add>
 			</items>
 			<tweaks label="Tweaks">
-				<component id="cd_tweaks_reset_undersigil_fow" name="Reset UnderSigil Fog of War" label="Reset Undersigil Fog of War" modId="Tweaks-Anthology" engine="pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3360" complexity="minor" />
+				<component id="cd_tweaks_reset_undersigil_fow" name="Reset UnderSigil Fog of War" label="Reset Undersigil Fog of War" modId="Tweaks-Anthology" engine="pst" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3360" complexity="minor" recommended="blendWell" />
 				<component id="MortuaryBeGone:0" name="Mortuary Be Gone" label="Mortuary Be Gone" modId="MortuaryBeGone" engine="pst" recommended="extended" />
 			</tweaks>
 		</pst>
@@ -1389,7 +1389,7 @@
 				<component id="ZSTweaks:3130" name="Make minotaurs tougher and more dangerous" label="Make minotaurs tougher and more dangerous" recommended="higherDifficulty" engine="bg,iwd,eet" complexity="minor" cost="15" />
 				<component id="ZSTweaks:3140" name="Make ogre / oni mages regenerating fiends, as per PnP" label="Make ogre / oni mages regenerating fiends, as per PnP" recommended="higherDifficulty" engine="bg,iwd,eet" complexity="minor" cost="15" />
 			</mod>
-			<component id="METweaks:2200" name="Make creatures take up less space" label="Make creatures take up less space" modId="Olvyn-Tweaks" complexity="minor" cost="5" />
+			<component id="METweaks:2200" name="Make creatures take up less space" label="Make creatures take up less space" modId="Olvyn-Tweaks" complexity="minor" cost="5" engine="bg,eet,iwd" />
 		</tweaks>
 	</combat>
 
@@ -1586,7 +1586,7 @@
 	</sounds>
 
 	<sounds>
-		<component id="cd_tweaks_remove_you_must_gather" name="Remove &quot;You Must Gather Your Party...&quot; Sound [Weimer]" label="Remove &quot;you must gather your party...&quot; sound" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3060" complexity="minor" />
+		<component id="cd_tweaks_remove_you_must_gather" name="Remove &quot;You Must Gather Your Party...&quot; Sound [Weimer]" label="Remove &quot;you must gather your party...&quot; sound" modId="Tweaks-Anthology" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3060" complexity="minor" engine="bg,eet" />
 	</sounds>
 
 	<portraits engine="bg,eet">
@@ -1830,7 +1830,7 @@
 			<component id="ZS_CanIStabYou:310" name="Yaga-Shura cannot see through invisibility" label="Yaga-Shura cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="2" />
 			<component id="ZS_CanIStabYou:311" name="Amelyssan cannot see through invisibility" label="Amelyssan cannot see through Invisibility" alwaysIf="ZS_CanIStabYou:106" noDisplay="1" complexity="minor" cost="2" />
 		</mod>
-		<alternatives label="Move critical hit immunity from helmets to shields">
+		<alternatives label="Move critical hit immunity from helmets to shields" engine="bg,eet,iwd">
 			<component id="ForgottenArmament-CritImmunity1" name="Remove Critical Hit Immunity from Difficult Enemies" label="Remove Critical Hit Immunity from Difficult Enemies" modId="forgotten-armament" complexity="minor" recommended="lowerDifficulty" />
 			<component id="ForgottenArmament-CritImmunity2" name="Allow Difficult Enemies to Remain Immune to Critical Hits" label="Allow difficult enemies to remain immune to critical hits" modId="forgotten-armament" complexity="minor" cost="5" recommended="higherDifficulty" />
 		</alternatives>
@@ -2027,7 +2027,7 @@
 
 	<mechanics>
 		<rogues>
-			<component id="SkillsAndAbilitiesWarlock" name="Warlock (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Warlock class" modId="skills-and-abilities" complexity="minor" recommended="extended" cost="9" />
+			<component id="SkillsAndAbilitiesWarlock" name="Warlock (BGEE, BG2EE, EET, and IWDEE, EEex or IEX required)" label="Add Warlock class" modId="skills-and-abilities" complexity="minor" recommended="extended" cost="9" engine="bg,eet,iwd" />
 		</rogues>
 	</mechanics>
 
