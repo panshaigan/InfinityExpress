@@ -2,7 +2,7 @@
 <installSequence>
 	<base>
 		<component id="A7-DLCMERGER-MERGE_SOD" name="Merge &quot;Siege of Dragonspear&quot; DLC" label='Merge SoD DLC' desc="Required for further BG1 modding" modId="A7-DlcMerger" engine="bg1,eet1" required="1" noDisplay="1" complexity="minor" cost="103" />
-		<component id="bubb_revert_pathfinding:0" name="Bubb's v2.6.6.0+ Pathfinding Revert" label="Fix (revert) pathfinding" modId="IE-Snippets" engine="iwd,pst" required="1" noDisplay="1" complexity="minor" cost="1" />
+		<component id="bubb_revert_pathfinding:0" name="Bubb's v2.6.6.0+ Pathfinding Revert" label="Fix (revert) pathfinding" modId="IE-Snippets" engine="bg,eet,iwd" required="1" noDisplay="1" complexity="minor" cost="1" />
 		<group engine="bg,eet,eet1,iwd,pst" label="Enhanced Edition Fixpack" desc="The Enhanced Edition Fixpack is an unofficial collection of fixes for the Enhanced Editions of Baldur's Gate, Baldur's Gate II, Icewind Dale, and Planescape: Torment." recommended="fixes">
 			<component id="cd_eefp_core_fixes" name="Core Fixes" label="Core fixes" modId="EE_Fixpack" complexity="major" cost="99" />
 			<component id="cd_eefp_game_text_update" name="Game Text Update" label="Game text update" modId="EE_Fixpack" noDisplay="1" alwaysIf="cd_eefp_core_fixes" complexity="minor" cost="1" />
@@ -1329,7 +1329,6 @@
 					<component id="A7-IMPROVED_SHAMANIC_DANCE-APPLY_TO_KITS" name="Apply Shamanic Dance improvements to Shaman kits" label="Apply Shamanic Dance improvements to shaman kits" alwaysIf="A7-IMPROVED_SHAMANIC_DANCE-MAIN" noDisplay="1" complexity="minor" cost="2" />
 				</mod>
 			</shaman>
-
 			<component id="stratagems:4240" name="Treat mages' and priests' High-Level Abilities as innate abilities rather than memorisable spells (each may be taken only once)" label="Treat mages' and priests' HLAs as innate abilities" recommended="mechanics" modId="SwordCoastStratagems" complexity="minor" cost="15" engine="bg,eet" />
 		</spellcasters>
 		<multi label="Multi-class / dual-class">
@@ -1477,7 +1476,7 @@
 	</content>
 
 	<mechanics>
-		<spellcasters>
+		<spellcasters engine="bg,eet,iwd">
 			<mage label="Mage" noBranches="1">
 				<mod id="TomeAndBlood" label="Tome and Blood: revised specialists and innate Metamagic">
 					<component id="TomeAndBlood:40" name="Revised Specialists" label="Revised specialists" recommended="mechanics" complexity="moderate" cost="20" />
@@ -1871,7 +1870,7 @@
 		</universalBgIwd>
 	</content>
 
-	<ui engine="bg,eet,iwd" recommended="ui">
+	<ui engine="bg,eet,iwd,pst" recommended="ui">
 		<component id="AutoLoot:0" name="Bubb's Auto Loot, for Baldur's Gate Enhanced Edition Games" label="Bubb's Auto Loot" modId="AutoLoot" complexity="minor" cost="162" engine="bg,eet"/>
 		<component id="BuffBot-Main" name="BuffBot: In-Game Buff Automation" label="Buffbot: In-game buff automation" modId="bg-eeex-buffbot" displayIf="EEex:1|IEX-Core" complexity="moderate" cost="5" />
 		<component id="BuffBot-LuaJIT" name="BuffBot: EEex LuaJIT Support (auto-detected)" label="BuffBot: EEex LuaJIT Support" modId="bg-eeex-buffbot" complexity="minor" alwaysIf="BuffBot-Main" noDisplay="1" cost="2" />
@@ -1882,17 +1881,17 @@
 		<mod id="A7-HiddenGameplayOptions" label="Reveal Hidden Gameplay Options" engine="bg,eet,iwd,pst">
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_CHEAT_MENU" name="Improved Cheat Menu" label="Improved Cheat Menu" complexity="minor" cost="31" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_CHEAT_MENU_UPDATE" name="Update resource tables for &quot;Improved Cheat Menu&quot;" label="Update resource tables for Improved Cheat Menu" modId="A7-HiddenGameplayOptions" complexity="minor" cost="30" />
-			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-DEATH" name="Improved &quot;Death Screen&quot; options" label="Improved Death Screen options" modId="A7-HiddenGameplayOptions" displayIfNot="infinity_ui:0" complexity="minor" />
+			<component id="A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-DEATH" name="Improved &quot;Death Screen&quot; options" label="Improved Death Screen options" modId="A7-HiddenGameplayOptions" displayIfNot="infinity_ui:0" complexity="minor" engine="bg,eet,iwd" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_DEBUG_MODE" name="Add in-game option &quot;Enable Debug Mode&quot;" label="Enable Debug Mode" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_HOTKEYS_ON_TOOLTIPS" name="Add in-game option &quot;Hotkeys On Tooltips&quot;" label="Hotkeys on tooltips" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ALLOW_SPACEBAR_IN_DIALOGS" name="Add in-game option &quot;Allow Spacebar in Dialogs&quot;" label="Allow spacebar in dialogues" modId="A7-HiddenGameplayOptions" complexity="minor" engine="pst" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_CRITICAL_HIT_SCREEN_SHAKE" name="Add in-game option &quot;Critical Hit Screen Shake&quot;" label="Critical hit screen shake" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
-			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_FOG" name="Add in-game option &quot;Enable Fog&quot;" label="Enable fog" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
-			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_AOE_RADIUS" name="Add in-game option &quot;Show Area of Effect Range&quot;" label="Show Area of Effect range" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
+			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_FOG" name="Add in-game option &quot;Enable Fog&quot;" label="Enable fog" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" engine="bg,eet,iwd" />
+			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_AOE_RADIUS" name="Add in-game option &quot;Show Area of Effect Range&quot;" label="Show Area of Effect range" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" engine="bg,eet,iwd" />
 			<component id="A7-HIDDENGAMEPLAYOPTIONS-OPTION_CREATE_INTERVAL_SAVES" name="Add in-game options for Tweak Anthology's &quot;Create Interval Saves&quot;" label="Add in-game options for Tweaks Anthology's Create Interval Saves" modId="A7-HiddenGameplayOptions" complexity="minor" cost="3" />
 		</mod>
 		<mod id="A7-MiscTweaks" label="Tweaks" unfolded="1">
-			<component id="A7_MISCTWEAKS_DUALCLASS_BACK_BUTTON" name="Reactivate &quot;Back&quot; button in the Dual-Class menu" label="Reactivate 'back' button in the dual-class menu" modId="A7-MiscTweaks" recommended="fixes" complexity="minor" cost="3" />
+			<component id="A7_MISCTWEAKS_DUALCLASS_BACK_BUTTON" name="Reactivate &quot;Back&quot; button in the Dual-Class menu" label="Reactivate 'back' button in the dual-class menu" modId="A7-MiscTweaks" recommended="fixes" complexity="minor" cost="3" engine="bg,eet,iwd" />
 			<component id="A7_MISCTWEAKS_TOOLTIPS_DISABLE_CRE" name="Disable creature tooltips" label="Disable creature tooltips" modId="A7-MiscTweaks" engine="bg,eet,iwd,pst" complexity="minor" cost="45" />
 		</mod>
 	</ui>
@@ -2059,8 +2058,8 @@
 		</sadoee>
 	</ui>
 
-	<adjustments engine="bg,eet,iwd">
-		<group label="XP Economy" unfolded="1">
+	<adjustments engine="bg,eet,iwd,pst">
+		<group label="XP Economy" unfolded="1" engine="bg,eet,iwd">
 			<component id="cd_tweaks_remove_xp_cap" name="Remove experience cap" label="Remove total experience cap" modId="Tweaks-Anthology" recommended="adjustments" readme="https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_2090" complexity="minor" cost="9" />
 			<component id="MorpheusTweaks-BG2Experience" name="Start BG2: EE with 500k Experience" label="Start BG2 with 500 000 XP (post-SoD XP Level)" modId="morpheus562s-tweaks" engine="bg2,eet" recommended="extended" complexity="minor" cost="3" displayIfNot="IE_focus_dedicated_campaigns" />
 			<alternatives label="XP for Traps, Spells, Open Locks" displayIfNot="IE_focus_dedicated_campaigns">
