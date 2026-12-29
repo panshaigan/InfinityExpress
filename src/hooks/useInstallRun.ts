@@ -489,8 +489,11 @@ export function useInstallRun(options: {
     let cancelled = false
     let unlisten: { current?: () => void } = {}
     const choicePrompt = /^Please choose one of the following:$/i
-    const portraitPrompt = /^Choose a portrait for Vienxay\b/i
-    let portraitHeading = false
+    const portraitPrompts = new Map([
+      ['vienxay:0', /^Choose a portrait for Vienxay\b/i],
+      ['cassianpc:0', /^Choose a portrait for Cassia\b/i],
+    ])
+    let pendingPortrait: RegExp | undefined
     const showPrompt = (prompt: string) => {
       if (stopRequestedRef.current || !runningRef.current) return
       setInputPrompt(prompt)
@@ -505,15 +508,17 @@ export function useInstallRun(options: {
       }))
     }
     void listenWeiduInstallEvents((ev: WeiduInstallEvent) => {
+      const run = runRef.current
+      const componentId = run?.steps[run.cursor]?.componentId
+      const portraitPrompt = portraitPrompts.get(componentId?.toLowerCase() ?? '')
       if (ev.kind === 'output' || ev.kind === 'outputBatch') {
         const texts = ev.kind === 'outputBatch' ? ev.lines : [ev.text]
         // WeiDU can split the heading and the generic choice prompt across batches.
-        const run = runRef.current
-        if (run?.steps[run.cursor]?.componentId.toLowerCase() === 'vienxay:0') {
+        if (portraitPrompt) {
           for (const text of texts) {
             const line = text.trim()
             if (line && !choicePrompt.test(line)) {
-              portraitHeading = portraitPrompt.test(line)
+              pendingPortrait = portraitPrompt.test(line) ? portraitPrompt : undefined
             }
           }
         }
@@ -532,18 +537,18 @@ export function useInstallRun(options: {
         // The native classifier flags both "Choose ...:" and "Please choose ...:".
         // Keep the heading pending and answer only the second event.
         const prompt = ev.prompt.trim()
-        if (portraitHeading && portraitPrompt.test(prompt)) return
-        const answerPortrait = portraitHeading && choicePrompt.test(prompt)
-        portraitHeading = false
-        const run = runRef.current
-        const keepItems = run?.steps[run.cursor]?.componentId.toLowerCase() === 'randomiser:1300'
+        const matchingHeading = portraitPrompt && pendingPortrait === portraitPrompt
+        if (matchingHeading && portraitPrompt.test(prompt)) return
+        const answerPortrait = matchingHeading && choicePrompt.test(prompt)
+        pendingPortrait = undefined
+        const keepItems = componentId?.toLowerCase() === 'randomiser:1300'
           && prompt.toLowerCase().includes('do you wish to leave these items where they are?')
         if (answerPortrait || keepItems) {
           const stepId = activeStepIdRef.current
           void sendWeiduStdin(keepItems ? 'y' : '1').then(
             () => pushConsoleLine(keepItems
               ? '[info] Randomiser:1300 — left items used by other mods in place (y).'
-              : '[info] Vienxay:0 — selected default portrait (1).'),
+              : `[info] ${componentId} — selected default portrait (1).`),
             () => {
               if (activeStepIdRef.current === stepId && runRef.current?.runState === 'running') {
                 showPrompt(ev.prompt)
@@ -564,7 +569,7 @@ export function useInstallRun(options: {
           persistResultLine(stamped)
         }
       } else if (ev.kind === 'stepStarted') {
-        portraitHeading = false
+        pendingPortrait = undefined
         setActiveStepId(ev.stepId)
         setRun((r) => {
           if (!r) return r

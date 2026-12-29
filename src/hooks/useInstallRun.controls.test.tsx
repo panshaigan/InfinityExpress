@@ -300,15 +300,18 @@ describe('install controller lifecycle', () => {
     await act(async () => { await current.sendInput('y'); first.resolve(success); await tasks[0] })
   })
 
-  it('answers only the Vienxay:0 portrait menu, even across output batches', async () => {
-    const vienxay = parseInstallSequence(`<installSequence><base><mod id="Download">
-      <component id="Vienxay:0" label="Vienxay" />
+  it.each([
+    ['Vienxay:0', 'Vienxay', ['[1] Default by Crisshasart', '[2] Alt by Aeries1986', '[3] Old Version (NWN)']],
+    ['CassiaNPC:0', 'Cassia', ['[1] Default grey by Takeda11', '[2] Darker blue by Takeda11']],
+  ] as const)('answers only the %s portrait menu, even across output batches', async (id, name, options) => {
+    const { model } = parseInstallSequence(`<installSequence><base><mod id="Download">
+      <component id="${id}" label="${name}" />
     </mod></base></installSequence>`)
-    mount({ model: vienxay.model, selectedIds: new Set(['Vienxay:0']) })
+    mount({ model, selectedIds: new Set([id]) })
     const first = holdNextStep()
     await launch(() => current.start())
     await waitFor(() => expect(runWeiduStep).toHaveBeenCalledTimes(1))
-    const heading = 'Choose a portrait for Vienxay (check mod folder for portraits):'
+    const heading = `Choose a portrait for ${name} (check mod folder for portraits):`
     const prompt = 'Please choose one of the following:'
     act(() => {
       emit({ kind: 'outputBatch', stream: 'stdout', lines: [heading] })
@@ -319,9 +322,7 @@ describe('install controller lifecycle', () => {
     await act(async () => {
       emit({ kind: 'outputBatch', stream: 'stdout', lines: ['', prompt] })
       emit({ kind: 'inputRequired', prompt })
-      emit({ kind: 'outputBatch', stream: 'stdout', lines: [
-        '[1] Default by Crisshasart', '[2] Alt by Aeries1986', '[3] Old Version (NWN)',
-      ] })
+      emit({ kind: 'outputBatch', stream: 'stdout', lines: [...options] })
     })
     expect(pushToast).not.toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining('needs your input') }))
     expect(sendWeiduStdin).toHaveBeenCalledExactlyOnceWith('1')
