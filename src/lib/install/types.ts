@@ -102,6 +102,8 @@ export interface WeiduComponentInfo {
   group?: string[]
   subgroup?: string | null
   forced?: boolean
+  /** Browser-only TP2 hints. Undefined when the source could not be matched. */
+  conditions?: string[]
 }
 
 export interface WeiduLanguageInfo {

@@ -92,6 +92,10 @@ const componentColumns = [
     heading: 'Group',
     compare: (a, b) => componentCollator.compare(a.group?.join(' · ') ?? '', b.group?.join(' · ') ?? ''),
   },
+  {
+    heading: 'TP2 conditions',
+    compare: (a, b) => componentCollator.compare(a.conditions?.join(' ') ?? '', b.conditions?.join(' ') ?? ''),
+  },
 ] as const satisfies readonly {
   heading: string
   compare: (a: WeiduComponentInfo, b: WeiduComponentInfo) => number
@@ -111,6 +115,7 @@ function componentSearchText(component: WeiduComponentInfo): string {
     ...component.label,
     ...(component.group ?? []),
     component.subgroup ?? '',
+    ...(component.conditions ?? []),
   ]
     .join(' ')
     .toLocaleLowerCase()
@@ -1012,7 +1017,7 @@ export function ComponentBrowserDialog({
             value={componentQuery}
             onChange={setComponentQuery}
             disabled={components.length === 0}
-            placeholder="Number, name, label, group…"
+            placeholder="Number, name, label, group, condition…"
           />
           <span>
             {filteredComponents.length} of {components.length} components
@@ -1072,10 +1077,13 @@ export function ComponentBrowserDialog({
                       <th key={column.heading} scope="col" aria-sort={direction}>
                         <button
                           type="button"
-                          className={`mods-sort-btn${direction ? ' active' : ''}`}
+                          className={`mods-sort-btn${direction ? ' active' : ''}${column.heading === 'TP2 conditions' ? ' has-icon-tip' : ''}`}
                           onClick={() => sortBy(column)}
                         >
                           {column.heading}
+                          {column.heading === 'TP2 conditions' ? (
+                            <IconTip>Detected in the selected TP2 only. Includes and macros may add conditions. No game checks are run.</IconTip>
+                          ) : null}
                           <span
                             className={`mods-sort-indicator${direction ? ' active' : ''}`}
                             aria-hidden="true"
@@ -1174,6 +1182,15 @@ export function ComponentBrowserDialog({
                           <span className="component-browser-muted">—</span>
                         )}
                         {component.forced ? <small>Forced</small> : null}
+                      </td>
+                      <td>
+                        {component.conditions?.length ? (
+                          component.conditions.map((condition, index) => (
+                            <div className="component-browser-condition" key={index}>{condition}</div>
+                          ))
+                        ) : (
+                          <small>{component.conditions ? 'None detected' : 'Unavailable'}</small>
+                        )}
                       </td>
                       <td>
                         <button

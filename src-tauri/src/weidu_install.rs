@@ -1469,6 +1469,12 @@ fn list_mod_weidu_languages_blocking(
     Ok(parse_languages_output(&out))
 }
 
+#[derive(Serialize)]
+pub struct ModComponentListing {
+    components: Vec<WeiduComponentInfo>,
+    source: Option<String>,
+}
+
 #[tauri::command]
 pub async fn list_mod_weidu_components(
     weidu_path: String,
@@ -1476,7 +1482,7 @@ pub async fn list_mod_weidu_components(
     codename: String,
     tp2_relative_path: String,
     lang: i32,
-) -> Result<Vec<WeiduComponentInfo>, String> {
+) -> Result<ModComponentListing, String> {
     tauri::async_runtime::spawn_blocking(move || {
         list_mod_weidu_components_blocking(
             weidu_path,
@@ -1496,9 +1502,9 @@ fn list_mod_weidu_components_blocking(
     codename: String,
     tp2_relative_path: String,
     lang: i32,
-) -> Result<Vec<WeiduComponentInfo>, String> {
+) -> Result<ModComponentListing, String> {
     let weidu = validate_weidu_path(&weidu_path)?;
-    let (_, cwd, tp2_arg) = source_tp2_context(&mods_download_dir, &codename, &tp2_relative_path)?;
+    let (tp2, cwd, tp2_arg) = source_tp2_context(&mods_download_dir, &codename, &tp2_relative_path)?;
     let args = vec![
         "--nogame".into(),
         "--noautoupdate".into(),
@@ -1506,7 +1512,12 @@ fn list_mod_weidu_components_blocking(
         tp2_arg,
         lang.to_string(),
     ];
-    parse_json_array(&run_weidu_capture_quiet(&weidu, &cwd, &args)?)
+    let components = parse_json_array(&run_weidu_capture_quiet(&weidu, &cwd, &args)?)?;
+    // Supplemental source hints must never prevent browsing a valid WeiDU listing.
+    let source = fs::read(tp2)
+        .ok()
+        .map(|bytes| String::from_utf8_lossy(&bytes).into_owned());
+    Ok(ModComponentListing { components, source })
 }
 
 fn path_has_segment(path: &Path, segment: &str) -> bool {

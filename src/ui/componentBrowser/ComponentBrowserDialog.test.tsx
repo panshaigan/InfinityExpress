@@ -12,7 +12,7 @@ vi.mock('../../lib/desktop/weiduInstall', () => ({
   listModWeiduComponents: async () => [
     { index: 0, number: 10, name: 'Option 10', label: ['first'], group: ['Z'], subgroup: 'Option' },
     { index: 1, number: 2, name: 'Option 2', label: ['second'], group: ['A'], subgroup: 'Option' },
-    { index: 2, number: 1, name: 'Add-on', label: [], group: ['M'] },
+    { index: 2, number: 1, name: 'Add-on', label: [], group: ['M'], conditions: ['Game: EET'] },
   ],
 }))
 vi.mock('../../lib/ui/appDirPrefs', () => ({
@@ -68,8 +68,11 @@ it('sorts filtered rows while keeping bulk selection and copied XML in WeiDU ord
     await ui.click(name)
     expect(rowNumbers()).toEqual(['1', '2', '10'])
 
-    const filter = ui.container.querySelector<HTMLInputElement>('input[placeholder="Number, name, label, group…"]')!
+    const filter = ui.container.querySelector<HTMLInputElement>('input[placeholder^="Number, name"]')!
     const filterId = filter.id.replaceAll(':', '\\:')
+    await ui.input(filterId, 'eet')
+    expect(rowNumbers()).toEqual(['1'])
+    expect(ui.container.querySelector('tbody')?.textContent).toContain('Game: EET')
     await ui.input(filterId, 'option')
     expect(rowNumbers()).toEqual(['2', '10'])
     await ui.click(ui.container.querySelector<HTMLInputElement>('thead input')!)

@@ -1,6 +1,7 @@
 import { Channel, invoke } from '@tauri-apps/api/core'
 import { listen, type UnlistenFn } from '@tauri-apps/api/event'
 import { isDesktopApp } from './fsDialogs'
+import { withTp2Conditions } from '../componentBrowser/tp2Conditions'
 import type { InstallCompatibilityIssue } from '../install/compatibility'
 import type {
   BackupManifest,
@@ -171,13 +172,17 @@ export async function listModWeiduComponents(
   lang: number,
 ): Promise<WeiduComponentInfo[]> {
   requireDesktop()
-  return invoke<WeiduComponentInfo[]>('list_mod_weidu_components', {
+  const { components, source } = await invoke<{
+    components: WeiduComponentInfo[]
+    source: string | null
+  }>('list_mod_weidu_components', {
     weiduPath,
     modsDownloadDir,
     codename,
     tp2RelativePath,
     lang,
   })
+  return withTp2Conditions(components, source)
 }
 
 export async function runWeiduStep(input: RunStepInput): Promise<StepResult> {
