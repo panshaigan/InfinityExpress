@@ -263,9 +263,7 @@ Project_Javelin,Project Javelin,,minor,Items,https://github.com/Gibberlings3/Pro
 SongAndSilence,Song and Silence: A Mod for Bards and Thieves,,minor,Mechanics,https://github.com/Gibberlings3/SongAndSilence,BG-IWD,,,2025-01-21,v19,,2805673,"Andyr, Grim Squeaker, NiGHTMARE",https://gibberlings3.github.io/Documentation/readmes/readme-song_and_silence.html
 bg1npcmusic,BG1 NPC Project Music Pack,,minor,NPC-Expansion,https://github.com/Gibberlings3/bg1npcmusic,BG1,,,2015-02-01,v6-rc1,,22320956,Multiple,https://htmlpreview.github.io/?https://github.com/Gibberlings3/bg1npcmusic/blob/master/bg1npcmusic/readme-bg1npc_music.html
 Dace-NPC,Dace,,minor,NPC,https://github.com/Spellhold-Studios/Dace-NPC,BG2,,,2024-11-14,v5.1,,58601401,Tess Grey,https://mods.shsforums.net/readmes/dace-npc/dace_readme.html
-Darian-NPC,Darian,,minor,NPC,https://github.com/Spellhold-Studios/Darian-NPC/,BG2,,,2025-07-30,v2.5,,6049481,skellytz,https://htmlpreview.github.io/?https://github.com/Spellhold-Studios/Darian-NPC/blob/main/darian/darian_readme.html
 Ishlilka_The-Wizard-Slayer,Ishlilka the Wizard Slayer,,minor,NPC,https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer,BG1,,,2026-05-01,v1.4,,6231805,WarChiefZeke,https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer/blob/main/Ishlilkamod/readme/README.English.txt
-Kitanya-NPC,Kitanya NPC for BGII (WIP),,minor,NPC,https://github.com/Spellhold-Studios/Kitanya-NPC/,BG2,,,2025-01-11,v6.4.1,,3600,Rastor,
 Sarah,Sarah NPC,,minor,NPC,https://github.com/Gibberlings3/Sarah,BG2,,,2025-02-16,v8,,58546321,theacefes,https://gibberlings3.github.io/Documentation/readmes/readme-sarahtob.html
 bg-pathfinding-redux,BG Pathfinding Redux,,minor,Base,https://github.com/zach-hopkins/bg-pathfinding-redux,BG,,,2026-11-07,a06bf48,,508901,AvengerMods,
 Grey_The_Dog,Grey the Dog,,minor,NPC,https://github.com/Gibberlings3/Grey_The_Dog,BG,,,2024-11-03,v10,,3844852,"jastey, Rabain",https://gibberlings3.github.io/Documentation/readmes/readme.greythedog.english.txt
@@ -281,4 +279,6 @@ Chronicles-of-the-Sword-Coast-Crossmod-Pack,Chronicles of the Sword Coast — Cr
 IEX-releases,IEX (Infinity Extender),,major,Base,https://github.com/sad0/IEX-releases,BG-IWD,,asset,2026-12-26,v0.6.13,WIP,3081246,johnsad0,
 Polymorph-fixes-for-IWDEE,Polymorph (and other) fixes for IWD:EE,,minor,Tweaks,https://github.com/D2-mods/Polymorph-fixes-for-IWDEE,IWD,,,2025-08-20,v2.6,,84806,Polymorph,
 IcewindDaleMods,IcewindDaleMods,,minor,NPC,https://github.com/jessicq/IcewindDaleMods,IWD,,,2026-12-28,47dc8bb,,10989902,jmaeq,
-Haldamir,Haldamir,,minor,NPC,https://github.com/Gibberlings3/Haldamir,BG2,,,,,,,,
+Haldamir,Haldamir,,minor,NPC,https://github.com/Gibberlings3/Haldamir,BG2,,,2019-02-22,v4,,4187944,Berelinde,
+Sirene-BG1,Sirene BG:EE,,minor,NPC,https://github.com/TheArtisanBG/Sirene-BG1,BG1,main,,2026-01-01,1c86000,,3734521,TheArtisan,
+Sirene-NPC-for-BG2-EE,Sirene-NPC BG2:EE,,minor,NPC,http://github.com/TheArtisanBG/Sirene-NPC-for-BG2-EE,BG2,main,,2026-06-01,00beda9,,33874271,TheArtisan,

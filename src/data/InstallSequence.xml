@@ -316,7 +316,9 @@
                     <component id="Helga:0" name="Helga NPC Mod" label="Helga - dwarven CN fighter/cleric" core="1" modId="Helga-BG1" package="customNpcs" complexity="minor" cost="5" />
 					<component id="Helga:3" name="Fighter/Priest of Haela (Fighter Multi-class)" label="Fighter/Priest of Haela (Fighter Multi-class)" modId="Helga-BG1" engine="bg1,bg2" complexity="minor" alwaysIf="Helga:0" noDisplay="1" />
                     <component id="Drake:0" name="Default Portrait (The Artisan)" label="Drake - human NG Priest of Tyr" modId="Drake" package="customNpcs" complexity="minor" cost="5" />
-                    <component id="isra_npc_for_bg" name="Isra NPC Mod for BG:EE, EET, BGT and TuTu" label="Isra - human LG paladin" core="1" modId="Isra-NPC" package="customNpcs" complexity="minor" cost="4" />
+					<component id="WarChiefZeke-Ishlilka" name="Ishlilka mod for BGSoD and EET" label="Ishlilka - half-orc CG Wizard Slayer" modId="Ishlilka_The-Wizard-Slayer" engine="bg1,eet" recommended="npc" package="customNpcs" complexity="minor" cost="11" />
+					<component id="WarChiefZeke-Ishlilka-NoCutscene" name="Deactivate first meeting cutscene" label="Deactivate first meeting cutscene" modId="Ishlilka_The-Wizard-Slayer" engine="bg1,eet" noDisplay="1" alwaysIf="WarChiefZeke-Ishlilka" />
+					<component id="isra_npc_for_bg" name="Isra NPC Mod for BG:EE, EET, BGT and TuTu" label="Isra - human LG paladin" core="1" modId="Isra-NPC" package="customNpcs" complexity="minor" cost="4" />
                     <mod id="Emily-BG1">
                         <component id="Emily:0" name="Emily NPC for BG1EE" label="Emily - half-elven NG Archer" core="1" package="customNpcs" complexity="minor" cost="7" />
                     </mod>
@@ -333,6 +335,7 @@
                         <component id="Recorder:0" name="Recorder NPC MoD" label="Recorder - gnomish NG Lorekeeper (bard)" package="customNpcs" complexity="minor" cost="6" />
                         <component id="Recorder:1" name="Recorder's Music" label="Recorder's Music" complexity="minor" noDisplay="1" alwaysIf="Recorder:0" cost="1" />
                     </mod>
+					<component id="Sirene:0" name="Sirene NPC for Baldur's Gate: Enhanced Edition" label="Sirene - tiefling LG Martyr (paladin)" modId="Sirene-BG1" engine="bg1,eet" recommended="npc" package="customNpcs" complexity="minor" cost="13" />
                     <component id="Vienxay:0" name="Vienxay NPC for BG1EE" label="Vienxay - elven NE Shadowmage" modId="Vienxay-BG1" package="customNpcs" complexity="minor" cost="42" />
                     <component id="gv#_glams_npc_pack" name="Glam's NPC Pack for BG:EE, BGT and BG TUTU" label="Glam's NPC Pack" modId="Glam-NPC-Pack" desc="5 NPCs" package="customNpcs" complexity="minor" cost="5" />
 				</custom>
@@ -655,17 +658,21 @@
 						<component id="Fade:1" name="Fade NPC: reactions to Romantic Encounters (RE may be installed before or after this component)" label="Reactions to romantic encounters" complexity="minor" cost="2" alwaysIf="Fade:0" noDisplay="1" />
 						<component id="Fade:2" name="Fade EE: give Fade Shadowdancer kit" label="Give Fade Shadowdancer kit" alwaysIf="Fade:0" noDisplay="1" complexity="minor" cost="2" />
 					</mod>
+					<component id="t#-Dace-Main" name="Dace Linton NPC Mod for BG2:SoA &amp; ToB" label="Dace - human CN Bounty Hounter" modId="Dace-NPC" engine="bg2,eet" recommended="npc" package="customNpcs" complexity="minor" cost="8" />
                     <mod id="fhaugy">
                         <component id="L#-Fhaugy" name="Fhaugy - Baldur's Gate 2: EE NPC" label="Fhaugy - half-orc TN monk" core="1" complexity="minor"  package="customNpcs" cost="8" />
                         <component id="L#-Fhaugy-PID" name="Fhaugy: Player-Initiated Dialogues (PIDs)" label="Fhaugy: Player-Initiated Dialogues (PIDs)" complexity="minor" noDisplay="1" alwaysIf="L#-Fhaugy" cost="2" />
                     </mod>
                     <component id="Gahesh:0" name="Gahesh NPC" label="Gahesh - half-orc LG sorcerer" modId="gahesh" complexity="minor"  package="customNpcs" cost="6" />
-                    <component id="isra_npc_for_bg2" name="Isra for BGII" label="Isra - human LG Cavalier" core="1" modId="Isra-NPC-BG2" package="customNpcs" complexity="minor" cost="8" />
+					<component id="haldamir:0" name="Haldamir" label="Haldamir - elven TN fighter" modId="Haldamir" engine="bg2,eet" recommended="npc" package="customNpcs" complexity="minor" cost="11" />
+					<component id="isra_npc_for_bg2" name="Isra for BGII" label="Isra - human LG Cavalier" core="1" modId="Isra-NPC-BG2" package="customNpcs" complexity="minor" cost="8" />
                     <component id="keto:0" name="Keto-SOA NPC" label="Keto - human NG bard" core="1" modId="Keto" package="customNpcs" complexity="minor" cost="11" />
 					<component id="TheBeaurinLegacy:1000" name="The Beaurin Legacy for BG2:SoA &amp; ToB &amp; BGII:EE" label="Minyae - elven NE Enchanter/thief" desc="Also a hidden Archer NPC" modId="BaldursGateMods" complexity="minor" cost="9" package="customNpcs" />
                     <component id="ninde_npc_for_bg2" name="Ninde NPC Mod for BGII" label="Ninde - elven NE necromancer" modId="Ninde-NPC" package="customNpcs" complexity="minor" cost="5" />
                     <component id="paina:0" name="Pai'Na NPC for BG2:EE" label="Pai'Na - half-drow TN Hivemaster (druid)" modId="Pai-Na-NPC-mod-for-BG2-EE" package="customNpcs" complexity="minor" cost="6" />
                     <component id="saradas_magic_npc_for_bg2_monk" name="Saradas has a monk sprite (original)" label="Saradas - human LN priest/mage" modId="Saradas-Magic-BG2" package="customNpcs" complexity="minor" cost="5" />
+					<component id="c#_sarah_revised_audio" name="Use revised audio from HalmyLyseas" label="Sarah - human CG Ranger" modId="Sarah" engine="bg2,eet" recommended="npc" package="customNpcs" complexity="minor" cost="9" />
+					<component id="Sirene_BG2:0" name="Sirene NPC for BG2:EE" label="Sirene - tiefling LG Martyr (paladin)" modId="Sirene-NPC-for-BG2-EE" engine="bg2,eet" recommended="npc" package="customNpcs" complexity="minor" cost="11" />
 					<mod id="SkitiaNPCs" label="Skitia NPCs">
 						<component id="SkitiaNPCs:0" name="Skitia NPCs for Baldur's Gate 2" label="Skitia NPCs" core="1" package="customNpcs" complexity="minor" cost="21" />
 						<component id="SkitiaNPCs:2" name="Romance Theme Music" label="Romance Theme Music" package="customNpcs" cost="2" />
