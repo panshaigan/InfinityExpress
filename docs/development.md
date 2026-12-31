@@ -170,7 +170,9 @@ upload/deploy v5). These action runtimes are separate from the project Node
 version selected by `node-version: lts/*`. Pages runs on explicit Ubuntu 24.04
 LTS to avoid automatic `ubuntu-latest` migrations; native Linux builds retain
 Ubuntu 22.04 as their compatibility baseline. The release workflow uses Tauri
-action v1.0.0 with its `uploadUpdaterJson` input.
+action v1.0.0 with its `uploadUpdaterJson` input. Windows builds target NSIS
+only in `src-tauri/tauri.windows.conf.json`. The release publishes the
+`-setup.exe` installer, its updater signature, and `latest.json`.
 
 Run all CI checks for the current operating system with:
 
@@ -276,7 +278,7 @@ desktop smoke test checks the runtime before launching the app, so a missing
 prerequisite fails immediately instead of timing out on the debugging endpoint.
 Microsoft Edge Stable by itself does not satisfy this prerequisite.
 
-Remaining gaps include MSI lifecycle checks, native dialogs on Linux,
+Remaining gaps include upgrades from older MSI installs, native dialogs on Linux,
 acquisition cancellation/network failures, broader rendered UI coverage, and
 real-game mod lists. A passing fixture suite does not establish compatibility
 with every game/mod.
