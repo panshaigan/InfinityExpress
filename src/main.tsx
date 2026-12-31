@@ -1,3 +1,4 @@
+import { syncEnabled, loadCatalogCache, finishCatalogSync } from './lib/catalogSync'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { invoke } from '@tauri-apps/api/core'
@@ -36,6 +37,7 @@ async function seedBundledWeiduPath(): Promise<void> {
 void applyFreshInstallEnvFlagIfRequested().then(async (wiped) => {
   if (wiped) return
   const status = document.getElementById('startup-status')
+  if (syncEnabled) await loadCatalogCache()
   await prepareSavedProfile(() => {
     if (status) status.textContent = 'Backing up your profile…'
   })
@@ -47,6 +49,7 @@ void applyFreshInstallEnvFlagIfRequested().then(async (wiped) => {
   readAppSession()
   readAppDirPaths()
   readVanillaRegistry()
+  if (syncEnabled) finishCatalogSync()
   await seedBundledWeiduPath()
   const { default: App } = await import('./App')
   createRoot(document.getElementById('root')!).render(

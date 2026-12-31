@@ -8059,3 +8059,28 @@ body.is-resizing-detail * {
 .demo-banner a {
   margin-left: auto;
 }
+
+.catalog-notice {
+  flex: none;
+  padding: .35rem;
+  background: var(--accent-soft);
+  color: var(--install-cursor);
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  font: 600 .9rem var(--font-ui);
+  cursor: pointer;
+}
+.catalog-notice:hover { color: var(--ink); }
+.catalog-review {
+  width: min(30rem, 90vw);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  padding: 1.5rem;
+}
+.catalog-review::backdrop { background: rgb(0 0 0 / 65%); }
+.catalog-review h2 { margin: 0; font-family: var(--font-display); }
+.catalog-review table { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.catalog-review th:first-child { text-align: left; }
+.catalog-review thead { color: var(--install-cursor); }

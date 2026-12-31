@@ -67,6 +67,7 @@ import { checkForAppUpdate } from './lib/desktop/appUpdater'
 import { KeyboardHelp } from './ui/KeyboardHelp'
 import { RouteGuideTip } from './ui/RouteGuideTip'
 import { RouteCaughtUp } from './ui/RouteCaughtUp'
+import { useCatalogUpdates } from './ui/useCatalogUpdates'
 import { SettingsDialog } from './ui/SettingsDialog'
 import { ExportDialog } from './ui/ExportDialog'
 import { ModsCsvExportDialog } from './ui/ModsCsvExportDialog'
@@ -1308,8 +1309,17 @@ function AppShell() {
     onFocusMainDisplay: focusMainDisplay,
   })
 
+  async function flushForUpdate() {
+    if (appBlocking) throw new Error('Wait for the current operation to finish before updating.')
+    flushPresets()
+    await flushSession()
+    await flushInstallRunStateWrite({ throwOnError: true })
+  }
+  const catalogUpdates = useCatalogUpdates(appBlocking, flushForUpdate)
+
   return (
     <div className="app">
+      {catalogUpdates.notice}
       {isBrowserDemo && <DemoBanner />}
       {shellView === 'hub' ? (
         <ProjectHub
@@ -1700,12 +1710,7 @@ function AppShell() {
         open={aboutOpen}
         onClose={() => setAboutOpen(false)}
         updatesBlocked={appBlocking}
-        onBeforeInstallUpdate={async () => {
-          if (appBlocking) throw new Error('Wait for the current operation to finish before updating the app.')
-          flushPresets()
-          await flushSession()
-          await flushInstallRunStateWrite({ throwOnError: true })
-        }}
+        onBeforeInstallUpdate={flushForUpdate}
       />
       <ComponentBrowserDialog
         open={componentBrowserOpen}
@@ -1773,6 +1778,7 @@ function AppShell() {
         onCancel={cancelExit}
       />
       <SettingsDialog
+        catalogUpdates={catalogUpdates.settings}
         open={settingsOpen}
         projectId={projectId}
         projectEngine={game}

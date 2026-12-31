@@ -12,6 +12,12 @@ Use recommended presets or pick components station by station, acquire mods, the
 
 [Try the browser demo](https://panshaigan.github.io/InfinityExpress/) — explore presets and components and export an install-order CSV. Projects stay in your browser; downloading mods and installing require the desktop app.
 
+## Catalog updates
+
+The installed desktop app checks GitHub at startup and every 24 hours. You can also use **Settings → App → Check for catalog updates**. Select **Catalog update available** to review changes. **Later** keeps the notice visible across restarts, including offline.
+
+**Update catalog** saves your session and reloads the app. Open a project to review its refreshed component selection and install plan. The Mods phase marks downloaded mods with an older release date for **Download & Update**. Equal, newer or unknown local dates do not trigger a new download. Catalog sync never replaces mod files.
+
 ## Screenshots
 
 *Click a thumbnail to open the full-size image.*

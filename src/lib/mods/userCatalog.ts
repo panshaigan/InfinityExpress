@@ -1,3 +1,4 @@
+import { compareReleases } from './releaseDate'
 import type {
   DiskStatus,
   ModFieldOverlays,
@@ -134,6 +135,7 @@ export function mergeBaseIntoWorkingCopy(
   existing: readonly StoredModEntry[] | null | undefined,
   hiddenBaseCodenames?: readonly string[] | null,
   previousBase?: Readonly<Record<string, string>>,
+  syncReleases = false,
 ): StoredModEntry[] {
   const hidden = new Set(hiddenBaseCodenames ?? [])
   const byCode = new Map<string, StoredModEntry>()
@@ -152,6 +154,21 @@ export function mergeBaseIntoWorkingCopy(
     if (!prev) {
       byCode.set(codename, modInfoToStored(info, 'base'))
       continue
+    }
+    if (!editsSourceCatalog && (canonicalChanged || syncReleases) &&
+      (prev.diskStatus === 'present' || prev.diskStatus === 'update_available')) {
+      // Preserve local fields before replacing the baseline, even for partial overlays.
+      const release = prev.overlays.release ?? prev.release
+      const order = compareReleases(release, info.release)
+      if (order !== undefined) prev.diskStatus = order > 0 ? 'update_available' : 'present'
+      if (canonicalChanged) {
+        prev.overlays = {
+          ...(prev.release !== info.release && { release }),
+          ...(prev.version !== info.version && { version: prev.version }),
+          ...(prev.sizeBytes !== info.sizeBytes && { sizeBytes: prev.sizeBytes }),
+          ...prev.overlays,
+        }
+      }
     }
     if (!canonicalChanged && prev.origin === 'user') {
       // User-added row with same codename wins; leave as-is.
@@ -255,6 +272,7 @@ function canonicalBaseRows(base: ReadonlyMap<string, ModInfo>): Record<string, s
 export function reconcileUserCatalog(
   base: ReadonlyMap<string, ModInfo>,
   existing: UserCatalogStore | null,
+  syncReleases = false,
 ): UserCatalogStore {
   return {
     version: 1,
@@ -263,6 +281,7 @@ export function reconcileUserCatalog(
       existing?.mods,
       existing?.hiddenBaseCodenames,
       existing?.baseRows,
+      syncReleases,
     ),
     hiddenBaseCodenames: (existing?.hiddenBaseCodenames ?? []).filter(code =>
       base.has(code) && existing?.baseRows?.[code] === JSON.stringify(base.get(code))),

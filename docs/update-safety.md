@@ -6,12 +6,25 @@ and install history.
 
 ## Canonical component catalogs take priority
 
-The bundled `src/data/InstallSequence.xml` defines the display and installation
+The installed desktop app checks the latest commit on `main` affecting `src/data`.
+Publish changes by pushing `InstallSequence.xml` and/or `mods.csv` to that branch.
+Commit related edits together. Change `src/data/catalog.json` only when compatibility
+requirements change. Its minimum app version uses three numeric parts. A new
+schema requires support in the app before the catalog can be applied.
+
+The app retrieves both files and the manifest at one commit SHA. Only changed
+XML or CSV contents trigger a notice. A pending pair stays in localStorage
+across restarts and network errors. Applying saves a profile checkpoint,
+swaps both files in one write and reloads the app. On startup the active pair
+loads before profile preparation. A changed bundle in a new app release takes
+precedence over the previous cache. Development and the demo use bundled sources.
+
+The active `InstallSequence.xml` defines the display and installation
 order for every project. On project open, `catalogRevision` records the SHA-256
 of the current canonical XML. Saved selections keep eligible component IDs,
 drop removed or engine-ineligible IDs, add required components, and reapply
 conditions. The reconciled session and revision are written to localStorage.
-An old project snapshot never overrides the bundled definition. During Vite
+An old project snapshot never overrides the active definition. During Vite
 development, XML edits also refresh an open project once background work is idle.
 
 When the XML changes, a saved install plan refreshes to the canonical order and
@@ -41,6 +54,12 @@ The merged catalog and new baseline persist only when needed.
 Unrelated custom rows and edits or hide markers for unchanged canonical rows
 survive. Downloaded-version/size/release overlays and disk presence survive
 metadata refreshes. Disk scans and catalog edits retain the canonical baseline.
+
+On catalog sync, compare the pre-merge local release against the incoming
+CSV for each downloaded mod. Only a strictly later valid YYYY-MM-DD marks
+it for update. Preserve local version, date and size until download succeeds.
+A manual upstream check falls back to version differences when dates are
+unavailable. The downloader rechecks known dates before replacing a mod.
 
 An app update does not download or replace mod files. Do not reuse a Codename or
 component ID for a different mod/component.

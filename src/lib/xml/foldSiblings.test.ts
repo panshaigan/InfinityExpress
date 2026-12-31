@@ -351,7 +351,8 @@ describe('curated InstallSequence.xml folding', () => {
   it('folds duplicate mechanics class groups and content universalBgIwd', () => {
     const { model } = parseInstallSequence(installSequenceXml)
     const mechanics = model.stations.find((s) => s.stationId === 'mechanics')!
-    expect(mechanics.roots.length).toBe(2)
+    const document = new DOMParser().parseFromString(installSequenceXml, 'application/xml')
+    expect(mechanics.roots).toHaveLength(document.querySelectorAll('installSequence > mechanics').length)
     expect(mechanics.children.map((c) => c.tag)).toEqual([
       'warriors',
       'rogues',
@@ -384,11 +385,9 @@ describe('curated InstallSequence.xml folding', () => {
       ),
     ).toBe(true)
     const wizardSlayer = fighter.children.find((c) => c.tag === 'wizardSlayer')!
-    expect(
-      wizardSlayer.children.some(
-        (c) => c.kind === 'component' && c.componentId === 'METweaks:1600',
-      ),
-    ).toBe(true)
+    const sourceKits = document.querySelectorAll('mechanics > warriors > fighter > wizardSlayer > component')
+    expect(wizardSlayer.children.filter(c => c.kind === 'component').map(c => c.componentId))
+      .toEqual(Array.from(sourceKits, c => c.getAttribute('id')))
     expect(
       wizardSlayer.children.some(
         (c) => c.kind === 'component' && c.componentId === 'SkillsAndAbilitiesDI1',

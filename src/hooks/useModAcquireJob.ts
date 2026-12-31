@@ -20,6 +20,7 @@ import {
   formatBytes,
   type WorkingMod,
 } from '../lib/mods/loadMods'
+import { compareReleases } from '../lib/mods/releaseDate'
 import { modsByCodename } from '../lib/mods/catalog'
 import {
   readUserCatalogStore,
@@ -322,7 +323,8 @@ export function useModAcquireJob(args: {
           const pending = { ...remoteToPending(remote), ...acquireSize(mod, remote) }
           nextPending.set(mod.codename, pending)
 
-          const localVersion = effectiveModFields(mod).version
+          const { version: localVersion, release } = effectiveModFields(mod)
+          const order = compareReleases(release, remote.release)
           const onDisk =
             mod.diskStatus === 'present' ||
             mod.diskStatus === 'update_available' ||
@@ -336,7 +338,7 @@ export function useModAcquireJob(args: {
               `Remote ${remote.version} (N/A)`,
             )
             available += 1
-          } else if (remote.version !== localVersion) {
+          } else if (order === undefined ? remote.version !== localVersion : order > 0) {
             patchDiskStatus(mod.codename, 'update_available')
             setEntry(
               mod.codename,
@@ -345,8 +347,8 @@ export function useModAcquireJob(args: {
             )
             updated += 1
           } else {
-            await patchDiskStatus(mod.codename, 'present', remote)
-            setEntry(mod.codename, 'up_to_date', `Up to date (${remote.version})`)
+            await patchDiskStatus(mod.codename, 'present', !release ? remote : undefined)
+            setEntry(mod.codename, 'up_to_date', `Up to date (${localVersion || '?'})`)
             upToDate += 1
           }
         } catch (err) {
@@ -521,6 +523,16 @@ export function useModAcquireJob(args: {
           nextPending.set(mod.codename, pending)
         }
 
+        if (wasUpdate) {
+          const order = compareReleases(effectiveModFields(mod).release, pending.release)
+          if (order !== undefined && order <= 0) {
+            nextPending.delete(mod.codename)
+            patchDiskStatus(mod.codename, 'present')
+            setEntry(mod.codename, 'up_to_date', 'Local release is already current or newer.')
+            setJob((prev) => ({ ...prev, doneCount: prev.doneCount + 1 }))
+            continue
+          }
+        }
         setEntry(mod.codename, 'running', 'Downloading…')
         const result = await acquireMod({
           codename: mod.codename,

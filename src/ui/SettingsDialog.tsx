@@ -62,6 +62,7 @@ const GAME_FOLDER_KEYS: GameFolderKey[] = ['bg1', 'bg2', 'iwd', 'pst']
 export type { SettingsFocusField, SettingsTab }
 
 interface Props {
+  catalogUpdates?: React.ReactNode
   open: boolean
   onClose: () => void
   projectId?: ProjectId | null
@@ -116,6 +117,7 @@ function vanillaModeLabel(binding: VanillaBinding): string {
 }
 
 export function SettingsDialog({
+  catalogUpdates,
   open,
   onClose,
   projectId = null,
@@ -689,6 +691,7 @@ export function SettingsDialog({
             aria-hidden={tab !== 'app'}
           >
             <div className="settings-fields">
+              {catalogUpdates}
               <label>
                 <input
                   type="checkbox"
