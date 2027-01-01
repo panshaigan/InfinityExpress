@@ -986,6 +986,7 @@
 					<component id="NirikNPC:0" name="Nirik NPC for Icewind Dale: Enhanced Edition" label="Nirik - half-orc CN barbarian" modId="IWD-Nirik-NPC" complexity="minor" cost="2" />
 					<component id="Vito:0" name="Vito, the Kenku Diviner" label="Vito - kenku LN Diviner" modId="vito" complexity="minor" cost="3" />
 					<component id="RiniyaMain" name="Riniya for IWD:EE" label="Riniya - elf NG Troubled Soul (Sorcerer)" modId="IcewindDaleMods" complexity="minor" cost="3" />
+					<component id="KesslanMain" name="Kesslan for IWD:EE" label="Kesslan - wood elf TN Beastmaster" modId="IcewindDaleMods" engine="iwd" recommended="npc" package="customNpcs" complexity="minor" />
 					<alternatives label="Athanasios - halfling CG Priest of Tempus">
 						<component id="AthanasiosNPC:0" name="[Athanasios - halfling CG Priest of Tempus] Athanasios NPC for Icewind Dale: Enhanced Edition" label="Athanasios NPC" modId="IWD-Athanasios-NPC" core="1" complexity="minor" cost="2" />
 						<component id="AthanasiosNPC:1" name="[Athanasios - halfling CG Priest of Tempus] Athanasios NPC: Install Athanasios as a Fighter/Cleric" label="Change class to fighter/cleric" modId="IWD-Athanasios-NPC" complexity="minor" />
